@@ -14,18 +14,31 @@ A **Prompt Baseline for QA work**: copy-ready bilingual prompts with input audit
 
 > This repository provides Prompts, not installable Skills. For Agent Skills, visit [Awesome QA Skills](https://github.com/naodeng/awesome-qa-skills).
 
-[Online docs](https://inaodeng.com/prompts) · [Complete Prompt catalog](./PROMPT_COVERAGE_200_EN.md) · [Testing Workflows](./Workflows/en/README.md) · [Contributing](./CONTRIBUTING_EN.md)
+[Online docs](https://inaodeng.com/prompts) · [Prompt Virtual Catalog](./docs/catalog/prompts-index_EN.md) · [Baseline Prompt catalog](./PROMPT_COVERAGE_200_EN.md) · [Testing Workflows](./Workflows/en/README.md) · [Contributing](./CONTRIBUTING_EN.md)
 
 ## Quick Start
 
-1. Select a Prompt from the categories below, or start with the [Testing Prompt Router](./Workflows/en/discover-testing/README.md).
+1. Select a capability from the virtual categories below, or start with the [Testing Prompt Router](./Workflows/en/discover-testing/README.md).
 2. Open the module's `Standard-version`; choose Lite or a framework variant only when needed.
 3. Put real project materials inside `<qa_context>` without inventing metrics, environments, or conclusions.
 4. Review assumptions, open items, and evidence sources before using the output.
 
+## Prompt Virtual Categories
+
+Browse by workflow and four capability layers. Each category links to its Prompt list.
+
+| Category | Topics |
+| --- | --- |
+| [Cross-phase workflows](./docs/catalog/prompts-index_EN.md#cross-phase-workflows) | Discovery, development, release and synthesis |
+| [Quality foundation](./docs/catalog/prompts-index_EN.md#core-qa) | Requirements, strategy, design, execution analysis, defects and reporting |
+| [Quality engineering](./docs/catalog/prompts-index_EN.md#engineering-qa) | Shift left, reliability, security, automation, CI, regression and performance |
+| [Production quality](./docs/catalog/prompts-index_EN.md#production-quality) | Release verification, production operations and incident response |
+| [AI native quality](./docs/catalog/prompts-index_EN.md#ai-native-qa) | AI feature risk, LLM and Prompt evaluation, RAG, agents and tools |
+| [Skill governance](./docs/catalog/prompts-index_EN.md#skill-governance) | Skill quality, evaluation, security, change and prose review |
+
 ## Prompt Catalog
 
-The catalog covers **256 capabilities in 256 independent modules**. All Prompts are listed directly in the ten categories below; the [baseline Prompt catalog](./PROMPT_COVERAGE_200_EN.md) preserves original numbering and direct Standard-file links for the first 200 capabilities.
+The [Prompt Virtual Catalog](./docs/catalog/prompts-index_EN.md) provides complete navigation by workflow and four capability layers. The ten topics below preserve the earlier catalog; the [baseline Prompt catalog](./PROMPT_COVERAGE_200_EN.md) retains its numbering and direct Standard links.
 
 ### 1. Requirements, Planning, And Test Strategy
 
@@ -422,6 +435,7 @@ Other modules with split platform versions include: [test-case-reviewer (default
 
 | Document | Purpose |
 | --- | --- |
+| [Prompt Virtual Catalog](./docs/catalog/prompts-index_EN.md) | Workflow and capability categories with Standard entries |
 | [Baseline Prompt catalog](./PROMPT_COVERAGE_200_EN.md) | Original numbering, categories, modules, and entry points for 200 capabilities |
 | [Testing Workflows](./Workflows/en/README.md) | Router, AI quality analysis, daily, sprint, and release flows |
 | [Contributing Guide](./CONTRIBUTING_EN.md) | Contribution, development, commit, and PR workflow |

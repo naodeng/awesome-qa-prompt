@@ -86,6 +86,16 @@ This directory contains practical workflow guides for using the QA Prompt Librar
 
 ---
 
+## Quality Perspectives And Specialized Workflows
+
+Use the perspective prompts independently for the applicable stage. Open a workflow for its Standard prompts.
+
+- [Product](./product-quality-perspective/README.md) · [QA](./qa-quality-perspective/README.md) · [Technical](./technical-quality-perspective/README.md) · [User experience](./ux-quality-perspective/README.md) · [Project delivery](./project-delivery-perspective/README.md)
+- [Requirement to test](./requirement-to-test/README.md) · [Change to regression](./change-to-regression/README.md) · [PR quality review](./pr-quality-review/README.md) · [TDD quality](./tdd-quality-workflow/README.md)
+- [AI feature release](./ai-feature-release-workflow/README.md) · [Multi-role quality synthesis](./multi-role-quality-synthesis/README.md)
+
+See the [Prompt Virtual Catalog](../../docs/catalog/prompts-index_EN.md) for all categories.
+
 ## 🎯 How to Use These Workflows
 
 1. **Use the testing prompt router first** if you are not sure where to start

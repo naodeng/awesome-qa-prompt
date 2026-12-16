@@ -86,6 +86,16 @@
 
 ---
 
+## 质量视角与专项工作流
+
+质量视角按阶段独立使用；选择对应入口后打开 Standard 版本。
+
+- [产品](./product-quality-perspective/README.md) · [QA](./qa-quality-perspective/README.md) · [技术](./technical-quality-perspective/README.md) · [用户体验](./ux-quality-perspective/README.md) · [项目交付](./project-delivery-perspective/README.md)
+- [需求到测试](./requirement-to-test/README.md) · [变更到回归](./change-to-regression/README.md) · [PR 质量审查](./pr-quality-review/README.md) · [TDD 质量](./tdd-quality-workflow/README.md)
+- [AI 特性发布](./ai-feature-release-workflow/README.md) · [多角色质量汇总](./multi-role-quality-synthesis/README.md)
+
+全部分类见 [Prompt 虚拟分类索引](../../docs/catalog/prompts-index.md)。
+
 ## 🎯 如何使用这些工作流程
 
 ### 1. 选择合适流程
