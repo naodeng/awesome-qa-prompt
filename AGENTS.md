@@ -10,8 +10,9 @@
 - **不是** AI 工具技能包：不要引入 `SKILL.md`、技能安装脚本，或照搬 [`awesome-qa-skills`](https://github.com/naodeng/awesome-qa-skills) 的目录形态
 - 可借鉴 skills 的质量原则：反编造、输入审计、最小可执行、文案克制
 - 核心内容：
-  - `testing-types/zh|en/<module>/`：15 个测试类型（Standard / Lite / 框架变体 / 部分平台场景版）
-  - `Workflows/zh|en/`：日常 / 迭代 / 发布测试工作流
+  - `testing-types/zh|en/<module>/`：测试类型与质量能力（Standard / 按需提供其他版本）
+  - `Workflows/zh|en/`：日常、迭代、发布及专项质量工作流
+  - `docs/catalog/prompts-index*.md`：按工作流和能力分类的双语虚拟索引
   - `prompt-frameworks/`、`examples/`：框架说明与示例
   - `scripts/`：内容校验脚本
 
@@ -39,6 +40,7 @@ npm install
 | `*/Standard-version/` | 默认推荐 Prompt |
 | `*/CRISPE-version/` 等 | 框架变体（CRISPE / RISE / ICIO / ROSES / LangGPT） |
 | `Workflows/` | 测试工作流 |
+| `docs/catalog/prompts-index*.md` | Prompt 虚拟分类与入口 |
 | `PROMPT_AUTHORING_STANDARD.md` | Prompt / README 编写硬规则 |
 | `PROMPT_AUTHORING_STANDARD_EN.md` | 英文编写标准 |
 | `CONTRIBUTING.md` | 人类贡献流程 |
@@ -69,6 +71,7 @@ npm install
 - 中文模块默认指向中文 `Standard-version/`；英文模块同理
 - 语言切换链接必须指向真实路径（例如中文 README → `../../en/<module>/README.md`）
 - 所有相对链接必须可打开；禁止指向不存在的 `*_EN.md` 或错误的 `../testing-types/` 路径
+- 新增 Prompt 时同步更新 `docs/catalog/prompts-index.md` 与英文索引，按工作流和四层能力体系分类；虚拟分类不改变物理目录。
 
 ### 3. 根 README / 规范文档
 
@@ -123,6 +126,8 @@ CI 工作流：`.github/workflows/prompt-check.yml`（PR / push 到 `main` 会�
 - [ ] `npm run check:all` 已通过
 
 ## Commit and PR instructions
+
+- 开发分支约定：`develop` 是唯一持续开发分支；所有实现提交直接在 `develop` 上完成；不要创建临时 `codex/*` 功能分支或功能 worktree。
 
 ### Commits
 

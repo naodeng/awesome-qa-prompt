@@ -14,18 +14,31 @@
 
 > 本仓库提供 Prompt，不是可安装的 Skill 包。需要 Agent Skill 时，请访问 [Awesome QA Skills](https://github.com/naodeng/awesome-qa-skills)。
 
-[在线文档](https://inaodeng.com/prompts) · [完整 Prompt 目录](./PROMPT_COVERAGE_200.md) · [Testing Workflows](./Workflows/zh/README.md) · [贡献指南](./CONTRIBUTING.md)
+[在线文档](https://inaodeng.com/prompts) · [Prompt 虚拟分类索引](./docs/catalog/prompts-index.md) · [基础 Prompt 目录](./PROMPT_COVERAGE_200.md) · [Testing Workflows](./Workflows/zh/README.md) · [贡献指南](./CONTRIBUTING.md)
 
 ## 快速使用
 
-1. 从下方分类中选择 Prompt，或使用 [Testing Prompt Router](./Workflows/zh/discover-testing/README.md)。
+1. 从下方虚拟分类选择能力，或使用 [Testing Prompt Router](./Workflows/zh/discover-testing/README.md)。
 2. 打开模块的 `Standard-version`；小任务可按需选择 Lite 或框架变体。
 3. 将真实材料放入 Prompt 的 `<qa_context>`，不要补写不存在的指标、环境或结论。
 4. 使用输出前检查假设、待确认项和证据来源。
 
+## Prompt 虚拟分类
+
+按工作流和四层能力体系选择入口。点击分类可查看对应的 Prompt 列表。
+
+| 分类 | 涵盖主题 |
+| --- | --- |
+| [跨阶段工作流](./docs/catalog/prompts-index.md#cross-phase-workflows) | 需求发现、开发迭代、发布与综合汇总 |
+| [基础质量能力](./docs/catalog/prompts-index.md#core-qa) | 需求分析、测试策略、设计、执行分析、缺陷与报告 |
+| [质量工程能力](./docs/catalog/prompts-index.md#engineering-qa) | 质量左移、可靠性与安全、自动化、持续集成、回归与性能 |
+| [生产质量能力](./docs/catalog/prompts-index.md#production-quality) | 发布验证、生产运行与事故响应 |
+| [AI 原生质量能力](./docs/catalog/prompts-index.md#ai-native-qa) | AI 功能风险、LLM 与 Prompt 评测、RAG、Agent 与工具 |
+| [Skill 治理](./docs/catalog/prompts-index.md#skill-governance) | Skill 质量、评测、安全、变更和文案审查 |
+
 ## Prompt 分类目录
 
-当前目录覆盖 **256 项能力、256 个独立模块**。以下十个分类直接展示全部 Prompt；其中 [基础 Prompt 目录](./PROMPT_COVERAGE_200.md) 保留原始 200 项编号和 Standard 文件直链。
+完整入口见 [Prompt 虚拟分类索引](./docs/catalog/prompts-index.md)，按工作流和四层能力体系导航。以下保留原有十个主题分类；[基础 Prompt 目录](./PROMPT_COVERAGE_200.md) 保留原有编号和 Standard 文件直链。
 
 ### 1. 需求、规划与测试策略
 
@@ -422,6 +435,7 @@ Workflow 将多个 Prompt 组织成可执行的质量活动，不只是单个模
 
 | 文档 | 用途 |
 | --- | --- |
+| [Prompt 虚拟分类索引](./docs/catalog/prompts-index.md) | 工作流与四层能力分类，链接到 Standard 入口 |
 | [基础 Prompt 目录](./PROMPT_COVERAGE_200.md) | 原始 200 项能力的编号、分类、模块和入口 |
 | [Testing Workflows](./Workflows/zh/README.md) | Router、AI 质量分析、日常、迭代和发布流程 |
 | [贡献指南](./CONTRIBUTING.md) | 贡献、开发、提交和 PR 流程 |
