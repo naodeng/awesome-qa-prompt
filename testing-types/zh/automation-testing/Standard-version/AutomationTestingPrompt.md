@@ -128,7 +128,9 @@
 
 请按以下 Markdown 格式输出自动化测试方案：
 
-```markdown
+> 以下模板中的数据、阈值、状态和工具仅为示例。输出时按输入替换，缺失项标待确认。仅提供设计或分析，不代为运行命令、修改环境或作出审批决定。
+
+````markdown
 ---
 
 ## 自动化测试方案：[项目/系统名称]
@@ -257,7 +259,7 @@ public class LoginPage extends BasePage {
         return new HomePage(driver);
     }
 }
-```text
+```
 
 ##### 3. 测试数据组件
 ```java
@@ -282,7 +284,7 @@ public class TestDataProvider {
         };
     }
 }
-```text
+```
 
 ##### 4. API 测试组件
 ```java
@@ -321,7 +323,7 @@ public class UserAPITest extends BaseAPITest {
             .body("username", equalTo(user.getUsername()));
     }
 }
-```text
+```
 
 ---
 
@@ -358,7 +360,7 @@ public void testUserLogin() {
     Assert.assertTrue(homePage.isUserLoggedIn());
     Assert.assertEquals(homePage.getWelcomeMessage(), "Welcome, testuser!");
 }
-```text
+```
 
 **验证点：**
 - [功能验证点]
@@ -378,7 +380,7 @@ public void testUserLogin() {
     "password": "wrongpassword"
   }
 }
-```text
+```
 
 **预期结果：**
 - [测试执行的预期结果]
@@ -465,7 +467,7 @@ pipeline {
         }
     }
 }
-```text
+```
 
 #### 测试执行策略
 - **提交触发：** [代码提交时执行单元测试和 API 测试]
@@ -520,7 +522,7 @@ pipeline {
 - **知识传承：** [自动化测试知识的传承和培训]
 
 ---
-```
+````
 
 ---
 
@@ -596,4 +598,4 @@ pipeline {
 4. 对所有建议给出简短依据，并优先给出最小可执行方案。
 5. 仅在用户明确要求或上下文足够时，补充脚本、配置、示例代码或扩展方案。
 
-**请在收到输入后，先完成输入审计，再输出正式结果。**
+对每个候选用例说明测试层级、触发条件、数据隔离、失败证据与维护成本。区分首次失败和重试结果，避免重试掩盖不稳定性。例如，重试通过时仍保留首次失败的日志定位。

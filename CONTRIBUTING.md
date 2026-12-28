@@ -12,26 +12,29 @@
 4. 本地运行：
 
 ```bash
-npm run check:prompts
-npm run check:semantic-boundary
+npm run check:all
 ```
+
+静态检查覆盖双语配对、默认入口、输入与输出提示、部分示例表格及职责边界。修改示例时，核对输入、预期和缺证时的处理。检查不调用模型。
 
 `npm install` 会自动启用 `.githooks/pre-commit` 钩子，提交时自动执行语义越界检查；如未生效，可手动执行 `git config core.hooksPath .githooks`。
 
 ## 推荐工作流
 
+维护者直接使用 `develop`。外部贡献者可从自己的 Fork 发起 PR。
+
 ```bash
 git clone https://github.com/naodeng/awesome-qa-prompt.git
 cd awesome-qa-prompt
-git checkout -b feature/your-change
+git switch develop
 npm install
-npm run check:prompts
+npm run check:all
 ```
 
 ## Prompt 修改要求
 
 - 新增或修改 Prompt 时，优先更新 `Standard-version/`
-- 若同步修改框架变体，保持核心行为约束一致
+- 每个测试类型模块提供一份完整版，可按需提供同名 Lite。同步更新双语入口和示例，不新增框架版本目录。
 - 输入不足时必须优先输入审计，而不是直接生成完整结果
 - 未提供的指标必须标注为“待确认 / 建议值 / 示例值”
 - 不要默认输出不必要的审批人、日期、预算、环境细节
@@ -60,7 +63,7 @@ npm run check:prompts
 - add guardrails to Standard-version prompts
 
 ## Validation
-- npm run check:prompts
+- npm run check:all
 ```
 
 ## 当前自动检查
@@ -68,6 +71,6 @@ npm run check:prompts
 GitHub Actions 会在 `main` 分支 push 和 PR 上运行 `Prompt Check`：
 
 - 安装依赖
-- 执行 `npm run check:prompts`
+- 执行 `npm run check:all`
 
 如果检查失败，请先在本地复现并修复后再提交。

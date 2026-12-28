@@ -69,7 +69,7 @@
     staging.bru
   <folder-by-resource-or-flow>/
     <request-name>.bru
-```text
+```
 
 **命名**
 

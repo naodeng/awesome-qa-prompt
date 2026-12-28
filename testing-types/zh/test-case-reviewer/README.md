@@ -39,14 +39,10 @@
 - **边界挖掘：** 擅长发现极端边界和临界条件
 - **全面覆盖：** 确保测试场景的完整性和有效性
 
-## 文件说明
-
 ## 版本选择建议
 
-- `Standard-version/`：默认推荐，适合大多数实际场景
-- `*_Lite.md`：信息较少、希望快速产出时使用
-- `*_Lean.md`：仅在该模块提供 Lean 版本时使用，适合更克制的输出
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`：适合你明确需要特定提示框架时再选用
+- [完整版](Standard-version/TestCaseReviewerPrompt.md) — 默认选择，适合完整分析与交付。
+- [精简版](Standard-version/TestCaseReviewerPrompt_Lite.md) — 目标明确时快速提取重点。
 
 ## 平台场景版本
 
@@ -57,8 +53,8 @@
 
 ### 完整版提示词
 
-- **中文版：** `Standard-version/TestCaseReviewerPrompt.md` (v0.1)
-- **英文版：** `../../en/test-case-reviewer/Standard-version/TestCaseReviewerPrompt.md` (v0.1)
+- **中文版：** [TestCaseReviewerPrompt.md](Standard-version/TestCaseReviewerPrompt.md) (v0.1)
+- **英文版：** [TestCaseReviewerPrompt.md](../../en/test-case-reviewer/Standard-version/TestCaseReviewerPrompt.md) (v0.1)
 - **角色：** 资深业务测试专家 (10年+业务一线经验)
 - **输出内容：**
   - 评审概览（基本信息、评审结论）
@@ -73,8 +69,8 @@
 
 ### 精简版提示词
 
-- **中文版：** `Standard-version/TestCaseReviewerPrompt_Lite.md` (v0.1)
-- **英文版：** `../../en/test-case-reviewer/Standard-version/TestCaseReviewerPrompt_Lite.md` (v0.1)
+- **中文版：** [TestCaseReviewerPrompt_Lite.md](Standard-version/TestCaseReviewerPrompt_Lite.md) (v0.1)
+- **英文版：** [TestCaseReviewerPrompt_Lite.md](../../en/test-case-reviewer/Standard-version/TestCaseReviewerPrompt_Lite.md) (v0.1)
 - **特点：** 快速评审，核心要点集中，输出简洁
 - **输出内容：**
   - 评审概览（简化版）
@@ -120,7 +116,7 @@
 输出：问题清单 + 改进建议 + 质量评估
 目标：确保测试用例质量达标
 预期：发现并修复测试用例中的问题
-```text
+```
 
 #### 2. 测试覆盖度评估
 
@@ -129,7 +125,7 @@
 输出：覆盖度分析 + 缺失场景 + 范围建议
 目标：评估测试覆盖的完整性
 预期：识别测试覆盖的盲区和遗漏
-```text
+```
 
 #### 3. 风险识别和评估
 
@@ -138,7 +134,7 @@
 输出：风险清单 + 风险等级 + 缓解措施
 目标：识别潜在的测试风险
 预期：提前发现和规避测试风险
-```text
+```
 
 #### 4. 测试评审会议准备
 
@@ -147,7 +143,7 @@
 输出：结构化的评审报告
 目标：为评审会议提供专业意见
 预期：提高评审会议的效率和质量
-```text
+```
 
 #### 5. 极端边界挖掘
 
@@ -156,7 +152,7 @@
 输出：边界场景清单 + 极端条件测试建议
 目标：发现容易遗漏的边界场景
 预期：提高测试的深度和广度
-```text
+```
 
 ## 评审维度
 
@@ -335,7 +331,7 @@
 | 序号 | 行动项 | 负责人 | 截止日期 | 优先级 |
 |-----|-------|--------|---------|--------|
 | 1 | 补充权限验证用例 | 张三 | 2025-01-18 | P0 |
-```text
+```
 
 ## 相关模块
 

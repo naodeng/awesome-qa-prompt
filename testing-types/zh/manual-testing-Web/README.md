@@ -6,17 +6,7 @@
 
 ## Prompt 文件
 
-- [CRISPE-version/ManualTesting-CRISPE-Full.md](CRISPE-version/ManualTesting-CRISPE-Full.md)
-- [CRISPE-version/ManualTesting-CRISPE-Lite.md](CRISPE-version/ManualTesting-CRISPE-Lite.md)
-- [ICIO-version/ManualTesting-ICIO-Full.md](ICIO-version/ManualTesting-ICIO-Full.md)
-- [ICIO-version/ManualTesting-ICIO-Lite.md](ICIO-version/ManualTesting-ICIO-Lite.md)
-- [LangGPT-version/ManualTesting-LangGPT-Full.md](LangGPT-version/ManualTesting-LangGPT-Full.md)
-- [LangGPT-version/ManualTesting-LangGPT-Lite.md](LangGPT-version/ManualTesting-LangGPT-Lite.md)
-- [RISE-version/ManualTesting-RISE-Full.md](RISE-version/ManualTesting-RISE-Full.md)
-- [RISE-version/ManualTesting-RISE-Lite.md](RISE-version/ManualTesting-RISE-Lite.md)
-- [ROSES-version/ManualTesting-ROSES-Full.md](ROSES-version/ManualTesting-ROSES-Full.md)
-- [ROSES-version/ManualTesting-ROSES-Lite.md](ROSES-version/ManualTesting-ROSES-Lite.md)
-- [Standard-version/ManualTestingPrompt.md](Standard-version/ManualTestingPrompt.md)
-- [Standard-version/ManualTestingPrompt_Lite.md](Standard-version/ManualTestingPrompt_Lite.md)
+- [完整版](Standard-version/ManualTestingPrompt.md) — 默认选择，适合完整分析与交付。
+- [精简版](Standard-version/ManualTestingPrompt_Lite.md) — 目标明确时快速提取重点。
 
 平台差异已从默认模块中拆出，适合只针对 Web 端 场景进行分析、设计或评审。

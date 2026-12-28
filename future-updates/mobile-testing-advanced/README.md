@@ -85,14 +85,14 @@ Create Appium test scripts for:
 
 ## 📖 Related Resources
 
-- [Appium Role](../cursor-ai/appium-role.md) - Appium expert guidance
-- [Mobile Testing Role](../cursor-ai/mobile-testing-role.md) - Mobile testing specialist
-- [Mobile Performance Role](../cursor-ai/mobile-performance-role.md) - Performance expert
-- [Examples](../examples/mobile-testing-example.md) - Real-world examples
+- [Appium Role](../guides/cursor-ai/mobile-frameworks/appium-role.md) - Appium expert guidance
+- [Mobile Testing Role](../guides/cursor-ai/mobile-frameworks/mobile-testing-role.md) - Mobile testing specialist
+- [Mobile Performance Role](../guides/cursor-ai/mobile-frameworks/mobile-performance-role.md) - Performance expert
+- [Current usage examples](../../docs/examples_EN.md)
 
 ## 🤝 Contributing
 
-Have mobile testing prompts to share? See our [contribution guidelines](../docs/contribution-guidelines.md).
+Have mobile testing prompts to share? See our [contribution guidelines](../../CONTRIBUTING_EN.md).
 
 ---
 

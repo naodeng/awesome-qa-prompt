@@ -87,7 +87,7 @@ perf/
     <flow-or-api>.js      # 主场景入口
   data/                  # 可选：CSV 等（仅占位说明）
   README.md              # 如何跑、环境变量名
-```text
+```
 
 **options / 执行默认**
 
@@ -102,7 +102,7 @@ thresholds: {
   http_req_failed: ['rate<0.01'],           // 失败率 < 1%（假设，待确认）
   http_req_duration: ['p(95)<500'],         // p95 < 500ms（假设，待确认）
 }
-```text
+```
 
 - 优先绑定到关键交易的 tag/group 阈值，而不是只写全局一句空话
 - 有用户给出的 SLA 时，用用户数字替换，并注明来源

@@ -277,9 +277,9 @@ The AI should provide:
 
 ## 🔗 Related Prompts
 
-- [Playwright Automation](../playwright-automation/) - For Playwright test framework
+- [Playwright Automation](../web-automation/playwright/) - For Playwright test framework
 - [Cypress Tests](../test-script-generation/) - For Cypress visual testing
-- [Responsive Testing](../../manual-qa/checklist-prompts/) - For manual responsive checks
+- [Responsive Testing](../../manual-testing-advanced/checklist-prompts/) - For manual responsive checks
 - [Accessibility Testing](../accessibility-testing/) - For visual accessibility
 
 ## 📚 Additional Resources

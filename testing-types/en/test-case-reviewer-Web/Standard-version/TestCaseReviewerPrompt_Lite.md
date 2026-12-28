@@ -45,7 +45,9 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 # Test Case Review Report
 
 ## 1. Review Overview
@@ -180,7 +182,7 @@ Before producing the main output, run an input audit:
 [Provide final review conclusion]
 
 ---
-```text
+````
 
 ---
 
@@ -224,4 +226,4 @@ Before producing the main output, run an input audit:
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, replace “saved successfully” with a read-back check against the required value.

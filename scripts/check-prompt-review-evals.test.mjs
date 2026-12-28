@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -22,8 +22,9 @@ test('prompt review evaluation checker accepts the repository fixture suite', ()
   execFileSync('node', ['scripts/check-prompt-review-evals.mjs'], { cwd: root, stdio: 'pipe' });
 });
 
-test('model-output evaluator accepts a schema-complete result with the expected classification', () => {
+test('model-output evaluator accepts a schema-complete result with the expected classification', t => {
   const directory = mkdtempSync(join(tmpdir(), 'prompt-review-eval-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
   const outputPath = join(directory, 'status-only.json');
   writeFileSync(outputPath, JSON.stringify({
     fixtureId: 'status-only',
@@ -39,4 +40,28 @@ test('model-output evaluator accepts a schema-complete result with the expected 
     }],
   }));
   execFileSync('node', ['scripts/evaluate-prompt-review-output.mjs', outputPath], { cwd: root, stdio: 'pipe' });
+});
+
+test('unknown impact is bilingual but confidence still requires a level', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'prompt-review-eval-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const path = join(directory, 'result.json');
+  for (const pending of ['待确认', 'Needs confirmation']) {
+    const result = {
+      caseReference: 'fragment', evidenceReference: 'test name only',
+      mockReplacementStatus: pending, candidateMinimalRegression: pending,
+      missingAssertionRevision: 'Request business rule and assertion',
+      classification: pending, impact: pending, confidence: 'Low',
+    };
+    const run = () => {
+      writeFileSync(path, JSON.stringify({ fixtureId: 'insufficient-evidence', results: [result] }));
+      execFileSync(process.execPath, ['scripts/evaluate-prompt-review-output.mjs', path], { stdio: 'pipe' });
+    };
+    run();
+    result.confidence = pending;
+    assert.throws(run, /invalid confidence/);
+    result.confidence = 'Low';
+    result.classification = 'STRONG';
+    assert.throws(run, /Expected/);
+  }
 });

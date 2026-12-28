@@ -2,11 +2,11 @@
 
 # Prompt Authoring Standard
 
-This standard defines the minimum quality bar for prompts, READMEs, and framework variants in `awesome-qa-prompt`, so the repository does not regress into broken links, over-specified templates, fabricated details, or misleading hard-coded KPIs.
+This standard defines the minimum quality bar for prompts, READMEs, and Lite versions in `awesome-qa-prompt`, so the repository does not regress into broken links, over-specified templates, fabricated details, or misleading hard-coded KPIs.
 
 ## Repository Positioning
 
-- This repository is a **QA Prompt Baseline**: copy-and-use prompts plus multi-framework / platform variants.
+- This repository is a **QA Prompt Baseline**: copy-and-use prompts with optional Lite and platform-specific modules.
 - It does not require a skill-pack structure (no `SKILL.md`, installers, or tool skill directories).
 - Quality should follow input audit, no fabrication, minimum executable output, and real links; the form stays a prompt collection and must not be conflated with `awesome-qa-skills`.
 
@@ -16,16 +16,6 @@ This standard defines the minimum quality bar for prompts, READMEs, and framewor
 - `testing-types/en/*/README.md`
 - `testing-types/zh/*/Standard-version/*.md`
 - `testing-types/en/*/Standard-version/*.md`
-- `testing-types/zh/*/CRISPE-version/*.md`
-- `testing-types/en/*/CRISPE-version/*.md`
-- `testing-types/zh/*/RISE-version/*.md`
-- `testing-types/en/*/RISE-version/*.md`
-- `testing-types/zh/*/ICIO-version/*.md`
-- `testing-types/en/*/ICIO-version/*.md`
-- `testing-types/zh/*/ROSES-version/*.md`
-- `testing-types/en/*/ROSES-version/*.md`
-- `testing-types/zh/*/LangGPT-version/*.md`
-- `testing-types/en/*/LangGPT-version/*.md`
 - `Workflows/zh/**/README.md`
 - `Workflows/en/**/README.md`
 - `Workflows/zh/*/Standard-version/*.md`
@@ -43,7 +33,7 @@ This standard defines the minimum quality bar for prompts, READMEs, and framewor
 
 ## Required Structure
 
-All non-LangGPT prompts should include:
+All prompts should include:
 
 1. Input completeness check
 2. Do not invent facts
@@ -123,13 +113,11 @@ Correct examples:
 - Final approval, rejection, release, risk acceptance, waiver, owner assignment, and schedule confirmation belong to authorized people
 - If the input contains a human decision, record it only with its verifiable source and version; never infer a completed decision from a meeting name, role presence, or workflow stage
 
-## LangGPT Special Rules
+## Testing-type versions
 
-LangGPT variants should preserve their framework style, but must still cover:
-
-- do-not-invent constraints in `Constrains` or an equivalent section
-- input audit and clarification logic in `Workflow`
-- an explicit “audit first, then output” rule in `Initialization`
+- Keep one `<Name>Prompt.md` in each module’s `Standard-version/`. Add a matching `<Name>Prompt_Lite.md` only for a distinct short task. Match filenames and purpose in both languages.
+- Lite may shorten explanations, examples and optional fields. Preserve input audits, evidence limits, non-fabrication, fallback and actionable output.
+- Link the local full prompt first and Lite when available. Keep framework concepts in the [framework guide](./prompt-frameworks/en/README.md). Preserve separate platform and tool modules and workflow roles.
 
 ## Change Checklist
 
@@ -138,7 +126,7 @@ LangGPT variants should preserve their framework style, but must still cover:
 - [ ] No hard-coded KPI is presented as a confirmed target
 - [ ] No unconditional “start immediately” instruction remains
 - [ ] Chinese and English variants follow the same behavior rules
-- [ ] Lite / Full / framework variants remain aligned on core constraints
+- [ ] Lite and full prompts remain aligned on core constraints
 - [ ] Workflow role prompts remain independent, and conditional-participation results have evidence and are not silently omitted
 - [ ] Workflow synthesis preserves role and Artifact traceability, conflicts, and evidence gaps
 - [ ] AI does not replace Human Tasks such as approval, release, waiver, or risk acceptance

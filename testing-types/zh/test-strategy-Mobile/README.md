@@ -6,17 +6,7 @@
 
 ## Prompt 文件
 
-- [CRISPE-version/TestStrategy-CRISPE-Full.md](CRISPE-version/TestStrategy-CRISPE-Full.md)
-- [CRISPE-version/TestStrategy-CRISPE-Lite.md](CRISPE-version/TestStrategy-CRISPE-Lite.md)
-- [ICIO-version/TestStrategy-ICIO-Full.md](ICIO-version/TestStrategy-ICIO-Full.md)
-- [ICIO-version/TestStrategy-ICIO-Lite.md](ICIO-version/TestStrategy-ICIO-Lite.md)
-- [LangGPT-version/TestStrategy-LangGPT-Full.md](LangGPT-version/TestStrategy-LangGPT-Full.md)
-- [LangGPT-version/TestStrategy-LangGPT-Lite.md](LangGPT-version/TestStrategy-LangGPT-Lite.md)
-- [RISE-version/TestStrategy-RISE-Full.md](RISE-version/TestStrategy-RISE-Full.md)
-- [RISE-version/TestStrategy-RISE-Lite.md](RISE-version/TestStrategy-RISE-Lite.md)
-- [ROSES-version/TestStrategy-ROSES-Full.md](ROSES-version/TestStrategy-ROSES-Full.md)
-- [ROSES-version/TestStrategy-ROSES-Lite.md](ROSES-version/TestStrategy-ROSES-Lite.md)
-- [Standard-version/TestStrategyPrompt.md](Standard-version/TestStrategyPrompt.md)
-- [Standard-version/TestStrategyPrompt_Lite.md](Standard-version/TestStrategyPrompt_Lite.md)
+- [完整版](Standard-version/TestStrategyPrompt.md) — 默认选择，适合完整分析与交付。
+- [精简版](Standard-version/TestStrategyPrompt_Lite.md) — 目标明确时快速提取重点。
 
 平台差异已从默认模块中拆出，适合只针对 移动端 场景进行分析、设计或评审。

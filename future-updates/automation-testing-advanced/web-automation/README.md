@@ -32,7 +32,7 @@ Modern, fast, and reliable web testing framework.
 - API testing alongside UI
 - Fast, reliable tests
 
-### [Cypress](cypress/)
+### [Cypress](../test-script-generation/cypress-prompts.md)
 JavaScript-based end-to-end testing framework.
 
 **Contents**:
@@ -58,14 +58,14 @@ JavaScript-based end-to-end testing framework.
 → Use [Selenium](selenium/) - Industry standard for Java
 
 **JavaScript developer?**
-→ Try [Cypress](cypress/) - Built for JS developers
+→ Try [Cypress](../test-script-generation/cypress-prompts.md) - Built for JS developers
 
 ### Use Cursor AI Roles
 
 For code generation, use the expert roles:
-- [Selenium Expert Role](../../cursor-ai/web-frameworks/selenium-role.md)
-- [Playwright Expert Role](../../cursor-ai/web-frameworks/playwright-role.md)
-- [Cypress Expert Role](../../cursor-ai/web-frameworks/cypress-role.md)
+- [Selenium Expert Role](../../guides/cursor-ai/web-frameworks/selenium-role.md)
+- [Playwright Expert Role](../../guides/cursor-ai/web-frameworks/playwright-role.md)
+- [Cypress Expert Role](../../guides/cursor-ai/web-frameworks/cypress-role.md)
 
 ---
 
@@ -87,7 +87,7 @@ For code generation, use the expert roles:
 - [API Automation](../api-automation/) - For API testing
 - [Visual Testing](../visual-testing/) - For visual regression
 - [E2E Testing](../e2e-testing/) - For end-to-end scenarios
-- [POM Pattern](../../cursor-ai/design-patterns/pom-role.md) - Page Object Model
+- [POM Pattern](../../guides/cursor-ai/design-patterns/pom-role.md) - Page Object Model
 
 ---
 
@@ -95,7 +95,7 @@ For code generation, use the expert roles:
 
 Have prompts for other web frameworks (Puppeteer, TestCafe, etc.)?
 
-See [Contribution Guidelines](../../docs/contribution-guidelines.md) for how to contribute.
+See [Contribution Guidelines](../../../CONTRIBUTING_EN.md) for how to contribute.
 
 ---
 

@@ -179,8 +179,8 @@ The AI should provide:
 ## 🔗 Related Prompts
 
 - [Postman Intermediate](postman-prompts.md) - Next level API testing
-- [REST Assured Beginner](rest-assured-beginner.md) - Code-based API testing
-- [API Testing Checklist](../../manual-qa/checklist-prompts/) - What to test
+- [REST Assured prompts](rest-assured-prompts.md) - Code-based API testing
+- [API Testing Checklist](../../manual-testing-advanced/checklist-prompts/) - What to test
 
 ## 📚 Additional Resources
 

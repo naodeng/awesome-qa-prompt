@@ -39,14 +39,10 @@ The Test Case Review module provides professional test case review guidance from
 - **Boundary Discovery:** Excelling at finding extreme boundaries and critical conditions
 - **Comprehensive Coverage:** Ensuring completeness and effectiveness of test scenarios
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
+- [Full](Standard-version/TestCaseReviewerPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/TestCaseReviewerPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ## Platform Scenario Variants
 
@@ -57,8 +53,8 @@ The Test Case Review module provides professional test case review guidance from
 
 ### Full Version Prompts
 
-- **Chinese Version:** `Standard-version/TestCaseReviewerPrompt.md` (v0.1)
-- **English Version:** `Standard-version/TestCaseReviewerPrompt.md` (v0.1)
+- **English Version:** [TestCaseReviewerPrompt.md](Standard-version/TestCaseReviewerPrompt.md) (v0.1)
+- **Chinese Version:** [TestCaseReviewerPrompt.md](../../zh/test-case-reviewer/Standard-version/TestCaseReviewerPrompt.md) (v0.1)
 - **Role:** Senior Business & Testing Expert (10+ years business frontline experience)
 - **Output Content:**
   - Review overview (basic information, review conclusion)
@@ -73,8 +69,8 @@ The Test Case Review module provides professional test case review guidance from
 
 ### Lite Version Prompts
 
-- **Chinese Version:** `Standard-version/TestCaseReviewerPrompt_Lite.md` (v0.1)
-- **English Version:** `Standard-version/TestCaseReviewerPrompt_Lite.md` (v0.1)
+- **English Version:** [TestCaseReviewerPrompt_Lite.md](Standard-version/TestCaseReviewerPrompt_Lite.md) (v0.1)
+- **Chinese Version:** [TestCaseReviewerPrompt_Lite.md](../../zh/test-case-reviewer/Standard-version/TestCaseReviewerPrompt_Lite.md) (v0.1)
 - **Features:** Quick review, focused on core points, concise output
 - **Output Content:**
   - Review overview (simplified)
@@ -120,7 +116,7 @@ Input: Completed test cases
 Output: Issue list + Improvement recommendations + Quality assessment
 Goal: Ensure test case quality meets standards
 Expected: Discover and fix issues in test cases
-```text
+```
 
 #### 2. Test Coverage Assessment
 
@@ -129,7 +125,7 @@ Input: Test case set + Requirements document
 Output: Coverage analysis + Missing scenarios + Scope recommendations
 Goal: Assess completeness of test coverage
 Expected: Identify blind spots and omissions in test coverage
-```text
+```
 
 #### 3. Risk Identification and Assessment
 
@@ -138,7 +134,7 @@ Input: Test cases + Business rules
 Output: Risk list + Risk levels + Mitigation measures
 Goal: Identify potential testing risks
 Expected: Discover and avoid testing risks in advance
-```text
+```
 
 #### 4. Test Review Meeting Preparation
 
@@ -147,7 +143,7 @@ Input: Test case document
 Output: Structured review report
 Goal: Provide professional opinions for review meetings
 Expected: Improve efficiency and quality of review meetings
-```text
+```
 
 #### 5. Extreme Edge Case Discovery
 
@@ -156,7 +152,7 @@ Input: Functional test cases
 Output: Boundary scenario list + Extreme condition test recommendations
 Goal: Discover easily overlooked boundary scenarios
 Expected: Improve testing depth and breadth
-```text
+```
 
 ## Review Dimensions
 
@@ -335,7 +331,7 @@ Expected: Improve testing depth and breadth
 | No. | Action Item | Owner | Deadline | Priority |
 |-----|------------|-------|----------|----------|
 | 1 | Add permission verification cases | Zhang San | 2025-01-18 | P0 |
-```text
+```
 
 ## Related Modules
 

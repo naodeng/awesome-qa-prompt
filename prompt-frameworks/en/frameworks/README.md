@@ -101,21 +101,10 @@ Based on QA testing scenario practices, the **ROSES framework** performs best be
 
 ## 📖 Practical Applications
 
-Each framework has practical application examples in various test types under the `testing-types/` directory:
-
-- **Standard-version/** - Standard version prompts
-- **ROSES-version/** - ROSES framework version (Full/Lite, Chinese/English)
-- **LangGPT-version/** - LangGPT framework version (Full/Lite, Chinese/English)
-- **ICIO-version/** - ICIO framework version (Full/Lite, Chinese/English)
-- **CRISPE-version/** - CRISPE framework version (Full/Lite, Chinese/English)
-- **RISE-version/** - RISE framework version (Full/Lite, Chinese/English)
+Use these frameworks to learn prompt design. For a task, open the [catalog](../../../docs/catalog/prompts-index_EN.md) and choose the full prompt or available Lite.
 
 ## 📚 References
 
 - [Prompt Engineering](https://zhuanlan.zhihu.com/p/714268516)
 - [OpenAI Prompt Engineering](https://zhuanlan.zhihu.com/p/718936272)
 - [Ten Prompt Frameworks for Creating Quality Prompts](https://juejin.cn/post/7287412759050289212)
-
----
-
-**Last Updated**: 2025-01-26

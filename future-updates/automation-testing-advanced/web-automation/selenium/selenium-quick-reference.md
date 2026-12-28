@@ -110,9 +110,9 @@ driver.save_screenshot("screenshot.png")
 
 ## 🔗 Related Prompts
 
-- [Selenium Role](../../cursor-ai/selenium-role.md) - Full Selenium expert guidance
-- [POM Pattern](../../cursor-ai/pom-role.md) - Page Object Model
-- [Web Automation](../test-script-generation/) - Complete test generation
+- [Selenium Role](../../../guides/cursor-ai/web-frameworks/selenium-role.md) - Full Selenium expert guidance
+- [POM Pattern](../../../guides/cursor-ai/design-patterns/pom-role.md) - Page Object Model
+- [Web Automation](../../test-script-generation/) - Complete test generation
 
 ## 💡 Pro Tips
 

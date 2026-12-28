@@ -41,17 +41,19 @@ Return:
 2. Known information, gaps, assumptions, and risks
 3. For every test, check in order: intended behavior, production behavior exercised, observable business outcome, expected-value independence, whether the subject is mocked or replaced, whether failures are swallowed, whether wrong production can pass, and a candidate minimal regression.
 4. Classification threshold: label STRONG only when all of an independent expected value, observable business assertion, and candidate minimal regression are present; missing any one is WEAK. Label FAKE for no meaningful assertion, a mocked subject under test, swallowed failure, or call/existence/coverage-only checks. Use Needs confirmation when evidence is insufficient. A candidate minimal regression is a static inference; do not claim it is proven to fail without mutation-test or human-review evidence.
-5. Result table:
+5. Result table: rate confidence High, Medium or Low by the available test, implementation and business evidence. Rate potential business impact High, Medium or Low, or use Needs confirmation when unknown.
 
 | Case reference | Classification | Confidence | Impact | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong production can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 6. Missing scenarios and unconfirmed side effects
 7. Clarifying questions and human review items
 8. Self-check: unsupported status codes, invented fields, and unverifiable assertions
 
-## Classification Example
+## Classification Examples
 
-| Case reference | Classification | Confidence | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong production can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `POST /orders` | WEAK | High | Creates order; state unverified | Status assertion | Not replaced | Transport success only | Persisted unpaid | Assert order state and amount |
+This fictional summary lists all assertions and replacements for the case. Implementation and impact evidence are missing, so confidence is low and impact needs confirmation. The candidate regression illustrates a possible missed defect.
+
+| Case reference | Classification | Confidence | Impact | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong production can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `POST /orders` | WEAK | Low | Needs confirmation | Creates order; state unverified | `expect(status).toBe(200)` | Not replaced | Transport success only | Return 200 without saving the order | Assert order state and amount |

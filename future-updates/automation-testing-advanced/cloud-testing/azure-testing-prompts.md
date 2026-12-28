@@ -109,7 +109,7 @@ Generate:
 
 ## 3. Azure Functions Testing
 
-```
+````
 Generate Azure Functions testing scenarios:
 
 Function: [HTTP_TRIGGER/TIMER_TRIGGER/BLOB_TRIGGER]
@@ -172,7 +172,7 @@ Generate:
 - Integration test scenarios
 - Performance benchmarks
 - Error handling validation
-```
+````
 
 ## 4. Azure SQL Database Testing
 
@@ -347,7 +347,7 @@ Generate:
 
 ## 7. Azure DevOps Pipeline Testing
 
-```
+````
 Generate Azure DevOps CI/CD testing scenarios:
 
 Pipeline: [BUILD/RELEASE/MULTI-STAGE]
@@ -425,7 +425,7 @@ Generate:
 - Deployment validation
 - Approval workflow tests
 - Rollback procedures
-```
+````
 
 ## 8. Azure Cosmos DB Testing
 

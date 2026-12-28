@@ -36,30 +36,26 @@ The Mobile Testing module provides comprehensive mobile application testing guid
 - **Cloud Testing:** Cloud-based device farms
 - **Crowd Testing:** Real users in real environments
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
-
-### Chinese Prompts
-
-- **File:** `Standard-version/MobileTestingPrompt.md`
-- **Role:** Senior Mobile Testing Expert (10+ years experience)
-- **Use Case:** Chinese project teams, mobile testing requirements
+- [Full](Standard-version/MobileTestingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/MobileTestingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ### English Prompts
 
-- **File:** `Standard-version/MobileTestingPrompt.md`
+- **File:** [MobileTestingPrompt.md](Standard-version/MobileTestingPrompt.md)
 - **Role:** Senior Mobile Testing Expert
 - **Use Case:** International teams, English project environments
 
+### Chinese Prompts
+
+- **File:** [MobileTestingPrompt.md](../../zh/mobile-testing/Standard-version/MobileTestingPrompt.md)
+- **Role:** Senior Mobile Testing Expert (10+ years experience)
+- **Use Case:** Chinese project teams, mobile testing requirements
+
 ### Lite Version Prompts
 
-- **File:** `Standard-version/MobileTestingPrompt_Lite.md` / `Standard-version/MobileTestingPrompt_Lite.md`
+- **File:** [MobileTestingPrompt_Lite.md](Standard-version/MobileTestingPrompt_Lite.md)
 - **Features:** Quick start, focused on core mobile testing concepts
 - **Use Case:** Quick mobile testing and basic validation
 

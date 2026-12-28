@@ -41,17 +41,19 @@ Return:
 2. Known information, gaps, assumptions, and risks
 3. For every test, check in order: intended behavior, production behavior exercised, observable business outcome, expected-value independence, whether the subject is mocked or replaced, whether failures are swallowed, whether wrong production can pass, and a candidate minimal regression.
 4. Classification threshold: label STRONG only when all of an independent expected value, observable business assertion, and candidate minimal regression are present; missing any one is WEAK. Label FAKE for no meaningful assertion, a mocked subject under test, swallowed failure, or call/existence/coverage-only checks. Use Needs confirmation when evidence is insufficient. A candidate minimal regression is a static inference; do not claim it is proven to fail without mutation-test or human-review evidence.
-5. Result table:
+5. Result table: rate confidence High, Medium or Low by the available test, implementation and business evidence. Rate potential business impact High, Medium or Low, or use Needs confirmation when unknown.
 
 | Test reference | Classification | Confidence | Impact | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong production can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 6. Missing behavior or unreliable test patterns (STRONG: likely catches realistic regressions; WEAK: misses important validation; FAKE: offers little or no regression protection)
 7. Clarifying questions and human review items
 8. Self-check: unsupported conclusions, unobservable assertions, and invented facts
 
-## Classification Example
+## Classification Examples
 
-| Test reference | Classification | Confidence | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong production can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `calculatesTotal` | WEAK | High | Calculates total; only non-null checked | `not.toBeNull()` | Not replaced | Wrong amount still returns an object | Wrong tax rate | Assert independently calculated total |
+This fictional summary lists all assertions and replacements for the case. Implementation and impact evidence are missing, so confidence is low and impact needs confirmation. The candidate regression illustrates a possible missed defect.
+
+| Test reference | Classification | Confidence | Impact | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong production can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `calculatesTotal` | FAKE | Low | Needs confirmation | Calculates total; only non-null checked | `not.toBeNull()` | Not replaced | Wrong amount still returns an object | Wrong tax rate | Assert independently calculated total |

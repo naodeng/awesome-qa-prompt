@@ -2,7 +2,7 @@
 
 # QA Prompt Virtual Catalog
 
-Navigation follows cross-phase workflows and four capability layers. Files remain in their existing directories. Links prefer Standard versions. Equivalent topics reuse existing entries; differing module names are shown.
+Navigation follows cross-phase workflows and four capability layers. Files remain in their existing directories. Links open the full prompt or its module page. For shorter tasks choose Lite on the module page when available. Equivalent topics reuse existing entries; differing module names are shown.
 
 The capability structure follows [awesome-qa-skills](https://github.com/naodeng/awesome-qa-skills). Skill governance entries are copyable prompts; legacy prompts without a corresponding Skills topic are listed under relevant topics.
 

@@ -65,7 +65,7 @@ Prefer defaults; do not present a framework menu.
 tests/
   conftest.py          # base_url / auth / api_client fixtures
   test_<resource>.py   # one file per resource or critical flow
-```text
+```
 
 Optional (only when the user wants a runnable skeleton): `requirements.txt` (`pytest`, `requests`), `pytest.ini` (markers).
 

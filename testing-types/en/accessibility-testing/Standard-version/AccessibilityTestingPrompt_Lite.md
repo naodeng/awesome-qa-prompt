@@ -33,7 +33,9 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ## Accessibility Testing Plan: [Product Name]
 
 ### Testing Overview
@@ -77,7 +79,7 @@ describe('Accessibility Tests', () => {
     expect(results.violations).toHaveLength(0);
   });
 });
-```text
+```
 
 #### Scanning Focus
 - **HTML Semantics:** Correct use of HTML tags
@@ -103,7 +105,7 @@ Verification Points:
 - [ ] Focus indicators clearly visible
 - [ ] No keyboard trap issues
 - [ ] Shortcuts work normally
-```text
+```
 
 #### Screen Reader Testing
 **Test Tools:** NVDA (Windows) / VoiceOver (Mac/iOS)
@@ -121,7 +123,7 @@ Verification Points:
 - [ ] Links and buttons have descriptive text
 - [ ] Form controls have associated labels
 - [ ] Error messages clear and understandable
-```text
+```
 
 #### Color Contrast Testing
 **Test Tools:** WebAIM Contrast Checker
@@ -137,7 +139,7 @@ Test Items:
 - [ ] Button text vs button background
 - [ ] Form control borders vs background
 - [ ] Focus indicators vs background
-```text
+```
 
 ### Mobile Device Testing
 
@@ -155,7 +157,7 @@ Verification Points:
 - [ ] Gesture navigation smooth and natural
 - [ ] Voice feedback clear and accurate
 - [ ] Rotor functionality works normally
-```text
+```
 
 #### Android TalkBack Testing
 ```
@@ -171,7 +173,7 @@ Verification Points:
 - [ ] Linear navigation order reasonable
 - [ ] Gesture shortcuts effective
 - [ ] Voice feedback content accurate
-```text
+```
 
 ### Issue Classification and Fixes
 
@@ -192,7 +194,7 @@ Verification Points:
 <!-- Correct -->
 <img src="logo.png" alt="Company Name">
 <img src="decorative.png" alt="" role="presentation">
-```text
+```
 
 **Form control missing label:**
 ```html
@@ -202,7 +204,7 @@ Verification Points:
 <!-- Correct -->
 <label for="username">Username</label>
 <input type="text" id="username" placeholder="Please enter username">
-```text
+```
 
 **Button missing accessible name:**
 ```html
@@ -211,7 +213,7 @@ Verification Points:
 
 <!-- Correct -->
 <button aria-label="Delete"><i class="icon-delete"></i></button>
-```text
+```
 
 ### Test Report
 
@@ -266,7 +268,7 @@ Verification Points:
 - **User Satisfaction:** Users with disabilities usability testing pass
 - **Tool Compatibility:** Good compatibility with mainstream assistive technologies
 - **Continuous Improvement:** Establish accessibility continuous improvement mechanisms
-```
+````
 
 ---
 
@@ -278,4 +280,4 @@ Verification Points:
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, check whether focus returns to the trigger when a dialog closes.

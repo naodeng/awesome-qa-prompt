@@ -6,19 +6,7 @@ This is the standalone Mobile variant of Requirements Analysis. Return to the [d
 
 ## Prompt Files
 
-- [CRISPE-version/RequirementsAnalysis-CRISPE-Full.md](CRISPE-version/RequirementsAnalysis-CRISPE-Full.md)
-- [CRISPE-version/RequirementsAnalysis-CRISPE-Lite.md](CRISPE-version/RequirementsAnalysis-CRISPE-Lite.md)
-- [ICIO-version/RequirementsAnalysis-ICIO-Full.md](ICIO-version/RequirementsAnalysis-ICIO-Full.md)
-- [ICIO-version/RequirementsAnalysis-ICIO-Lite.md](ICIO-version/RequirementsAnalysis-ICIO-Lite.md)
-- [LangGPT-version/RequirementsAnalysis-LangGPT-Full.md](LangGPT-version/RequirementsAnalysis-LangGPT-Full.md)
-- [LangGPT-version/RequirementsAnalysis-LangGPT-Lite.md](LangGPT-version/RequirementsAnalysis-LangGPT-Lite.md)
-- [RISE-version/RequirementsAnalysis-RISE-Full.md](RISE-version/RequirementsAnalysis-RISE-Full.md)
-- [RISE-version/RequirementsAnalysis-RISE-Lite.md](RISE-version/RequirementsAnalysis-RISE-Lite.md)
-- [ROSES-version/RequirementsAnalysis-ROSES-Full.md](ROSES-version/RequirementsAnalysis-ROSES-Full.md)
-- [ROSES-version/RequirementsAnalysis-ROSES-Lite.md](ROSES-version/RequirementsAnalysis-ROSES-Lite.md)
-- [Standard-version/RequirementsAnalysisPrompt.md](Standard-version/RequirementsAnalysisPrompt.md)
-- [Standard-version/RequirementsAnalysisPrompt_Lean.md](Standard-version/RequirementsAnalysisPrompt_Lean.md)
-- [Standard-version/RequirementsAnalysisPrompt_Lite.md](Standard-version/RequirementsAnalysisPrompt_Lite.md)
-- [Standard-version/RequirementsAnalysisPrompt_Plus.md](Standard-version/RequirementsAnalysisPrompt_Plus.md)
+- [Full](Standard-version/RequirementsAnalysisPrompt.md) — Reconcile sources, trace conflicts and assess testability.
+- [Lite](Standard-version/RequirementsAnalysisPrompt_Lite.md) — Summarize scope, positive, exceptional and boundary cases, and risks. Request a 300-word limit if needed.
 
 Platform-specific concerns are separated from the default module for focused Mobile analysis, design, or review.

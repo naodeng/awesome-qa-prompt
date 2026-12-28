@@ -103,7 +103,9 @@ Before producing the main output, run an input audit:
 
 Please output bug reports in the following Markdown format:
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ---
 
 ## Bug Report #[Bug ID]
@@ -244,7 +246,7 @@ N. [Observe results, record actual problems that occurred]
 [Communication content and conclusions]
 
 ---
-```text
+````
 
 ---
 
@@ -368,4 +370,4 @@ N. [Observe results, record actual problems that occurred]
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+Justify severity by impact and priority by urgency. Capture minimal reproduction conditions, comparison environment, expected behavior source and sanitized evidence. Label unverified causes as hypotheses. For example, report occurrences and total attempts for an intermittent defect when recorded.

@@ -13,7 +13,8 @@ const requiredFields = [
   'candidateMinimalRegression',
   'missingAssertionRevision',
 ];
-const classifications = new Set(['STRONG', 'WEAK', 'FAKE', '待确认', 'Needs confirmation']);
+const pending = new Set(['待确认', 'Needs confirmation']);
+const classifications = new Set(['STRONG', 'WEAK', 'FAKE', ...pending]);
 const levels = new Set(['High', 'Medium', 'Low', '高', '中', '低']);
 const errors = [];
 
@@ -34,9 +35,11 @@ if (errors.length === 0) {
       for (const field of requiredFields) if (typeof result[field] !== 'string' || result[field].trim() === '') errors.push(`Result ${index + 1} is missing ${field}.`);
       if (!classifications.has(result.classification)) errors.push(`Result ${index + 1} has invalid classification ${result.classification}.`);
       if (!levels.has(result.confidence)) errors.push(`Result ${index + 1} has invalid confidence ${result.confidence}.`);
-      if (!levels.has(result.impact)) errors.push(`Result ${index + 1} has invalid impact ${result.impact}.`);
+      if (!levels.has(result.impact) && !pending.has(result.impact)) errors.push(`Result ${index + 1} has invalid impact ${result.impact}.`);
     }
-    if (output.results[0].classification !== fixture.expectedClassification) {
+    const actual = output.results[0].classification;
+    const expected = fixture.expectedClassification;
+    if (actual !== expected && !(pending.has(actual) && pending.has(expected))) {
       errors.push(`Expected ${fixture.expectedClassification} for ${fixture.id}, received ${output.results[0].classification}.`);
     }
   }
@@ -48,4 +51,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('Prompt review model-output evaluation passed.');
+console.log('Prompt review schema and classification checks passed.');

@@ -89,7 +89,7 @@ perf/
   resources/
     data/                # optional: feeder CSV (placeholder notes only)
   README.md              # how to run, system property / env var names
-```text
+```
 
 **Injection / run defaults**
 
@@ -106,7 +106,7 @@ Mirror k6’s `http_req_duration` p95 / `http_req_failed` with a Gatling global 
 assertions:
   - global responseTime percentile(95) < 500   # assumption — confirm
   - global failedRequests percent < 1          # assumption — confirm
-```text
+```
 
 DSL sketch (pick one language shape for the project; do not mix casually):
 
@@ -115,7 +115,7 @@ DSL sketch (pick one language shape for the project; do not mix casually):
   global.responseTime.percentile(95).lt(500),  // assumption
   global.failedRequests.percent.lt(1)            // assumption
 )
-```text
+```
 
 - Prefer request-scoped assertions for critical names, not one vague global line
 - When the user provides an SLA, use their numbers and cite the source

@@ -65,7 +65,7 @@
 tests/
   conftest.py          # base_url / auth / api_client fixtures
   test_<resource>.py   # 按资源或业务流程分文件
-```text
+```
 
 可选（仅当用户要可运行骨架时再展开）：`requirements.txt`（`pytest`、`requests`）、`pytest.ini`（marker）。
 

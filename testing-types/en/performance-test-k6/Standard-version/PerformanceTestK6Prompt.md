@@ -87,7 +87,7 @@ perf/
     <flow-or-api>.js      # main scenario entry
   data/                  # optional: CSV etc. (placeholder notes only)
   README.md              # how to run, env var names
-```text
+```
 
 **options / run defaults**
 
@@ -102,7 +102,7 @@ thresholds: {
   http_req_failed: ['rate<0.01'],           // error rate < 1% (assumption — confirm)
   http_req_duration: ['p(95)<500'],         // p95 < 500ms (assumption — confirm)
 }
-```text
+```
 
 - Prefer thresholds bound to critical transaction tags/groups, not one vague global sentence
 - When the user provides an SLA, use their numbers and cite the source

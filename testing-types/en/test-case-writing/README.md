@@ -38,30 +38,26 @@ The Test Case Writing module provides professional test case design and writing 
 - **Boundary Test Cases:** Edge cases and limits
 - **Integration Test Cases:** Component interaction testing
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
-
-### Chinese Prompts
-
-- **File:** `Standard-version/TestCaseWritingPrompt.md`
-- **Role:** Senior Test Case Designer (10+ years experience)
-- **Use Case:** Chinese project teams, test case writing requirements
+- [Full](Standard-version/TestCaseWritingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/TestCaseWritingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ### English Prompts
 
-- **File:** `Standard-version/TestCaseWritingPrompt.md`
+- **File:** [TestCaseWritingPrompt.md](Standard-version/TestCaseWritingPrompt.md)
 - **Role:** Senior Test Case Designer
 - **Use Case:** International teams, English project environments
 
+### Chinese Prompts
+
+- **File:** [TestCaseWritingPrompt.md](../../zh/test-case-writing/Standard-version/TestCaseWritingPrompt.md)
+- **Role:** Senior Test Case Designer (10+ years experience)
+- **Use Case:** Chinese project teams, test case writing requirements
+
 ### Lite Version Prompts
 
-- **File:** `Standard-version/TestCaseWritingPrompt_Lite.md` / `Standard-version/TestCaseWritingPrompt_Lite.md`
+- **File:** [TestCaseWritingPrompt_Lite.md](Standard-version/TestCaseWritingPrompt_Lite.md)
 - **Features:** Quick start, focused on core test case elements
 - **Use Case:** Quick test case creation and basic documentation
 

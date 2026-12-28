@@ -29,24 +29,20 @@ AI辅助测试模块提供了将人工智能技术应用于软件测试的专业
 - **自然语言处理：** 需求分析、缺陷分类、报告生成
 - **计算机视觉：** 视觉测试、UI变化检测
 
-## 文件说明
-
 ## 版本选择建议
 
-- `Standard-version/`：默认推荐，适合大多数实际场景
-- `*_Lite.md`：信息较少、希望快速产出时使用
-- `*_Lean.md`：仅在该模块提供 Lean 版本时使用，适合更克制的输出
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`：适合你明确需要特定提示框架时再选用
+- [完整版](Standard-version/AIAssistedTestingPrompt.md) — 默认选择，适合完整分析与交付。
+- [精简版](Standard-version/AIAssistedTestingPrompt_Lite.md) — 目标明确时快速提取重点。
 
 ### 中文提示词
 
-- **文件：** `Standard-version/AIAssistedTestingPrompt.md`
+- **文件：** [AIAssistedTestingPrompt.md](Standard-version/AIAssistedTestingPrompt.md)
 - **角色：** 资深AI辅助测试专家 (12年+测试经验，5年+AI应用经验)
 - **适用场景：** 中文项目团队，AI技术在测试中的应用
 
 ### 英文提示词
 
-- **文件：** `../../en/ai-assisted-testing/Standard-version/AIAssistedTestingPrompt.md`
+- **文件：** [AIAssistedTestingPrompt.md](../../en/ai-assisted-testing/Standard-version/AIAssistedTestingPrompt.md)
 - **角色：** Senior AI-Assisted Testing Expert
 - **适用场景：** 国际化团队，英文项目环境
 
@@ -55,8 +51,8 @@ AI辅助测试模块提供了将人工智能技术应用于软件测试的专业
 ### 快速开始
 
 1. **选择提示词文件**
-   - 中文项目使用 `Standard-version/AIAssistedTestingPrompt.md`
-   - 英文项目使用 `../../en/ai-assisted-testing/Standard-version/AIAssistedTestingPrompt.md`
+   - 中文项目使用 [AIAssistedTestingPrompt.md](Standard-version/AIAssistedTestingPrompt.md)
+   - 英文项目使用 [AIAssistedTestingPrompt.md](../../en/ai-assisted-testing/Standard-version/AIAssistedTestingPrompt.md)
 
 2. **准备输入材料**
    ```
@@ -80,7 +76,7 @@ AI辅助测试模块提供了将人工智能技术应用于软件测试的专业
 输入：需求文档 + 历史测试数据
 输出：自动生成的测试用例和测试场景
 价值：提升测试用例生成效率300%
-```text
+```
 
 #### 2. 缺陷预测分析
 
@@ -88,7 +84,7 @@ AI辅助测试模块提供了将人工智能技术应用于软件测试的专业
 输入：代码变更 + 历史缺陷数据
 输出：缺陷风险评估和预测报告
 价值：提前识别80%的潜在缺陷
-```text
+```
 
 #### 3. 测试选择优化
 
@@ -96,7 +92,7 @@ AI辅助测试模块提供了将人工智能技术应用于软件测试的专业
 输入：测试用例集 + 时间约束
 输出：最优的测试执行计划
 价值：在有限时间内最大化测试价值
-```text
+```
 
 #### 4. 自愈脚本开发
 
@@ -104,7 +100,7 @@ AI辅助测试模块提供了将人工智能技术应用于软件测试的专业
 输入：现有测试脚本 + 失败日志
 输出：具有自愈能力的测试脚本
 价值：减少60%的脚本维护成本
-```text
+```
 
 ## 技术要求
 

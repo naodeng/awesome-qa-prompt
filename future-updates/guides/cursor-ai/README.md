@@ -90,9 +90,9 @@ Use Java and include proper waits.
 
 ## 🔗 Related Resources
 
-- [Using with Cursor AI](../docs/using-with-cursor.md) - Complete integration guide
-- [Using with GitHub Copilot](../docs/using-with-copilot.md) - Copilot integration
-- [Prompt Writing Guide](../docs/prompt-writing-guide.md) - Write better prompts
+- Using with Cursor AI (historical reference, file unavailable) - Complete integration guide
+- Using with GitHub Copilot (historical reference, file unavailable) - Copilot integration
+- [Prompt Writing Guide](../../../PROMPT_AUTHORING_STANDARD_EN.md) - Write better prompts
 
 ---
 

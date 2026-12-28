@@ -242,8 +242,8 @@ The AI should provide:
 
 - [Test Case Creation](../test-case-creation/functional-prompts.md) - For structured test cases
 - [Bug Reporting](../bug-reporting/) - For documenting found issues
-- [Risk Analysis](../../ai-assisted-qa/risk-analysis-prompts.md) - For risk-based testing
-- [Usability Testing](usability-testing-prompts.md) - For UX exploration
+- [Risk Analysis](../../ai-assisted-testing-advanced/risk-analysis-prompts.md) - For risk-based testing
+- [Usability Testing](../usability-testing/usability-testing-prompts.md) - For UX exploration
 
 ## 📚 Additional Resources
 

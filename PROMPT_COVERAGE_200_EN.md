@@ -2,7 +2,7 @@
 
 # 205-Capability QA Prompt Catalog
 
-This catalog reorganizes the numbered 1–205 capability list into ten usage-oriented categories. Every item links to its English module entry and copy-ready Standard Prompt; numbering and module mapping mirror the Chinese catalog.
+This catalog reorganizes the numbered 1–205 capability list into ten usage-oriented categories. Every item links to its English module entry and copy-ready full prompt. Choose Lite on the module page when available. Numbering and module mappings mirror the Chinese catalog.
 
 > “Covered” means that a bilingual Prompt Baseline exists in this repository. It does not mean that tests were run against a real system or that any result was verified.
 

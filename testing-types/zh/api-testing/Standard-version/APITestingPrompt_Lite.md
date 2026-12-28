@@ -36,7 +36,9 @@
 
 ## 输出格式
 
-```markdown
+> 以下模板中的数据、阈值、状态和工具仅为示例。输出时按输入替换，缺失项标待确认。仅提供设计或分析，不代为运行命令、修改环境或作出审批决定。
+
+````markdown
 ## API测试方案：[API系统名称]
 
 ### 测试概述
@@ -108,7 +110,7 @@ pm.test("Response has user data", function () {
     pm.expect(responseJson).to.have.property('id');
     pm.expect(responseJson.name).to.eql('Test User');
 });
-```text
+```
 
 #### AT-002：数据查询API测试
 **API信息：**
@@ -153,7 +155,7 @@ load_test:
       assertions:
         - response_code: 201
         - response_time: < 1000ms
-```text
+```
 
 **性能指标要求：**
 - **响应时间：** P95 [待确认]
@@ -192,7 +194,7 @@ curl -X DELETE "https://api.example.com/users/123" \
 
 # 预期：403 Forbidden
 
-```text
+```
 
 **输入验证测试：**
 ```bash
@@ -212,7 +214,7 @@ curl -X POST "https://api.example.com/users" \
 curl -X POST "https://api.example.com/users" \
   -H "Content-Type: application/json" \
   -d '{"name": "'$(python -c "print('A' * 10000)")'"}'
-```text
+```
 
 ### 契约测试
 
@@ -253,7 +255,7 @@ describe('User API Contract', () => {
     expect(user.name).toBe('John Doe');
   });
 });
-```text
+```
 
 ### 自动化框架
 
@@ -282,7 +284,7 @@ api-test-framework/
 │   └── products.json
 └── reports/
     └── test-results.html
-```text
+```
 
 #### CI/CD集成
 ```yaml
@@ -315,7 +317,7 @@ jobs:
           name: API Test Results
           path: target/surefire-reports/*.xml
           reporter: java-junit
-```text
+```
 
 ### 数据管理
 
@@ -340,7 +342,7 @@ public Object[][] userData() {
 public void testCreateUser(String name, String email, int expectedStatus) {
     // 测试逻辑
 }
-```text
+```
 
 ### 测试报告
 
@@ -363,7 +365,7 @@ public void testCreateUser(String name, String email, int expectedStatus) {
 - **安全加固：** 安全漏洞修复建议
 - **功能完善：** 功能缺陷修复建议
 - **监控告警：** API监控和告警机制建议
-```
+````
 
 ---
 
@@ -375,4 +377,4 @@ public void testCreateUser(String name, String email, int expectedStatus) {
 4. 对所有建议给出简短依据，并优先给出最小可执行方案。
 5. 仅在用户明确要求或上下文足够时，补充脚本、配置、示例代码或扩展方案。
 
-**请在收到输入后，先完成输入审计，再输出正式结果。**
+例如，创建成功后按契约回查状态，不能只断言状态码。

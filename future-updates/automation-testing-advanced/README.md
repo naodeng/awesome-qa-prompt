@@ -185,9 +185,9 @@ Parallel and distributed test execution.
 
 ## 📖 Related Resources
 
-- [Cursor AI Roles](../cursor-ai/) - Framework-specific expert roles
-- [Examples](../examples/sample-automation-code.md) - Real-world code examples
-- [Prompt Writing Guide](../docs/prompt-writing-guide.md) - Write better prompts
+- [Cursor AI Roles](../guides/cursor-ai/) - Framework-specific expert roles
+- [Current usage examples](../../docs/examples_EN.md)
+- [Prompt Writing Guide](../../PROMPT_AUTHORING_STANDARD_EN.md) - Write better prompts
 
 ## 🚀 Best Practices
 
@@ -199,7 +199,7 @@ Parallel and distributed test execution.
 
 ## 🤝 Contributing
 
-Have automation prompts to share? See our [contribution guidelines](../docs/contribution-guidelines.md).
+Have automation prompts to share? See our [contribution guidelines](../../CONTRIBUTING_EN.md).
 
 ---
 

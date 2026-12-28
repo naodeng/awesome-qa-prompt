@@ -36,30 +36,26 @@ The AI-Assisted Testing module provides comprehensive AI-powered testing guidanc
 - **API Testing:** Smart API test generation and validation
 - **Performance Testing:** AI-driven performance analysis
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
-
-### Chinese Prompts
-
-- **File:** `Standard-version/AIAssistedTestingPrompt.md`
-- **Role:** Senior AI Testing Expert (10+ years experience)
-- **Use Case:** Chinese project teams, AI testing implementation
+- [Full](Standard-version/AIAssistedTestingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/AIAssistedTestingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ### English Prompts
 
-- **File:** `Standard-version/AIAssistedTestingPrompt.md`
+- **File:** [AIAssistedTestingPrompt.md](Standard-version/AIAssistedTestingPrompt.md)
 - **Role:** Senior AI Testing Expert
 - **Use Case:** International teams, English project environments
 
+### Chinese Prompts
+
+- **File:** [AIAssistedTestingPrompt.md](../../zh/ai-assisted-testing/Standard-version/AIAssistedTestingPrompt.md)
+- **Role:** Senior AI Testing Expert (10+ years experience)
+- **Use Case:** Chinese project teams, AI testing implementation
+
 ### Lite Version Prompts
 
-- **File:** `Standard-version/AIAssistedTestingPrompt_Lite.md` / `Standard-version/AIAssistedTestingPrompt_Lite.md`
+- **File:** [AIAssistedTestingPrompt_Lite.md](Standard-version/AIAssistedTestingPrompt_Lite.md)
 - **Features:** Quick start, focused on core AI testing concepts
 - **Use Case:** Quick AI testing assessment and basic implementation
 

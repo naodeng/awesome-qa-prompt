@@ -6,17 +6,7 @@ This is the standalone Web variant of Test Case Writing. Return to the [default 
 
 ## Prompt Files
 
-- [CRISPE-version/TestCaseWriting-CRISPE-Full.md](CRISPE-version/TestCaseWriting-CRISPE-Full.md)
-- [CRISPE-version/TestCaseWriting-CRISPE-Lite.md](CRISPE-version/TestCaseWriting-CRISPE-Lite.md)
-- [ICIO-version/TestCaseWriting-ICIO-Full.md](ICIO-version/TestCaseWriting-ICIO-Full.md)
-- [ICIO-version/TestCaseWriting-ICIO-Lite.md](ICIO-version/TestCaseWriting-ICIO-Lite.md)
-- [LangGPT-version/TestCaseWriting-LangGPT-Full.md](LangGPT-version/TestCaseWriting-LangGPT-Full.md)
-- [LangGPT-version/TestCaseWriting-LangGPT-Lite.md](LangGPT-version/TestCaseWriting-LangGPT-Lite.md)
-- [RISE-version/TestCaseWriting-RISE-Full.md](RISE-version/TestCaseWriting-RISE-Full.md)
-- [RISE-version/TestCaseWriting-RISE-Lite.md](RISE-version/TestCaseWriting-RISE-Lite.md)
-- [ROSES-version/TestCaseWriting-ROSES-Full.md](ROSES-version/TestCaseWriting-ROSES-Full.md)
-- [ROSES-version/TestCaseWriting-ROSES-Lite.md](ROSES-version/TestCaseWriting-ROSES-Lite.md)
-- [Standard-version/TestCaseWritingPrompt.md](Standard-version/TestCaseWritingPrompt.md)
-- [Standard-version/TestCaseWritingPrompt_Lite.md](Standard-version/TestCaseWritingPrompt_Lite.md)
+- [Full](Standard-version/TestCaseWritingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/TestCaseWritingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 Platform-specific concerns are separated from the default module for focused Web analysis, design, or review.

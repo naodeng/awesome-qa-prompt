@@ -101,21 +101,10 @@ RISE 框架简洁明了，包含角色、输入、步骤和期望四个要素，
 
 ## 📖 实际应用
 
-每个框架在 `testing-types/` 目录下的各个测试类型中都有实际应用示例：
-
-- **Standard-version/** - 标准版本提示词
-- **ROSES-version/** - ROSES 框架版本（完整版/精简版，中英文）
-- **LangGPT-version/** - LangGPT 框架版本（完整版/精简版，中英文）
-- **ICIO-version/** - ICIO 框架版本（完整版/精简版，中英文）
-- **CRISPE-version/** - CRISPE 框架版本（完整版/精简版，中英文）
-- **RISE-version/** - RISE 框架版本（完整版/精简版，中英文）
+框架用于学习表达方法。实际任务请从[分类索引](../../../docs/catalog/prompts-index.md)进入模块，选用完整版或已有的 Lite。
 
 ## 📚 参考资料
 
 - [Prompt Engineering 提示工程](https://zhuanlan.zhihu.com/p/714268516)
 - [OpenAI Prompt Engineering](https://zhuanlan.zhihu.com/p/718936272)
 - [十种 Prompt 框架，快速创作优质的 Prompt](https://juejin.cn/post/7287412759050289212)
-
----
-
-**最后更新**: 2025-01-26

@@ -36,7 +36,9 @@
 
 ## 输出格式
 
-```markdown
+> 以下模板中的数据、阈值、状态和工具仅为示例。输出时按输入替换，缺失项标待确认。仅提供设计或分析，不代为运行命令、修改环境或作出审批决定。
+
+````markdown
 ## 可访问性测试方案：[产品名称]
 
 ### 测试概述
@@ -80,7 +82,7 @@ describe('Accessibility Tests', () => {
     expect(results.violations).toHaveLength(0);
   });
 });
-```text
+```
 
 #### 扫描重点
 - **HTML语义：** 正确使用HTML标签
@@ -106,7 +108,7 @@ describe('Accessibility Tests', () => {
 - [ ] 焦点指示器清晰可见
 - [ ] 无键盘陷阱问题
 - [ ] 快捷键正常工作
-```text
+```
 
 #### 屏幕阅读器测试
 **测试工具：** NVDA (Windows) / VoiceOver (Mac/iOS)
@@ -124,7 +126,7 @@ describe('Accessibility Tests', () => {
 - [ ] 链接和按钮有描述性文本
 - [ ] 表单控件有关联标签
 - [ ] 错误信息清晰易懂
-```text
+```
 
 #### 色彩对比度测试
 **测试工具：** WebAIM Contrast Checker
@@ -140,7 +142,7 @@ describe('Accessibility Tests', () => {
 - [ ] 按钮文本 vs 按钮背景
 - [ ] 表单控件边框 vs 背景
 - [ ] 焦点指示器 vs 背景
-```text
+```
 
 ### 移动设备测试
 
@@ -158,7 +160,7 @@ describe('Accessibility Tests', () => {
 - [ ] 手势导航流畅自然
 - [ ] 语音反馈清晰准确
 - [ ] 转子功能正常工作
-```text
+```
 
 #### Android TalkBack测试
 ```
@@ -174,7 +176,7 @@ describe('Accessibility Tests', () => {
 - [ ] 线性导航顺序合理
 - [ ] 手势快捷键有效
 - [ ] 语音反馈内容准确
-```text
+```
 
 ### 问题分类和修复
 
@@ -195,7 +197,7 @@ describe('Accessibility Tests', () => {
 <!-- 正确 -->
 <img src="logo.png" alt="公司名称">
 <img src="decorative.png" alt="" role="presentation">
-```text
+```
 
 **表单控件缺少标签：**
 ```html
@@ -205,7 +207,7 @@ describe('Accessibility Tests', () => {
 <!-- 正确 -->
 <label for="username">用户名</label>
 <input type="text" id="username" placeholder="请输入用户名">
-```text
+```
 
 **按钮缺少可访问名称：**
 ```html
@@ -214,7 +216,7 @@ describe('Accessibility Tests', () => {
 
 <!-- 正确 -->
 <button aria-label="删除"><i class="icon-delete"></i></button>
-```text
+```
 
 ### 测试报告
 
@@ -269,7 +271,7 @@ describe('Accessibility Tests', () => {
 - **用户满意：** 残障用户可用性测试通过
 - **工具兼容：** 主流辅助技术良好兼容
 - **持续改进：** 建立可访问性持续改进机制
-```
+````
 
 ---
 
@@ -281,4 +283,4 @@ describe('Accessibility Tests', () => {
 4. 对所有建议给出简短依据，并优先给出最小可执行方案。
 5. 仅在用户明确要求或上下文足够时，补充脚本、配置、示例代码或扩展方案。
 
-**请在收到输入后，先完成输入审计，再输出正式结果。**
+例如，弹窗关闭后检查焦点能否回到触发控件。

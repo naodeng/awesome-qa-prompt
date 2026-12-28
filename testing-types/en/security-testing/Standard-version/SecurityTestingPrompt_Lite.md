@@ -33,7 +33,9 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ## Security Testing Plan: [System Name]
 
 ### Testing Overview
@@ -87,7 +89,7 @@ curl -X GET "https://api.example.com/admin/users" \
 
 # Expected: 403 Forbidden
 
-```text
+```
 
 #### ST-002: Input Validation Testing
 **Test Objectives:** Verify input data validation and filtering mechanisms
@@ -114,7 +116,7 @@ curl -X POST "https://example.com/comment" \
 
 curl -X POST "https://example.com/upload" \
   -F "file=@malicious.php"
-```text
+```
 
 #### ST-003: Data Protection Testing
 **Test Objectives:** Verify sensitive data protection measures
@@ -155,7 +157,7 @@ zap_scan:
     - sql_injection: enabled
     - xss: enabled
     - csrf: enabled
-```text
+```
 
 #### Security Testing Integration
 **CI/CD Integration:**
@@ -182,7 +184,7 @@ pipeline {
         }
     }
 }
-```text
+```
 
 ### Penetration Testing
 
@@ -211,7 +213,7 @@ dirb https://target.com /usr/share/dirb/wordlists/common.txt
 # SQL injection testing
 
 sqlmap -u "https://target.com/page?id=1" --dbs
-```text
+```
 
 ### Compliance Testing
 
@@ -283,7 +285,7 @@ sqlmap -u "https://target.com/page?id=1" --dbs
 - **DevSecOps:** Security shift-left and continuous security
 - **Security Training:** Regular security skills training
 - **Security Awareness:** Organization-wide security awareness enhancement
-```
+````
 
 ---
 
@@ -295,4 +297,4 @@ sqlmap -u "https://target.com/page?id=1" --dbs
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, check that the permission matrix specifies both allowed and denied outcomes.

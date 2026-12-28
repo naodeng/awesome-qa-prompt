@@ -1,43 +1,19 @@
-# Future Updates
+# 历史资料 / Historical reference
 
-本目录包含计划在未来版本中更新和完善的内容。
+以下材料保留旧版设计和示例，仅供追溯。部分链接、配置、版本与数值已过时。使用时请从[当前目录](../docs/catalog/prompts-index.md)或[使用示例](../docs/examples.md)开始。旧文档中的计划不代表发布承诺。
 
-## 目录结构
+These historical designs and examples may contain outdated links, settings, versions and numbers. Start with the [current catalog](../docs/catalog/prompts-index_EN.md) or [examples](../docs/examples_EN.md). Older plans do not imply release commitments.
 
-### `guides/`
-从 `docs/guides/` 移动而来的指南内容：
-- `cursor-ai/` - Cursor AI 相关指南和角色配置
-- `specialized/` - 专业化测试指南
+## 已提取的要点 / Selected material incorporated
 
-### `automation-testing-advanced/`
-从 `testing-types/automation-testing/advanced/` 移动而来的高级自动化测试内容
+| 来源 / Source | 要点 / Topic | 当前入口 | Current entry |
+| --- | --- | --- | --- |
+| [AI-assisted testing](./ai-assisted-testing-advanced/self-healing-test-scripts.md) | 修复前后目标一致性与负对照 / Target identity and negative controls | [自愈评审](../testing-types/zh/self-healing-test-review/README.md) | [Self-healing review](../testing-types/en/self-healing-test-review/README.md) |
+| [Automation](./automation-testing-advanced/web-automation/playwright/17-global-setup.md) | 初始化、并行隔离和清理 / Setup, parallel isolation and cleanup | [Playwright](../testing-types/zh/ui-test-playwright/README.md) | [Playwright](../testing-types/en/ui-test-playwright/README.md) |
+| [Manual testing](./manual-testing-advanced/exploratory-testing/exploratory-testing-prompts.md) | 探索任务与复盘 / Session charter and debrief | [手动测试](../testing-types/zh/manual-testing/README.md) | [Manual testing](../testing-types/en/manual-testing/README.md) |
+| [Mobile testing](./mobile-testing-advanced/mobile-testing-checklists.md) | 中断与恢复检查 / Interruption and recovery | [移动端测试](../testing-types/zh/mobile-testing/README.md) | [Mobile testing](../testing-types/en/mobile-testing/README.md) |
+| [Guides](./guides/cursor-ai/mobile-frameworks/appium-role.md) | Appium 定位和等待条件 / Appium locators and waits | [移动端测试](../testing-types/zh/mobile-testing/README.md) | [Mobile testing](../testing-types/en/mobile-testing/README.md) |
 
-### `ai-assisted-testing-advanced/`
-从 `testing-types/ai-assisted-testing/advanced/` 移动而来的高级 AI 辅助测试内容
+保留原始资料不表示逐篇验证了历史内容。仅将与当前任务相关的做法合入现有模块，不把旧角色配置、固定指标或运行权限带入 Prompt。
 
-### `mobile-testing-advanced/`
-从 `testing-types/mobile-testing/advanced/` 移动而来的高级移动端测试内容
-
-### `manual-testing-advanced/`
-从 `testing-types/manual-testing/advanced/` 移动而来的高级手动测试内容
-
-## 说明
-
-这些内容暂时移动到此目录，原因：
-
-1. **内容完善中**：部分内容需要进一步整理和完善
-2. **结构优化**：需要重新组织内容结构以提供更好的用户体验
-3. **质量保证**：确保所有内容都经过充分的审查和测试
-4. **版本规划**：这些内容将在后续版本中逐步集成到主要文档结构中
-
-## 未来计划
-
-- 📝 内容审查和完善
-- 🔄 重新组织目录结构
-- ✅ 质量检查和测试
-- 📚 集成到主要文档中
-- 🌐 多语言支持完善
-
----
-
-**注意**：此目录中的内容暂时不会在网站构建中包含，将在内容完善后重新集成。
+The source collection has not been individually validated. Only relevant practices were incorporated. Legacy role configurations, fixed targets and execution permissions remain outside the active prompts.

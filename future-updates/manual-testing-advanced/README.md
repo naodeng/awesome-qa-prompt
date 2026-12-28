@@ -85,13 +85,13 @@ Common tags in this category:
 
 ## 📖 Related Resources
 
-- [Prompt Writing Guide](../docs/prompt-writing-guide.md) - Learn to write effective prompts
-- [Examples](../examples/sample-test-cases.md) - See real-world examples
-- [Automation QA](../automation-qa/) - Transition to automation
+- [Prompt Writing Guide](../../PROMPT_AUTHORING_STANDARD_EN.md) - Learn to write effective prompts
+- [Current usage examples](../../docs/examples_EN.md)
+- [Automation QA](../automation-testing-advanced/) - Transition to automation
 
 ## 🤝 Contributing
 
-Have ideas for new manual testing prompts? See our [contribution guidelines](../docs/contribution-guidelines.md).
+Have ideas for new manual testing prompts? See our [contribution guidelines](../../CONTRIBUTING_EN.md).
 
 ---
 

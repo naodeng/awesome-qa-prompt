@@ -189,9 +189,9 @@ Most prompts in this category are **🔴 Advanced** as they require:
 
 ## 📖 Related Resources
 
-- [Prompt Writing Guide](../docs/prompt-writing-guide.md)
-- [Examples](../examples/)
-- [Automation QA](../automation-qa/)
+- [Prompt Writing Guide](../../PROMPT_AUTHORING_STANDARD_EN.md)
+- [Current usage examples](../../docs/examples_EN.md)
+- [Automation QA](../automation-testing-advanced/)
 
 ## ⚠️ Important Considerations
 
@@ -202,7 +202,7 @@ Most prompts in this category are **🔴 Advanced** as they require:
 
 ## 🤝 Contributing
 
-Have AI-assisted QA prompts to share? See our [contribution guidelines](../docs/contribution-guidelines.md).
+Have AI-assisted QA prompts to share? See our [contribution guidelines](../../CONTRIBUTING_EN.md).
 
 ---
 

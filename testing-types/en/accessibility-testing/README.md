@@ -37,30 +37,26 @@ The Accessibility Testing module provides comprehensive accessibility testing gu
 - **Desktop Applications:** Operating system accessibility APIs
 - **Hybrid Applications:** Cross-platform consistent experience
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
-
-### Chinese Prompts
-
-- **File:** `Standard-version/AccessibilityTestingPrompt.md`
-- **Role:** Senior Accessibility Testing Expert (10+ years experience)
-- **Use Case:** Chinese project teams, accessibility compliance requirements
+- [Full](Standard-version/AccessibilityTestingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/AccessibilityTestingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ### English Prompts
 
-- **File:** `Standard-version/AccessibilityTestingPrompt.md`
+- **File:** [AccessibilityTestingPrompt.md](Standard-version/AccessibilityTestingPrompt.md)
 - **Role:** Senior Accessibility Testing Expert
 - **Use Case:** International teams, English project environments
 
+### Chinese Prompts
+
+- **File:** [AccessibilityTestingPrompt.md](../../zh/accessibility-testing/Standard-version/AccessibilityTestingPrompt.md)
+- **Role:** Senior Accessibility Testing Expert (10+ years experience)
+- **Use Case:** Chinese project teams, accessibility compliance requirements
+
 ### Lite Version Prompts
 
-- **File:** `Standard-version/AccessibilityTestingPrompt_Lite.md` / `Standard-version/AccessibilityTestingPrompt_Lite.md`
+- **File:** [AccessibilityTestingPrompt_Lite.md](Standard-version/AccessibilityTestingPrompt_Lite.md)
 - **Features:** Quick start, focused on core points
 - **Use Case:** Quick assessment and basic accessibility testing
 
@@ -95,7 +91,7 @@ Test Focus: Four principles, three levels (A/AA/AAA)
 Test Method: Automated scanning + Manual verification + Assistive technology testing
 Tool Recommendations: axe-core, WAVE, Lighthouse
 Expected Benefits: Meet regulatory requirements, avoid legal risks
-```text
+```
 
 #### 2. Screen Reader Compatibility Testing
 
@@ -104,7 +100,7 @@ Test Focus: NVDA, JAWS, VoiceOver, TalkBack compatibility
 Test Method: Real assistive technology environment testing
 Key Verification: Semantic HTML, ARIA attributes, reading order
 Expected Benefits: Visually impaired users can use product normally
-```text
+```
 
 #### 3. Keyboard Accessibility Testing
 
@@ -113,7 +109,7 @@ Test Focus: Full keyboard operation, focus management, shortcuts
 Test Method: Pure keyboard operation verification
 Key Verification: Tab navigation, focus visibility, keyboard traps
 Expected Benefits: Users with motor disabilities can operate normally
-```text
+```
 
 #### 4. Mobile Device Accessibility Testing
 
@@ -122,7 +118,7 @@ Test Focus: Touch targets, gesture operations, voice control
 Test Method: iOS VoiceOver and Android TalkBack testing
 Key Verification: Touch target size, gesture navigation, voice feedback
 Expected Benefits: Good experience for mobile users with disabilities
-```text
+```
 
 ## Testing Methods
 

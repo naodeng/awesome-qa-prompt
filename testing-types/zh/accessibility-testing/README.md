@@ -37,30 +37,26 @@
 - **桌面应用：** 操作系统可访问性API
 - **混合应用：** 跨平台一致性体验
 
-## 文件说明
-
 ## 版本选择建议
 
-- `Standard-version/`：默认推荐，适合大多数实际场景
-- `*_Lite.md`：信息较少、希望快速产出时使用
-- `*_Lean.md`：仅在该模块提供 Lean 版本时使用，适合更克制的输出
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`：适合你明确需要特定提示框架时再选用
+- [完整版](Standard-version/AccessibilityTestingPrompt.md) — 默认选择，适合完整分析与交付。
+- [精简版](Standard-version/AccessibilityTestingPrompt_Lite.md) — 目标明确时快速提取重点。
 
 ### 中文提示词
 
-- **文件：** `Standard-version/AccessibilityTestingPrompt.md`
+- **文件：** [AccessibilityTestingPrompt.md](Standard-version/AccessibilityTestingPrompt.md)
 - **角色：** 资深可访问性测试专家 (10年+经验)
 - **适用场景：** 中文项目团队，无障碍合规要求
 
 ### 英文提示词
 
-- **文件：** `../../en/accessibility-testing/Standard-version/AccessibilityTestingPrompt.md`
+- **文件：** [AccessibilityTestingPrompt.md](../../en/accessibility-testing/Standard-version/AccessibilityTestingPrompt.md)
 - **角色：** Senior Accessibility Testing Expert
 - **适用场景：** 国际化团队，英文项目环境
 
 ### 精简版提示词
 
-- **文件：** `Standard-version/AccessibilityTestingPrompt_Lite.md`
+- **文件：** [AccessibilityTestingPrompt_Lite.md](Standard-version/AccessibilityTestingPrompt_Lite.md)
 - **特点：** 快速上手，核心要点集中
 - **适用场景：** 快速评估和基础可访问性测试
 
@@ -95,7 +91,7 @@
 测试方法：自动化扫描 + 手动验证 + 辅助技术测试
 工具推荐：axe-core、WAVE、Lighthouse
 预期收益：满足法规要求，避免法律风险
-```text
+```
 
 #### 2. 屏幕阅读器兼容性测试
 
@@ -104,7 +100,7 @@
 测试方法：真实辅助技术环境测试
 关键验证：语义化HTML、ARIA属性、朗读顺序
 预期收益：视觉障碍用户能够正常使用产品
-```text
+```
 
 #### 3. 键盘可访问性测试
 
@@ -113,7 +109,7 @@
 测试方法：纯键盘操作验证
 关键验证：Tab导航、焦点可见性、键盘陷阱
 预期收益：运动障碍用户能够正常操作
-```text
+```
 
 #### 4. 移动设备可访问性测试
 
@@ -122,7 +118,7 @@
 测试方法：iOS VoiceOver和Android TalkBack测试
 关键验证：触摸目标大小、手势导航、语音反馈
 预期收益：移动端残障用户良好体验
-```text
+```
 
 ## 测试方法
 

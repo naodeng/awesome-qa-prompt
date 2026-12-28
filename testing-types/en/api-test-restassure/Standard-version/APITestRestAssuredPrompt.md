@@ -67,7 +67,7 @@ src/test/java/com/example/api/
   <Resource>ApiTest.java    # per resource or critical flow
 src/test/resources/
   test.properties           # non-secret defaults; secrets prefer env vars
-```text
+```
 
 Build: Maven + JUnit 5 + REST Assured by default. If the project already uses Gradle/TestNG, **align to it** — do not force a stack change.
 

@@ -15,7 +15,6 @@ A k6 performance testing prompt covering scenario modeling, threshold placeholde
 ## Version Selection Guide
 
 - `Standard-version/`: the default recommendation for most real-world use cases
-- Lite or framework variants can be added later following this repository's authoring standard
 
 ## Files
 
@@ -30,7 +29,7 @@ Business/system scope: [Module, endpoint, page, flow, or service]
 Available materials: [Requirements, API docs, code snippets, test cases, logs, or existing assets]
 Constraints: [Tool stack, environment, timeline, risks, compliance, or release needs]
 Expected format: [Test plan / cases / review notes / asset structure / execution plan]
-```text
+```
 
 ## Output Focus
 

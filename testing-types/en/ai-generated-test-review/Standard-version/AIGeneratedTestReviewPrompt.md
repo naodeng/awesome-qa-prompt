@@ -55,6 +55,8 @@ Return the following structure:
 
 ## Classification Examples
 
+This fictional summary lists all assertions and replacements for the case. Implementation and impact evidence are missing, so confidence is low and impact needs confirmation. The candidate regression illustrates a possible missed defect.
+
 | Case reference | Classification | Confidence | Impact | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong production can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `POST /orders` | WEAK | High | High | Creates an order; order state unverified | `expect(status).toBe(200)` | Not replaced | Transport success only | Order persisted as paid incorrectly | Assert contract fields and queryable side effect |
+| `POST /orders` | WEAK | Low | Needs confirmation | Creates an order; order state unverified | `expect(status).toBe(200)` | Not replaced | Transport success only | Return 200 without saving the order | Assert contract fields and queryable side effect |

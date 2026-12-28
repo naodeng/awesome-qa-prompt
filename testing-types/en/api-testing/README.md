@@ -36,30 +36,26 @@ The API Testing module provides comprehensive API testing guidance, helping test
 - **Karate:** BDD-style API testing
 - **Newman:** Command-line Postman collection runner
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
-
-### Chinese Prompts
-
-- **File:** `Standard-version/APITestingPrompt.md`
-- **Role:** Senior API Testing Expert (10+ years experience)
-- **Use Case:** Chinese project teams, API testing requirements
+- [Full](Standard-version/APITestingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/APITestingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ### English Prompts
 
-- **File:** `Standard-version/APITestingPrompt.md`
+- **File:** [APITestingPrompt.md](Standard-version/APITestingPrompt.md)
 - **Role:** Senior API Testing Expert
 - **Use Case:** International teams, English project environments
 
+### Chinese Prompts
+
+- **File:** [APITestingPrompt.md](../../zh/api-testing/Standard-version/APITestingPrompt.md)
+- **Role:** Senior API Testing Expert (10+ years experience)
+- **Use Case:** Chinese project teams, API testing requirements
+
 ### Lite Version Prompts
 
-- **File:** `Standard-version/APITestingPrompt_Lite.md` / `Standard-version/APITestingPrompt_Lite.md`
+- **File:** [APITestingPrompt_Lite.md](Standard-version/APITestingPrompt_Lite.md)
 - **Features:** Quick start, focused on core API testing concepts
 - **Use Case:** Quick API testing and basic validation
 

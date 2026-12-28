@@ -96,7 +96,9 @@ Before producing the main output, run an input audit:
 
 Please output the API testing plan in the following Markdown format:
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ---
 
 ## API Testing Plan: [API/System Name]
@@ -169,7 +171,7 @@ Please output the API testing plan in the following Markdown format:
     "age": 25
   }
 }
-```text
+```
 
 **Test Data Design:**
 | Data Type | Test Data | Expected Result | Test Purpose |
@@ -243,7 +245,7 @@ pm.test("Response has required fields", function () {
 pm.test("Response time is less than 2000ms", function () {
     pm.expect(pm.response.responseTime).to.be.below(2000);
 });
-```text
+```
 
 **Expected Response:**
 ```json
@@ -262,7 +264,7 @@ pm.test("Response time is less than 2000ms", function () {
     "updated_at": "2024-01-15T10:30:00Z"
   }
 }
-```text
+```
 
 **Validation Points:**
 - **Status Code Validation:** HTTP status code complies with API specification
@@ -318,7 +320,7 @@ TestPlan:
       assertions:
         - response_code: 201
         - response_time: < 1000ms
-```text
+```
 
 **Performance Monitoring Metrics:**
 - **Response Time Distribution:** P50, P90, P95, P99 response times
@@ -354,7 +356,7 @@ curl -X GET "https://api.example.com/users" \
 
 # Expected: 401 Unauthorized
 
-```text
+```
 
 **Input Validation Testing:**
 ```bash
@@ -379,7 +381,7 @@ curl -X POST "https://api.example.com/users" \
   -H "Authorization: Bearer valid_token" \
   -H "Content-Type: application/json" \
   -d '{"name": "'$(python -c "print('A' * 10000)")'", "email": "test@example.com"}'
-```text
+```
 
 #### 3. API Contract Testing
 
@@ -436,7 +438,7 @@ describe('User API Contract', () => {
     });
   });
 });
-```text
+```
 
 #### 4. GraphQL API Testing
 
@@ -475,7 +477,7 @@ fetch('/graphql', {
   expect(data.data.user.id).toBe("123");
   expect(data.data.user.posts).toBeInstanceOf(Array);
 });
-```text
+```
 
 **GraphQL Mutation Testing:**
 ```javascript
@@ -497,7 +499,7 @@ const variables = {
 };
 
 // Execute mutation and verify results
-```text
+```
 
 ---
 
@@ -545,7 +547,7 @@ jobs:
           name: API Test Results
           path: results.xml
           reporter: java-junit
-```text
+```
 
 #### Test Data Management
 - **Test Data Generation:** Automatically generate various data needed for testing
@@ -578,7 +580,7 @@ jobs:
 - **Compatibility Issues:** API version compatibility issues and solutions
 
 ---
-```
+````
 
 ---
 
@@ -654,4 +656,4 @@ jobs:
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+Map contract clauses to requests, responses and observable side effects. Identify assertion sources and cleanup. For retryable actions distinguish resubmission from a new request. For example, check persisted state against the creation contract in addition to the response code.

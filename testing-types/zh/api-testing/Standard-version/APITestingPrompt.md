@@ -99,6 +99,8 @@
 
 请按以下 Markdown 格式输出API测试方案：
 
+> 以下模板中的数据、阈值、状态和工具仅为示例。输出时按输入替换，缺失项标待确认。仅提供设计或分析，不代为运行命令、修改环境或作出审批决定。
+
 > 说明：以下为输出模板示例，主结构用 Markdown；涉及请求/脚本片段时使用独立代码块。
 ---
 
@@ -176,7 +178,7 @@
     "age": 25
   }
 }
-```text
+```
 
 **测试数据设计：**
 
@@ -251,7 +253,7 @@ pm.test("Response has required fields", function () {
 pm.test("Response time is less than 2000ms", function () {
     pm.expect(pm.response.responseTime).to.be.below(2000);
 });
-```text
+```
 
 **预期响应：**
 ```json
@@ -270,7 +272,7 @@ pm.test("Response time is less than 2000ms", function () {
     "updated_at": "2024-01-15T10:30:00Z"
   }
 }
-```text
+```
 
 **验证点：**
 - **状态码验证：** HTTP状态码符合API规范
@@ -324,7 +326,7 @@ TestPlan:
       assertions:
         - response_code: 201
         - response_time: < 1000ms
-```text
+```
 
 **性能监控指标：**
 - **响应时间分布：** P50、P90、P95、P99响应时间
@@ -352,7 +354,7 @@ curl -X GET "https://api.example.com/users" \
   -H "Authorization: Bearer expired_token" \
   -H "Content-Type: application/json"
 # 预期：401 Unauthorized
-```text
+```
 
 **输入验证测试：**
 ```bash
@@ -373,7 +375,7 @@ curl -X POST "https://api.example.com/users" \
   -H "Authorization: Bearer valid_token" \
   -H "Content-Type: application/json" \
   -d '{"name": "'$(python -c "print('A' * 10000)")'", "email": "test@example.com"}'
-```text
+```
 
 #### 3. API契约测试
 
@@ -430,7 +432,7 @@ describe('User API Contract', () => {
     });
   });
 });
-```text
+```
 
 #### 4. GraphQL API测试
 
@@ -469,7 +471,7 @@ fetch('/graphql', {
   expect(data.data.user.id).toBe("123");
   expect(data.data.user.posts).toBeInstanceOf(Array);
 });
-```text
+```
 
 **GraphQL变更测试：**
 ```javascript
@@ -491,7 +493,7 @@ const variables = {
 };
 
 // 执行变更并验证结果
-```text
+```
 
 ---
 
@@ -539,7 +541,7 @@ jobs:
           name: API Test Results
           path: results.xml
           reporter: java-junit
-```text
+```
 
 #### 测试数据管理
 
@@ -651,4 +653,4 @@ jobs:
 4. 对所有建议给出简短依据，并优先给出最小可执行方案。
 5. 仅在用户明确要求或上下文足够时，补充脚本、配置、示例代码或扩展方案。
 
-**请在收到输入后，先完成输入审计，再输出正式结果。**
+将契约、请求、响应与可查询副作用逐项对照，标明断言来源和数据清理方式。对可重试操作说明如何区分重复提交与新请求。例如，创建成功后按契约回查状态，不能只断言状态码。

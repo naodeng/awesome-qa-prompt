@@ -238,7 +238,7 @@ Generate:
 
 ## 3. Automated WCAG Testing
 
-```
+````
 Generate automated accessibility testing scripts:
 
 Application: [APPLICATION_NAME]
@@ -348,11 +348,11 @@ Generate:
 - CI/CD pipeline configuration
 - Reporting templates
 - Failure threshold settings
-```
+````
 
 ## 4. Color Contrast Testing
 
-```
+````
 Create comprehensive color contrast testing:
 
 Application: [APPLICATION_NAME]
@@ -435,11 +435,11 @@ Generate:
 - Color palette recommendations
 - Remediation guide
 - Before/after comparisons
-```
+````
 
 ## 5. Semantic HTML and Heading Structure
 
-```
+````
 Generate test cases for semantic HTML and heading structure:
 
 Application: [APPLICATION_NAME]
@@ -528,11 +528,11 @@ Generate:
 - Heading hierarchy report
 - Element usage recommendations
 - Code examples for corrections
-```
+````
 
 ## 6. Form Accessibility Testing
 
-```
+````
 Create comprehensive form accessibility test cases:
 
 Form: [FORM_NAME/PURPOSE]
@@ -627,7 +627,7 @@ Generate:
 - ARIA implementation examples
 - Error handling patterns
 - Test case matrix
-```
+````
 
 ## 7. Keyboard Navigation Testing
 
@@ -729,7 +729,7 @@ Generate:
 
 ## 8. Screen Reader Compatibility Testing
 
-```
+````
 Generate screen reader testing scenarios:
 
 Application: [APPLICATION_NAME]
@@ -832,11 +832,11 @@ Generate:
 - ARIA implementation guide
 - Common issues and fixes
 - Testing scripts
-```
+````
 
 ## 9. Responsive and Mobile Accessibility
 
-```
+````
 Create responsive accessibility test cases:
 
 Application: [APPLICATION_NAME]
@@ -933,11 +933,11 @@ Generate:
 - Touch target audit
 - Mobile screen reader test results
 - Remediation recommendations
-```
+````
 
 ## 10. Accessibility Audit Report Template
 
-```
+````
 Create comprehensive accessibility audit report:
 
 Project: [PROJECT_NAME]
@@ -1042,7 +1042,7 @@ Generate:
 - Detailed findings report
 - Remediation roadmap
 - Testing evidence package
-```
+````
 
 ## Best Practices
 

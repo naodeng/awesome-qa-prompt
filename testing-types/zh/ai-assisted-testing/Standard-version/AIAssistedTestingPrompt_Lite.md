@@ -36,7 +36,9 @@
 
 ## 输出格式
 
-```markdown
+> 以下模板中的数据、阈值、状态和工具仅为示例。输出时按输入替换，缺失项标待确认。仅提供设计或分析，不代为运行命令、修改环境或作出审批决定。
+
+````markdown
 ## AI辅助测试方案：[项目名称]
 
 ### 方案概述
@@ -71,7 +73,7 @@ class TestGenerator:
             test_cases.extend(cases)
 
         return test_cases
-```text
+```
 
 **预期效果：** 测试用例生成效率提升300%
 
@@ -96,7 +98,7 @@ class DefectPredictor:
         features = self.extract_features(new_code)
         risk_score = self.model.predict_proba(features)
         return risk_score
-```text
+```
 
 **预期效果：** 缺陷发现率提升25%，测试效率提升40%
 
@@ -120,7 +122,7 @@ class SelfHealingScript:
         except:
             # 2. 智能备用策略
             return self.smart_locator.find_alternative(locator)
-```text
+```
 
 **预期效果：** 脚本维护成本降低60%
 
@@ -168,7 +170,7 @@ AI测试平台
     ├── Web界面
     ├── 测试工具集成
     └── 报告展示
-```text
+```
 
 ### 效果评估
 
@@ -202,7 +204,7 @@ AI测试平台
 - **业务指标：** 测试效率提升 [待确认]
 - **用户指标：** 团队满意度 [待确认]
 - **ROI指标：** 18个月内实现投资回报
-```
+````
 
 ---
 
@@ -214,4 +216,4 @@ AI测试平台
 4. 对所有建议给出简短依据，并优先给出最小可执行方案。
 5. 仅在用户明确要求或上下文足够时，补充脚本、配置、示例代码或扩展方案。
 
-**请在收到输入后，先完成输入审计，再输出正式结果。**
+例如，定位器修复后应确认仍指向同一业务操作。

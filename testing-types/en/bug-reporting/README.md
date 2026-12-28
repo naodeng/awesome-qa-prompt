@@ -36,30 +36,26 @@ The Bug Reporting module provides professional defect reporting guidance, helpin
 - **GitHub Issues:** GitHub issue tracking
 - **Bugzilla:** Open-source bug tracking
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
-
-### Chinese Prompts
-
-- **File:** `Standard-version/BugReportingPrompt.md`
-- **Role:** Senior QA Engineer (10+ years experience)
-- **Use Case:** Chinese project teams, bug reporting standards
+- [Full](Standard-version/BugReportingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/BugReportingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ### English Prompts
 
-- **File:** `Standard-version/BugReportingPrompt.md`
+- **File:** [BugReportingPrompt.md](Standard-version/BugReportingPrompt.md)
 - **Role:** Senior QA Engineer
 - **Use Case:** International teams, English project environments
 
+### Chinese Prompts
+
+- **File:** [BugReportingPrompt.md](../../zh/bug-reporting/Standard-version/BugReportingPrompt.md)
+- **Role:** Senior QA Engineer (10+ years experience)
+- **Use Case:** Chinese project teams, bug reporting standards
+
 ### Lite Version Prompts
 
-- **File:** `Standard-version/BugReportingPrompt_Lite.md` / `Standard-version/BugReportingPrompt_Lite.md`
+- **File:** [BugReportingPrompt_Lite.md](Standard-version/BugReportingPrompt_Lite.md)
 - **Features:** Quick start, focused on core bug reporting elements
 - **Use Case:** Quick bug reporting and basic documentation
 
