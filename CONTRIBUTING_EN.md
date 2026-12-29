@@ -15,7 +15,7 @@ Contributions to prompts, READMEs, docs, and workflows are welcome, but changes 
 npm run check:all
 ```
 
-Static checks cover language pairs, default links, input and output cues, selected example tables and responsibility boundaries. For changed examples, compare inputs, expected findings and handling of missing evidence. Checks do not call models.
+Static checks cover language pairs, default links, input and output cues, selected example tables and responsibility boundaries. Eight specialist modules also check three input tiers and key result columns. Keep copyable input, expected findings, evidence and limits in the [usage examples](./docs/examples_EN.md). Check each conclusion against its input manually. Checks do not call models.
 
 `npm install` automatically enables the `.githooks/pre-commit` hook, which runs the semantic boundary check on every commit. If it does not take effect, run `git config core.hooksPath .githooks` manually.
 

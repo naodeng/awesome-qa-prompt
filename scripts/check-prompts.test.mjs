@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
@@ -47,4 +47,103 @@ test('full prompt and optional Lite need paired files and local links', t => {
   write('testing-types/zh/example/Standard-version/ExamplePrompt_Lean.md', prompt);
   check('check-prompts.mjs', /unsupported prompt variant/);
   check('check-prompts.mjs', /missing bilingual counterpart/);
+});
+
+test('smoke prompts need tiered inputs and actionable smoke outputs in each language', t => {
+  const { write, check } = fixture(t);
+  const dir = lang => `testing-types/${lang}/smoke-test-generation`;
+  const prompt = '# Smoke\n## Input Completeness Check\nMissing input\n<qa_context>\n[Input]\n</qa_context>\n';
+  for (const lang of ['zh', 'en']) {
+    write(`${dir(lang)}/README.md`, '[Full](Standard-version/SmokeTestGeneratorPrompt.md)');
+    write(`${dir(lang)}/Standard-version/SmokeTestGeneratorPrompt.md`, prompt);
+  }
+  check('check-prompts.mjs', /missing input tier/);
+  check('check-prompts.mjs', /missing specialist output/);
+  for (const lang of ['zh', 'en']) {
+    const content = lang === 'zh'
+      ? '- 最小输入：路径\n- 可选输入：风险\n- 条件输入：环境\n## 执行指令\n输出\n| 操作步骤 | 预期结果 | 失败时的阻断建议 |'
+      : '- Minimum input: path\n- Optional input: risk\n- Conditional input: environment\n## Execution Instructions\nOutput\n| Steps | Expected result | Block recommendation on failure |';
+    write(`${dir(lang)}/Standard-version/SmokeTestGeneratorPrompt.md`, prompt + (lang === 'zh' ? '## 必要输入\n' : '## Required Inputs\n') + content + '\n| --- | --- | --- |');
+  }
+  check('check-prompts.mjs');
+});
+
+function exampleFixture(t, language = 'en') {
+  const { write, check } = fixture(t);
+  const file = language === 'zh' ? 'docs/examples.md' : 'docs/examples_EN.md';
+  const original = readFileSync(file, 'utf8');
+  // 保留示例正文，仅移除非测试目标的导航链接，隔离其他文档依赖。
+  const examples = original.slice(original.indexOf('## '), original.indexOf(language === 'zh' ? '## 入口示例' : '## Entry Examples'));
+  for (const [, link] of examples.matchAll(/\]\(\.\.\/(testing-types\/(?:zh|en)\/.+?\.md)\)/g)) {
+    const dir = link.split('/Standard-version/')[0];
+    const name = link.split('/').pop();
+    for (const lang of ['zh', 'en']) {
+      const moduleDir = dir.replace(`/${language}/`, `/${lang}/`);
+      write(`${moduleDir}/README.md`, `[Full](Standard-version/${name})`);
+      write(`${moduleDir}/Standard-version/${name}`, readFileSync(`${moduleDir}/Standard-version/${name}`, 'utf8'));
+    }
+  }
+  write(file, examples);
+  return { file, examples, write, check };
+}
+
+test('one missing evidence note fails only the affected example', t => {
+  const { file, examples, write, check } = exampleFixture(t);
+  check('check-prompts.mjs');
+  write(file, examples.replace(/^\*\*Evidence\*\* .*$/m, ''));
+  check('check-prompts.mjs', /incomplete usage example for acceptance-criteria-reviewer/);
+});
+
+test('bug status tables reject prefilled verification while allowing lifecycle prose', t => {
+  const { write, check } = fixture(t);
+  const prompt = '# Bug\n## Input Completeness Check\nMissing input\n<qa_context>\n[Input]\n</qa_context>\n## Execution Instructions\nOutput\nPending Verification → Closed requires evidence.\n';
+  for (const lang of ['zh', 'en']) {
+    const dir = `testing-types/${lang}/bug-reporting`;
+    write(`${dir}/README.md`, '[Full](Standard-version/BugReportingPrompt.md)');
+    write(`${dir}/Standard-version/BugReportingPrompt.md`, prompt);
+  }
+  check('check-prompts.mjs');
+  write('testing-types/en/bug-reporting/Standard-version/BugReportingPrompt.md',
+    prompt + '| [Date] | Pending Verification → Closed | [Tester] | Verification passed |');
+  check('check-prompts.mjs', /prefilled bug transition/);
+  write('testing-types/en/bug-reporting/Standard-version/BugReportingPrompt.md',
+    prompt + '| [Date] | Closed | [Tester] | Verification passed |');
+  check('check-prompts.mjs', /prefilled bug transition/);
+});
+
+test('an example cannot use another task’s prompt or a plain path in place of a link', t => {
+  const { file, examples, write, check } = exampleFixture(t);
+  const links = [...examples.matchAll(/\]\(([^)]+)\)/g)].map(match => match[1]);
+  write(file, examples.replace(links[0], 'TEMP').replace(links[1], links[0]).replace('TEMP', links[1]));
+  check('check-prompts.mjs', /usage example.*acceptance-criteria-reviewer/);
+  write(file, examples.replace(`](${links[0]})`, `] ${links[0]}`));
+  check('check-prompts.mjs', /usage example.*acceptance-criteria-reviewer/);
+});
+
+test('a copyable example requires a visible input block in its target prompt', t => {
+  const { write, check } = exampleFixture(t);
+  const file = 'testing-types/en/bug-reporting/Standard-version/BugReportingPrompt.md';
+  write(file, readFileSync(file, 'utf8').replace(/<qa_context>[\s\S]*?<\/qa_context>/, ''));
+  check('check-prompts.mjs', /qa_context/);
+});
+
+test('commented-out input tiers and output columns cannot fulfill specialist requirements', t => {
+  const { write, check } = exampleFixture(t);
+  const file = 'testing-types/en/smoke-test-generation/Standard-version/SmokeTestGeneratorPrompt.md';
+  const content = readFileSync(file, 'utf8');
+  write(file, content.replace(/^- Minimum input: .*$/m, '<!--\n$&\n-->'));
+  check('check-prompts.mjs', /missing input tier/);
+  write(file, content.replace(/^\| .*\|\n\| --- .*\|$/m, '<!--\n$&\n-->'));
+  check('check-prompts.mjs', /missing specialist output/);
+});
+
+test('Chinese examples require limits and Chinese specialist prompts require local headings', t => {
+  const { file, examples, write, check } = exampleFixture(t, 'zh');
+  check('check-prompts.mjs');
+  write(file, examples.replace(/^\*\*缺证与边界\*\*.*$/m, ''));
+  check('check-prompts.mjs', /incomplete usage example for acceptance-criteria-reviewer/);
+  write(file, examples);
+  const path = 'testing-types/zh/smoke-test-generation/Standard-version/SmokeTestGeneratorPrompt.md';
+  write(path, readFileSync(path, 'utf8').replace('## 必要输入', '## Required Inputs'));
+  check('check-prompts.mjs', /missing input tier/);
 });

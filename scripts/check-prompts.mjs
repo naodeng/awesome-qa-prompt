@@ -83,8 +83,7 @@ function checkLinks(file, text) {
 }
 
 // 仅要求可静态识别的输入、输出和信息不足处理线索，兼容完整版和 Lite 的不同标题。
-function checkContent(file, text) {
-  const body = text.replace(/<!--[\s\S]*?-->/g, "");
+function checkContent(file, body) {
   if (!/^#\s+\S/m.test(body)) addIssue(file, "missing title");
   if (!/输入|材料|input|context|provided/i.test(body)) addIssue(file, "missing input guidance");
   if (!/输出|产出|output|deliverable|result|format/i.test(body)) addIssue(file, "missing output guidance");
@@ -92,6 +91,11 @@ function checkContent(file, text) {
     addIssue(file, "missing guidance for incomplete evidence");
   }
   const parts = body.split(/^[ \t]*(<\/?qa_context>)[ \t]*$/m);
+  // 使用示例要求替换一个明确的输入块，删除整个标签对也必须报错。
+  const [group, , module] = rel(file).split("/");
+  if (group === "testing-types" && file.endsWith("Prompt.md") && exampleModules.includes(module) && parts.length !== 5) {
+    addIssue(file, "usage example target requires exactly one qa_context block");
+  }
   for (let i = 1; i < parts.length; i += 4) {
     if (parts[i] !== "<qa_context>" || !parts[i + 1].trim() || parts[i + 2] !== "</qa_context>") {
       addIssue(file, "expected a nonempty, paired qa_context block");
@@ -135,6 +139,73 @@ function checkStandardPromptGuardrails(file, text) {
   if (!hasExecution) addIssue(file, "prompt is missing execution instructions section");
 }
 
+// 仅为已有明确交付物的模块检查少量关键列，避免把通用模板当作专项结果。
+const specialistFields = {
+  "acceptance-criteria-reviewer": [["触发条件", "可观察结果", "可测性判定"], ["Trigger", "Observable outcome", "Testability verdict"]],
+  "requirement-gap-analyzer": [["缺口类型", "影响路径", "澄清问题"], ["Gap type", "Affected path", "Clarification"]],
+  "testability-analysis": [["可控条件", "观察点", "复现障碍"], ["Controllable conditions", "Observation point", "Reproduction barrier"]],
+  "test-scope-analysis": [["范围判定", "测试层级与深度", "残余风险"], ["Scope decision", "Test level and depth", "Residual risk"]],
+  "smoke-test-generation": [["操作步骤", "预期结果", "失败时的阻断建议"], ["Steps", "Expected result", "Block recommendation on failure"]],
+  "release-readiness-analysis": [["就绪条件", "证据版本与时效", "满足情况"], ["Readiness criterion", "Evidence version and freshness", "Status"]],
+  "go-no-go-risk-analysis": [["决策选项", "残余风险", "待人工决定"], ["Decision option", "Residual risk", "Human decision needed"]],
+  "production-verification-generation": [["只读检查", "停止条件", "升级路径"], ["Read-only check", "Stop condition", "Escalation path"]],
+};
+
+function checkSpecialist(file, lang, module, text) {
+  if (module === "bug-reporting" && /^\|[^\n]*?(?:\||→)[ \t]*(?:已关闭|待验证|Closed|Pending Verification)[ \t]*\|/im.test(text)) {
+    addIssue(file, "prefilled bug transition in report table");
+  }
+  if (!Object.hasOwn(specialistFields, module) || file.endsWith("_Lite.md")) return;
+  const fields = specialistFields[module];
+  const tiers = lang === "zh"
+    ? ["最小输入：", "可选输入：", "条件输入："]
+    : ["Minimum input:", "Optional input:", "Conditional input:"];
+  const inputHeading = lang === "zh" ? /^## 必要输入\s*$/m : /^## Required Inputs\s*$/m;
+  const inputs = text.split(inputHeading)[1]?.split(/^## /m)[0] ?? "";
+  const lines = inputs.split(/\r?\n/);
+  for (const label of tiers) {
+    if (!lines.some(line => line.startsWith("- " + label) && line.slice(label.length + 2).trim())) {
+      addIssue(file, "missing input tier " + label);
+    }
+  }
+  const outputHeading = lang === "zh" ? /^## 执行指令\s*$/m : /^## Execution Instructions\s*$/m;
+  const output = text.split(outputHeading)[1]?.split(/^## /m)[0] ?? "";
+  const table = output.match(/^\|(.+)\|\r?\n\|((?:[ \t]*:?-{3,}:?[ \t]*\|)+)$/m);
+  const header = table?.[1];
+  const columns = header?.split("|").map(cell => cell.trim()) ?? [];
+  if (table && columns.length !== table[2].split("|").length - 1) {
+    addIssue(file, "specialist table header and separator must have the same width");
+  }
+  for (const field of fields[lang === "zh" ? 0 : 1]) {
+    if (!columns.includes(field)) addIssue(file, "missing specialist output column " + field);
+  }
+}
+
+// 双语示例按编号关联模块，防止两侧同时交换链接后仍通过目录配对检查。
+const exampleModules = [
+  "acceptance-criteria-reviewer", "ai-generated-test-review", "smoke-test-generation",
+  "bug-reporting", "go-no-go-risk-analysis",
+];
+
+function checkExamples(file, text) {
+  const en = file.endsWith("_EN.md");
+  const labels = en ? ["Expected findings", "Evidence", "Limits"] : ["核对要点", "判断依据", "缺证与边界"];
+  const sections = text.split(/^## /m);
+  for (const [index, module] of exampleModules.entries()) {
+    const title = en ? `Example ${index + 1} ` : `示例${"一二三四五"[index]} `;
+    const section = sections.find(s => s.startsWith(title)) ?? "";
+    const input = section.match(/^```text\r?\n([\s\S]*?)^```[ \t]*$/m);
+    const intro = section.slice(0, input?.index);
+    const target = intro.match(/\[[^\]\n]+\]\(\.\.\/testing-types\/(zh|en)\/([^/]+)\/Standard-version\/[^/\s)]+Prompt\.md\)/);
+    const notes = input ? section.slice(input.index + input[0].length).split(/\r?\n/) : [];
+    if (!target || target[1] !== (en ? "en" : "zh") || target[2] !== module || !input?.[1].trim() ||
+        labels.some(label => !notes.some(line =>
+          line.startsWith(`**${label}**`) && line.slice(label.length + 4).trim()))) {
+      addIssue(file, "incomplete usage example for " + module);
+    }
+  }
+}
+
 const files = walk(root);
 const paths = new Set(files.map(rel));
 let prompts = 0;
@@ -145,6 +216,7 @@ for (const file of files) {
     addIssue(file, "missing bilingual counterpart");
   }
   const text = readFileSync(file, "utf8");
+  const visible = text.replace(/<!--[\s\S]*?-->/g, "");
 
   for (const { pattern, message } of bannedPatterns) {
     if (pattern.test(text)) addIssue(file, message);
@@ -156,15 +228,17 @@ for (const file of files) {
   }
   if (/-version\/[^/]+\.md$/.test(name)) {
     prompts++;
-    checkContent(file, text);
-    checkStandardPromptGuardrails(file, text);
+    checkContent(file, visible);
+    if (pair?.[1] === "testing-types") checkSpecialist(file, pair[2], pair[3].split("/")[0], visible);
+    checkStandardPromptGuardrails(file, visible);
     if (/\/ai-generated-(?:api-|unit-|functional-|e2e-)?test-review\/Standard-version\//.test(name)) {
-      checkReviewExample(file, text);
+      checkReviewExample(file, visible);
     }
     const moduleReadme = name.replace(/[^/]+-version\/[^/]+\.md$/, "README.md");
     if (!paths.has(moduleReadme)) addIssue(file, "missing module README");
   } else {
-    checkLinks(file, text);
+    checkLinks(file, visible);
+    if (name === "docs/examples.md" || name === "docs/examples_EN.md") checkExamples(file, visible);
   }
   if (name.includes("/discover-testing/") && /(?:推荐|recommend)[^\n]*?1\s*[-–~至]\s*3/i.test(text)) {
     addIssue(file, "Router allows one primary and at most one supporting prompt");

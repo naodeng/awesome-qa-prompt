@@ -4,6 +4,8 @@ English | [简体中文](../../zh/test-reporting/README.md)
 
 ## Module Overview
 
+Provide the scope and available records. With plans alone, list verification gaps only. Tie execution facts to versions and records. Separate conflicting data. Authorized people decide on release and risk acceptance.
+
 The Test Reporting module provides comprehensive test reporting guidance, helping testing teams create clear, insightful, and actionable test reports to communicate test results, quality status, and risks to stakeholders.
 
 ## Core Features
@@ -17,15 +19,17 @@ The Test Reporting module provides comprehensive test reporting guidance, helpin
 
 ### 🎯 Key Metrics
 
+Use only supported metrics. State version, time window and denominator. Separate first attempts from retries. Omit rates for missing or zero denominators. Keep unknown results separate from confirmed non-execution.
+
 - **Test Coverage:** Requirements and code coverage
 - **Test Execution:** Pass/fail rates, execution progress
 - **Defect Metrics:** Defect density, severity distribution
 - **Trend Analysis:** Quality trends over time
 
-### 🔍 Visualization
+### 🔍 Optional visualization suggestions
 
 - **Charts and Graphs:** Visual representation of metrics
-- **Dashboards:** Real-time quality dashboards
+- **Dashboards:** Possible views for a human-maintained dashboard
 - **Trend Lines:** Historical data visualization
 - **Heat Maps:** Risk and coverage visualization
 
@@ -44,13 +48,13 @@ The Test Reporting module provides comprehensive test reporting guidance, helpin
 ### English Prompts
 
 - **File:** [TestReportingPrompt.md](Standard-version/TestReportingPrompt.md)
-- **Role:** Senior Test Manager
+- **Role:** Senior Test Reporting Analyst
 - **Use Case:** International teams, English project environments
 
 ### Chinese Prompts
 
 - **File:** [TestReportingPrompt.md](../../zh/test-reporting/Standard-version/TestReportingPrompt.md)
-- **Role:** Senior Test Manager (10+ years experience)
+- **Role:** Senior Test Reporting Analyst
 - **Use Case:** Chinese project teams, test reporting requirements
 
 ### Lite Version Prompts
@@ -77,7 +81,7 @@ The Test Reporting module provides comprehensive test reporting guidance, helpin
 
 3. **Get Professional Test Report**
    - Well-structured report format
-   - Clear metrics and visualizations
+   - Supported metrics with denominators and sources
    - Actionable insights and recommendations
    - Stakeholder-appropriate content
 
