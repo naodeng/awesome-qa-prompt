@@ -9,7 +9,8 @@
     "check:prompt-quality": "node scripts/check-prompt-quality.mjs",
     "check:review-evals": "node scripts/check-prompt-review-evals.mjs",
     "evaluate:review-output": "node scripts/evaluate-prompt-review-output.mjs",
-    "check:all": "npm run check:prompts && npm run check:markdown-format && npm run check:semantic-boundary && npm run check:prompt-quality && npm run check:review-evals",
+    "test": "node --test scripts/check-prompts.test.mjs scripts/check-prompt-review-evals.test.mjs",
+    "check:all": "npm run check:prompts && npm run check:markdown-format && npm run check:semantic-boundary && npm run check:prompt-quality && npm run check:review-evals && npm test",
     "prepare": "git config core.hooksPath .githooks"
   },
   "keywords": [

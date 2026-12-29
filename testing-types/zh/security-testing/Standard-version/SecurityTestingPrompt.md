@@ -100,7 +100,9 @@
 
 请按以下 Markdown 格式输出安全测试方案：
 
-```markdown
+> 以下模板中的数据、阈值、状态和工具仅为示例。输出时按输入替换，缺失项标待确认。仅提供设计或分析，不代为运行命令、修改环境或作出审批决定。
+
+````markdown
 ---
 
 ## 安全测试方案：[系统/应用名称]
@@ -210,7 +212,7 @@ curl -X POST "http://target.com/search" \
 # 3. 联合查询注入
 
 curl -X GET "http://target.com/user?id=1 UNION SELECT 1,username,password FROM users--"
-```text
+```
 
 **预期结果：**
 - **安全控制有效：** [安全控制措施正确阻止攻击]
@@ -372,7 +374,7 @@ curl -X GET "http://target.com/user?id=1 UNION SELECT 1,username,password FROM u
 - **持续监控：** [合规状态的持续监控建议]
 
 ---
-```
+````
 
 ---
 
@@ -448,4 +450,4 @@ curl -X GET "http://target.com/user?id=1 UNION SELECT 1,username,password FROM u
 4. 对所有建议给出简短依据，并优先给出最小可执行方案。
 5. 仅在用户明确要求或上下文足够时，补充脚本、配置、示例代码或扩展方案。
 
-**请在收到输入后，先完成输入审计，再输出正式结果。**
+以授权范围和提供的材料为限，按资产、角色、信任边界和保护要求整理检查项。分开记录预期控制、已有证据和人工确认事项，避免据此宣告合规。例如，核对权限矩阵是否同时列出允许与拒绝的预期结果。

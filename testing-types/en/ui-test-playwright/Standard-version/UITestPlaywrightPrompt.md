@@ -87,6 +87,10 @@ Return the result in this order:
 
 ### 6. Open Questions
 
+### Focused checks
+
+For setup and teardown, separate read-only suite resources from worker-specific accounts and data. Specify cleanup after failed setup, retry or interruption and identify resource ownership to protect other runs. Propose steps without provisioning accounts or starting services.
+
 ## Quality Bar
 
 - Keep the result Playwright UI testing-oriented.

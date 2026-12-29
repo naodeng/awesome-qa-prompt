@@ -19,8 +19,8 @@ A **Prompt Baseline for QA work**: copy-ready bilingual prompts with input audit
 ## Quick Start
 
 1. Select a capability from the virtual categories below, or start with the [Testing Prompt Router](./Workflows/en/discover-testing/README.md).
-2. Open the module's `Standard-version`; choose Lite or a framework variant only when needed.
-3. Put real project materials inside `<qa_context>` without inventing metrics, environments, or conclusions.
+2. Start with the full prompt in `Standard-version`. For a narrow task, use Lite if available.
+3. Follow the prompt’s input instructions with sanitized material. If it includes `<qa_context>`, replace the placeholder inside the tags. See [sample inputs and expected results](./docs/examples_EN.md).
 4. Review assumptions, open items, and evidence sources before using the output.
 
 ## Prompt Virtual Categories
@@ -309,6 +309,7 @@ The [Prompt Virtual Catalog](./docs/catalog/prompts-index_EN.md) provides comple
 | Defect Trend Analyzer / 缺陷趋势分析器 | Quality Management | [defect-trend-analysis](./testing-types/en/defect-trend-analysis/README.md) |
 | Defect Clustering Analyzer / 缺陷聚类分析器 | Quality Management | [defect-clustering-analysis](./testing-types/en/defect-clustering-analysis/README.md) |
 | Defect Prediction Analyzer / 缺陷预测分析器 | Quality Management | [defect-prediction-analysis](./testing-types/en/defect-prediction-analysis/README.md) |
+| Test Effectiveness Analyzer / 测试有效性分析器 | Quality Management | [test-effectiveness-analysis](./testing-types/en/test-effectiveness-analysis/README.md) |
 | Quality Gate Analyzer / 质量门禁分析器 | Quality Management | [quality-gate-analysis](./testing-types/en/quality-gate-analysis/README.md) |
 | Quality Dashboard Design / 质量仪表盘设计 | Quality Management | [quality-dashboard-design](./testing-types/en/quality-dashboard-design/README.md) |
 | Quality Debt Analysis / 质量债务分析 | Quality Management | [quality-debt-analysis](./testing-types/en/quality-debt-analysis/README.md) |
@@ -316,7 +317,6 @@ The [Prompt Virtual Catalog](./docs/catalog/prompts-index_EN.md) provides comple
 | Quality Maturity Assessment / 质量成熟度评估 | Quality Management | [quality-maturity-assessment](./testing-types/en/quality-maturity-assessment/README.md) |
 | Quality Metrics Design / 质量指标设计 | Quality Management | [quality-metrics-design](./testing-types/en/quality-metrics-design/README.md) |
 | Quality Productivity Metrics / 质量生产力指标 | Quality Management | [quality-productivity-metrics](./testing-types/en/quality-productivity-metrics/README.md) |
-| Test Effectiveness Analyzer / 测试有效性分析器 | Quality Management | [test-effectiveness-analysis](./testing-types/en/test-effectiveness-analysis/README.md) |
 | Test Maintenance Cost Analysis / 测试维护成本分析 | Test Governance | [test-maintenance-cost-analysis](./testing-types/en/test-maintenance-cost-analysis/README.md) |
 | Testing Bottleneck Analysis / 测试瓶颈分析 | Test Governance | [testing-bottleneck-analysis](./testing-types/en/testing-bottleneck-analysis/README.md) |
 
@@ -424,10 +424,9 @@ Role Prompts run independently and Synthesis Prompts preserve consensus and disa
 | Version | Use when |
 | --- | --- |
 | Standard | Default, complete, and copy-ready |
-| Lite | The task or context is small |
-| CRISPE / RISE / ICIO / ROSES | A specific Prompt framework is required |
-| LangGPT | Explicit role, constraints, and workflow are useful |
-| Web / Mobile / Framework | The scenario is platform- or framework-specific; for example, [test-strategy-Web](./testing-types/en/test-strategy-Web/README.md) and [test-strategy-Mobile](./testing-types/en/test-strategy-Mobile/README.md) |
+| Lite | When available, use for a focused task requiring only the essential output |
+
+For older links, use the module’s full prompt for framework Full or multi-source analysis and Lite for framework Lite or short summaries. Choose platform and tool modules by the system under test. For learning resources, see [Prompt frameworks](./prompt-frameworks/en/README.md).
 
 Other modules with split platform versions include: [test-case-reviewer (default)](./testing-types/en/test-case-reviewer/README.md) · [test-case-reviewer-Web](./testing-types/en/test-case-reviewer-Web/README.md) · [test-case-reviewer-Mobile](./testing-types/en/test-case-reviewer-Mobile/README.md)
 
@@ -436,11 +435,12 @@ Other modules with split platform versions include: [test-case-reviewer (default
 | Document | Purpose |
 | --- | --- |
 | [Prompt Virtual Catalog](./docs/catalog/prompts-index_EN.md) | Workflow and capability categories with Standard entries |
-| [Baseline Prompt catalog](./PROMPT_COVERAGE_200_EN.md) | Original numbering, categories, modules, and entry points for 200 capabilities |
+| [Baseline Prompt catalog](./PROMPT_COVERAGE_200_EN.md) | Original numbering, categories, modules, and entry points for 205 baseline capabilities |
 | [Testing Workflows](./Workflows/en/README.md) | Router, AI quality analysis, daily, sprint, and release flows |
 | [Contributing Guide](./CONTRIBUTING_EN.md) | Contribution, development, commit, and PR workflow |
 | [Prompt Authoring Standard](./PROMPT_AUTHORING_STANDARD_EN.md) | Quality rules for Prompts and module READMEs |
-| [Examples](./examples/README_EN.md) | Basic, advanced, and best-practice entry points |
+| [Examples](./docs/examples_EN.md) | Copyable inputs and expected findings |
+| [Roadmap](./docs/roadmap_EN.md) | Static checks, prioritized fixes and backlog |
 | [License](./LICENSE) | Official legal text |
 
 ## License And Support

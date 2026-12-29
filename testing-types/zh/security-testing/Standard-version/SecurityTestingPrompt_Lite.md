@@ -36,7 +36,9 @@
 
 ## 输出格式
 
-```markdown
+> 以下模板中的数据、阈值、状态和工具仅为示例。输出时按输入替换，缺失项标待确认。仅提供设计或分析，不代为运行命令、修改环境或作出审批决定。
+
+````markdown
 ## 安全测试方案：[系统名称]
 
 ### 测试概述
@@ -90,7 +92,7 @@ curl -X GET "https://api.example.com/admin/users" \
 
 # 预期：403 Forbidden
 
-```text
+```
 
 #### ST-002：输入验证测试
 **测试目标：** 验证输入数据验证和过滤机制
@@ -117,7 +119,7 @@ curl -X POST "https://example.com/comment" \
 
 curl -X POST "https://example.com/upload" \
   -F "file=@malicious.php"
-```text
+```
 
 #### ST-003：数据保护测试
 **测试目标：** 验证敏感数据保护措施
@@ -158,7 +160,7 @@ zap_scan:
     - sql_injection: enabled
     - xss: enabled
     - csrf: enabled
-```text
+```
 
 #### 安全测试集成
 **CI/CD集成：**
@@ -185,7 +187,7 @@ pipeline {
         }
     }
 }
-```text
+```
 
 ### 渗透测试
 
@@ -214,7 +216,7 @@ dirb https://target.com /usr/share/dirb/wordlists/common.txt
 # SQL注入测试
 
 sqlmap -u "https://target.com/page?id=1" --dbs
-```text
+```
 
 ### 合规性测试
 
@@ -286,7 +288,7 @@ sqlmap -u "https://target.com/page?id=1" --dbs
 - **DevSecOps：** 安全左移和持续安全
 - **安全培训：** 定期安全技能培训
 - **安全意识：** 全员安全意识提升
-```
+````
 
 ---
 
@@ -298,4 +300,4 @@ sqlmap -u "https://target.com/page?id=1" --dbs
 4. 对所有建议给出简短依据，并优先给出最小可执行方案。
 5. 仅在用户明确要求或上下文足够时，补充脚本、配置、示例代码或扩展方案。
 
-**请在收到输入后，先完成输入审计，再输出正式结果。**
+例如，核对权限矩阵是否同时列出允许与拒绝的预期结果。

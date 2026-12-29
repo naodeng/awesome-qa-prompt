@@ -98,7 +98,9 @@
 
 请按以下 Markdown 格式输出可访问性测试方案：
 
-```markdown
+> 以下模板中的数据、阈值、状态和工具仅为示例。输出时按输入替换，缺失项标待确认。仅提供设计或分析，不代为运行命令、修改环境或作出审批决定。
+
+````markdown
 ---
 
 ## 可访问性测试方案：[产品/系统名称]
@@ -219,7 +221,7 @@ describe('Accessibility Tests', () => {
     expect(headingViolations).toHaveLength(0);
   });
 });
-```text
+```
 
 **手动测试检查清单：**
 - [ ] 所有图片都有适当的alt文本
@@ -250,7 +252,7 @@ describe('Accessibility Tests', () => {
 - 所有内容都能被正确朗读
 - 交互元素状态明确
 - 表单操作流畅无障碍
-```text
+```
 
 **键盘导航测试：**
 ```
@@ -269,7 +271,7 @@ describe('Accessibility Tests', () => {
 - Space: 选择复选框或单选按钮
 - 箭头键: 在选项组中导航
 - Esc: 关闭模态对话框
-```text
+```
 
 **色彩对比度测试：**
 ```bash
@@ -295,7 +297,7 @@ describe('Accessibility Tests', () => {
 - WebAIM Contrast Checker
 - Colour Contrast Analyser (CCA)
 - Chrome DevTools Accessibility Panel
-```text
+```
 
 **预期结果：**
 - **合规性验证：** 符合WCAG 2.1 AA级标准要求
@@ -359,7 +361,7 @@ describe('Accessibility Tests', () => {
 2. 使用键盘控制播放/暂停
 3. 调节音量和进度
 4. 开启/关闭字幕
-```text
+```
 
 #### 3. 移动设备可访问性测试
 
@@ -442,7 +444,7 @@ describe('Accessibility Tests', () => {
 - **认知障碍用户反馈：** [内容理解和操作简易性]
 
 ---
-```
+````
 
 ---
 
@@ -518,4 +520,4 @@ describe('Accessibility Tests', () => {
 4. 对所有建议给出简短依据，并优先给出最小可执行方案。
 5. 仅在用户明确要求或上下文足够时，补充脚本、配置、示例代码或扩展方案。
 
-**请在收到输入后，先完成输入审计，再输出正式结果。**
+按任务记录操作方式、焦点顺序、控件名称、可感知反馈和受阻步骤。区分自动检查与需人工验证的项目，说明所用标准及版本。例如，弹窗关闭后检查焦点能否回到触发控件。

@@ -66,7 +66,7 @@ tests/
   <resource>.test.js     # or .test.ts only when the project is already TypeScript
 jest.config.cjs          # reuse if present
 package.json             # script: "test": "jest --runInBand"
-```text
+```
 
 **System under test entry (pick one based on materials; if unclear, state the assumption)**
 

@@ -40,7 +40,9 @@ Specialized focus: Self-Healing Test Review. Apply the methods below to its evid
 6. Approval: high-risk or business-semantic changes require human confirmation; agent self-approval is invalid.
 7. Verdict: infrastructure-only, negative control valid, reversible, approved → `APPROVE_RECOMMEND`; an authoritative current oracle proves the product result is wrong and healing changes the assertion to accept it, or evidence proves weakening/skipping/masking → `REJECT_RECOMMEND`; the oracle is missing/ambiguous and business semantics are affected, or another high-risk decision remains open → `NEEDS_HUMAN`; overall evidence is insufficient to decide → `INCONCLUSIVE`.
 
+### Focused checks
 
+For locator repairs, compare accessible names, containers, actions and business postconditions. Screenshots, OCR and DOM similarity are clues only. Use an identically named control on a different record as a negative control. Flag a match as a misrepair risk. Without replay evidence, propose verification steps only.
 
 ## Guardrails And Degradation Rules
 

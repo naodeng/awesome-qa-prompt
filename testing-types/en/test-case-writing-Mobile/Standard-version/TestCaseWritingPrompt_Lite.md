@@ -43,7 +43,9 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ## Test Case Suite: [Functional Module Name]
 
 ### Case Overview
@@ -95,7 +97,7 @@ Before producing the main output, run an input audit:
 - **Execution Order:** [Test case execution sequence]
 - **Dependencies:** [Dependencies between cases]
 - **Estimated Time:** [Execution time estimation]
-```text
+````
 
 ---
 
@@ -107,4 +109,4 @@ Before producing the main output, run an input audit:
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, cover values at and just above an input limit using the specified rule for expectations.

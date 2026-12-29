@@ -63,13 +63,4 @@ prompt-frameworks/
 
 1. **Browse Framework Introductions**: View the framework introduction files in the `frameworks/` directory
 2. **Choose the Appropriate Framework**: Select the most suitable framework based on test scenario characteristics
-3. **View Practical Applications**: Check the `testing-types/` directory for specific application examples of each test type
-
-## 📖 Related Resources
-
-- **Test Type Prompts**: Check the `testing-types/` directory to learn about practical applications of each test type under different frameworks
-- **Framework Versions**: Each test type provides Standard-version and TOP 5 framework versions (ROSES-version, LangGPT-version, ICIO-version, CRISPE-version, RISE-version)
-
----
-
-**Last Updated**: 2025-01-26
+3. **Apply the concepts**: Choose a full prompt or available Lite from the [catalog](../../docs/catalog/prompts-index_EN.md). Use the frameworks here for learning and adaptation. Modules no longer ship framework-specific copies.

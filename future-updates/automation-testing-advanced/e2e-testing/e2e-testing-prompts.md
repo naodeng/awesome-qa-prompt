@@ -368,7 +368,7 @@ The AI should provide:
 ## 🔗 Related Prompts
 
 - [Integration Testing](../api-automation/) - For API integration tests
-- [User Journey Testing](../../manual-qa/test-case-creation/) - For manual journey tests
+- [User Journey Testing](../../manual-testing-advanced/test-case-creation/) - For manual journey tests
 - [Microservices Testing](../contract-testing/) - For service contracts
 - [Data Flow Testing](../database-testing/) - For data validation
 

@@ -115,7 +115,7 @@ Generate:
 
 ## 3. AWS Lambda Testing
 
-```
+````
 Generate Lambda function testing scenarios:
 
 Function: [FUNCTION_NAME]
@@ -199,7 +199,7 @@ Generate:
 - Performance benchmarks
 - IAM policy templates
 - Integration test scenarios
-```
+````
 
 ## 4. AWS RDS Testing
 
@@ -392,7 +392,7 @@ Generate:
 
 ## 7. AWS CloudFormation/IaC Testing
 
-```
+````
 Generate Infrastructure as Code testing scenarios:
 
 Template: [CLOUDFORMATION/CDK/TERRAFORM]
@@ -466,7 +466,7 @@ Generate:
 - Template validation scripts
 - Multi-environment testing
 - Rollback procedures
-```
+````
 
 ## 8. AWS ECS/EKS Container Testing
 

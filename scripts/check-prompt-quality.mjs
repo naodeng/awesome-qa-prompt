@@ -8,6 +8,28 @@ const coverageEnPath = join(root, 'PROMPT_COVERAGE_200_EN.md');
 const baselinePath = join(root, 'scripts', 'prompt-quality-baseline.json');
 const errors = [];
 
+// 对照双语页面的正式入口，避免目标存在但语言、模块或顺序错误。
+for (const page of ['README', 'docs/catalog/prompts-index', 'docs/examples', 'PROMPT_COVERAGE_200']) {
+  const targets = ['zh', 'en'].map(lang => {
+    const file = page + (lang === 'zh' ? '.md' : '_EN.md');
+    const content = readFileSync(join(root, file), 'utf8');
+    const links = [...content.matchAll(/\]\((?:\.\.?\/)+(testing-types|Workflows)\/(zh|en)\/([^)#]+)/g)];
+    if (!links.length) errors.push(`No prompt entries in ${file}`);
+    if (links.some(match => match[2] !== lang)) errors.push(`Wrong entry language in ${file}`);
+    if (page === 'docs/catalog/prompts-index') {
+      const modules = links.filter(match => match[1] === 'testing-types').map(match => match[3].split('/')[0]);
+      const actual = readdirSync(join(root, 'testing-types', lang), { withFileTypes: true })
+        .filter(entry => entry.isDirectory()).map(entry => entry.name);
+      if (new Set(modules).size !== modules.length) errors.push(`Duplicate module in ${file}`);
+      for (const module of actual) {
+        if (!modules.includes(module)) errors.push(`Missing ${module} in ${file}`);
+      }
+    }
+    return links.map(match => match[1] + '/' + match[3]);
+  });
+  if (targets[0].join('\n') !== targets[1].join('\n')) errors.push(`Bilingual target or order mismatch in ${page}`);
+}
+
 if (!existsSync(coveragePath)) {
   errors.push('Missing PROMPT_COVERAGE_200.md.');
 } else {
@@ -73,15 +95,16 @@ if (!existsSync(coveragePath)) {
 
       const prompts = readdirSync(standardDir).filter((file) => file.endsWith('.md'));
       if (prompts.length === 0) errors.push(`No ${lang} Standard Prompt found for ${module}.`);
-      if (strictModules.has(module) && prompts.length !== 1) errors.push(`Baseline module ${module} must contain exactly one ${lang} Standard Prompt.`);
+      if (prompts.filter(file => file.endsWith("Prompt.md")).length !== 1) errors.push(`Expected one full ${lang} prompt in ${module}.`);
       for (const file of prompts) {
+        const strictFull = strictModules.has(module) && file.endsWith("Prompt.md");
         const path = join(standardDir, file);
         const content = readFileSync(path, 'utf8');
         if (lang === 'en' && /[\u3400-\u9fff]/u.test(content)) errors.push(`English Prompt contains Chinese text: ${path}.`);
 
         const isNewStructure = lang === 'zh' ? content.includes('## 必要输入') : content.includes('## Required Inputs');
-        if (strictModules.has(module) && !isNewStructure) errors.push(`Baseline Prompt uses incomplete legacy structure: ${path}.`);
-        if (strictModules.has(module)) {
+        if (strictFull && !isNewStructure) errors.push(`Baseline Prompt uses incomplete legacy structure: ${path}.`);
+        if (strictFull) {
           const minimumLength = lang === 'zh' ? 520 : 700;
           if (content.length < minimumLength) errors.push(`Baseline Prompt is too short for its quality contract (${content.length} < ${minimumLength}): ${path}.`);
           const hasDecisionLanguage = lang === 'zh'
@@ -110,7 +133,7 @@ if (!existsSync(coveragePath)) {
             : /^## .*Method$/mu.test(content);
           if (!hasMethodSection) errors.push(`Missing analysis, design, or evaluation method section in ${path}.`);
 
-          if (strictModules.has(module) && hasMethodSection) {
+          if (strictFull && hasMethodSection) {
             const method = content.match(/^## .*?(?:方法|Method)\n\n([\s\S]*?)(?=\n## )/mu)?.[1]?.trim();
             if (!method) {
               errors.push(`Unable to parse method section in ${path}.`);

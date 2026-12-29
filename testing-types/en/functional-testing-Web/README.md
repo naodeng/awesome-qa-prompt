@@ -6,17 +6,7 @@ This is the standalone Web variant of Functional Testing. Return to the [default
 
 ## Prompt Files
 
-- [CRISPE-version/FunctionalTesting-CRISPE-Full.md](CRISPE-version/FunctionalTesting-CRISPE-Full.md)
-- [CRISPE-version/FunctionalTesting-CRISPE-Lite.md](CRISPE-version/FunctionalTesting-CRISPE-Lite.md)
-- [ICIO-version/FunctionalTesting-ICIO-Full.md](ICIO-version/FunctionalTesting-ICIO-Full.md)
-- [ICIO-version/FunctionalTesting-ICIO-Lite.md](ICIO-version/FunctionalTesting-ICIO-Lite.md)
-- [LangGPT-version/FunctionalTesting-LangGPT-Full.md](LangGPT-version/FunctionalTesting-LangGPT-Full.md)
-- [LangGPT-version/FunctionalTesting-LangGPT-Lite.md](LangGPT-version/FunctionalTesting-LangGPT-Lite.md)
-- [RISE-version/FunctionalTesting-RISE-Full.md](RISE-version/FunctionalTesting-RISE-Full.md)
-- [RISE-version/FunctionalTesting-RISE-Lite.md](RISE-version/FunctionalTesting-RISE-Lite.md)
-- [ROSES-version/FunctionalTesting-ROSES-Full.md](ROSES-version/FunctionalTesting-ROSES-Full.md)
-- [ROSES-version/FunctionalTesting-ROSES-Lite.md](ROSES-version/FunctionalTesting-ROSES-Lite.md)
-- [Standard-version/FunctionalTestingPrompt.md](Standard-version/FunctionalTestingPrompt.md)
-- [Standard-version/FunctionalTestingPrompt_Lite.md](Standard-version/FunctionalTestingPrompt_Lite.md)
+- [Full](Standard-version/FunctionalTestingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/FunctionalTestingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 Platform-specific concerns are separated from the default module for focused Web analysis, design, or review.

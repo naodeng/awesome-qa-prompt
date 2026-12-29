@@ -19,4 +19,4 @@ Recommends the testing-type prompts or workflow prompts to use based on the user
 
 ## Usage Tip
 
-Describe the current goal, available materials, project phase, and constraints first, then ask this prompt to recommend the 1-3 best entries.
+Describe the goal, materials, stage and constraints. Choose one primary prompt and, only if necessary, one supporting prompt. Explain the order.

@@ -6,19 +6,7 @@
 
 ## Prompt 文件
 
-- [CRISPE-version/RequirementsAnalysis-CRISPE-Full.md](CRISPE-version/RequirementsAnalysis-CRISPE-Full.md)
-- [CRISPE-version/RequirementsAnalysis-CRISPE-Lite.md](CRISPE-version/RequirementsAnalysis-CRISPE-Lite.md)
-- [ICIO-version/RequirementsAnalysis-ICIO-Full.md](ICIO-version/RequirementsAnalysis-ICIO-Full.md)
-- [ICIO-version/RequirementsAnalysis-ICIO-Lite.md](ICIO-version/RequirementsAnalysis-ICIO-Lite.md)
-- [LangGPT-version/RequirementsAnalysis-LangGPT-Full.md](LangGPT-version/RequirementsAnalysis-LangGPT-Full.md)
-- [LangGPT-version/RequirementsAnalysis-LangGPT-Lite.md](LangGPT-version/RequirementsAnalysis-LangGPT-Lite.md)
-- [RISE-version/RequirementsAnalysis-RISE-Full.md](RISE-version/RequirementsAnalysis-RISE-Full.md)
-- [RISE-version/RequirementsAnalysis-RISE-Lite.md](RISE-version/RequirementsAnalysis-RISE-Lite.md)
-- [ROSES-version/RequirementsAnalysis-ROSES-Full.md](ROSES-version/RequirementsAnalysis-ROSES-Full.md)
-- [ROSES-version/RequirementsAnalysis-ROSES-Lite.md](ROSES-version/RequirementsAnalysis-ROSES-Lite.md)
-- [Standard-version/RequirementsAnalysisPrompt.md](Standard-version/RequirementsAnalysisPrompt.md)
-- [Standard-version/RequirementsAnalysisPrompt_Lean.md](Standard-version/RequirementsAnalysisPrompt_Lean.md)
-- [Standard-version/RequirementsAnalysisPrompt_Lite.md](Standard-version/RequirementsAnalysisPrompt_Lite.md)
-- [Standard-version/RequirementsAnalysisPrompt_Plus.md](Standard-version/RequirementsAnalysisPrompt_Plus.md)
+- [完整版](Standard-version/RequirementsAnalysisPrompt.md) — 多来源需求对齐、冲突追溯与可测性评估。
+- [精简版](Standard-version/RequirementsAnalysisPrompt_Lite.md) — 聚焦范围、正向、异常、边界场景与风险，可按需压缩到 300 字。
 
 平台差异已从默认模块中拆出，适合只针对 移动端 场景进行分析、设计或评审。

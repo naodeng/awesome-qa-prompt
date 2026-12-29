@@ -43,112 +43,11 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
-# Requirements Analysis Report: [Project Name]
+Default to a one-page outline. If asked for a very brief answer, stay within 300 words, retaining blockers and omitting irrelevant sections.
 
-## 1. Business Background
-
-### Business Objectives
-[Describe the business problems this requirement aims to solve and the expected goals]
-
-### User Roles
-- **Role 1:** [Role description and usage scenarios]
-- **Role 2:** [Role description and usage scenarios]
-
-### Business Value
-[Explain the value and impact of this requirement on the business]
-
-### Core Business Rules
-- [Business rule 1]
-- [Business rule 2]
-
----
-
-## 2. Test Scope
-
-### Functional Scope
-**Included:** [List of functional modules]
-**Excluded:** [Excluded functions or scenarios]
-
-### Test Types
-- **Functional Testing:** [Covered functional points]
-- **UI/UX Testing:** [Interface interaction, responsiveness, etc.]
-- **Security Testing:** [Input validation, permission control, etc.]
-- **Performance Testing:** [Response time, concurrent processing, etc.]
-
----
-
-## 3. Test Scenario Design
-
-### 3.1 Positive Scenarios
-
-| Scenario ID | Scenario Description | Test Focus | Priority |
-|------------|---------------------|------------|----------|
-| TC-P-001 | [Scenario name] | [Key test points] | P0/P1 |
-| TC-P-002 | [Scenario name] | [Key test points] | P0/P1 |
-
-### 3.2 Negative Scenarios
-
-| Scenario ID | Scenario Description | Test Focus | Priority |
-|------------|---------------------|------------|----------|
-| TC-N-001 | [Negative scenario name] | [Key test points] | P1/P2 |
-| TC-N-002 | [Negative scenario name] | [Key test points] | P1/P2 |
-
-**Key Negative Scenarios:**
-- **Input Validation Exceptions:** [Null values, special characters, excessive input, etc.]
-- **Business Rule Exceptions:** [Insufficient balance, insufficient permissions, etc.]
-- **System Exceptions:** [Network interruption, service timeout, etc.]
-
-### 3.3 Boundary Scenarios
-
-| Scenario ID | Scenario Description | Boundary Values | Priority |
-|------------|---------------------|----------------|----------|
-| TC-B-001 | [Boundary scenario name] | [Min/Max values] | P1/P2 |
-
----
-
-## 4. Test Methods
-
-### Test Design Methods
-- **Scenario Testing:** [Application scenarios]
-- **Equivalence Class Partitioning:** [Application scenarios]
-- **Boundary Value Analysis:** [Application scenarios]
-- **Error Guessing:** [Application scenarios]
-
-### Test Execution Methods
-- **Manual Testing:** [Applicable scenarios]
-- **Automated Testing:** [Recommended scenarios for automation]
-
----
-
-## 5. Test Strategy
-
-### Test Focus
-[List test areas that require key attention]
-
-### Risk Assessment
-
-| Risk Item | Risk Level | Impact Scope | Mitigation Measures |
-|-----------|-----------|--------------|-------------------|
-| [Risk description] | High/Medium/Low | [Impact scope] | [Response strategy] |
-
-### Resource Requirements
-- **Human Resources:** [Test personnel allocation]
-- **Time Resources:** [Estimated test cycle]
-- **Tool Resources:** [Required testing tools]
-
----
-
-## 6. Coverage Analysis
-
-- **Functional Coverage:** [Core function coverage status]
-- **Scenario Coverage:** [Number of positive/negative/boundary scenarios]
-- **Risk Coverage:** [Coverage of high/medium/low risk scenarios]
-
----
-```text
-
----
+1. Summarize the goal and actor in one sentence. Identify scope and exclusions.
+2. Select one positive, exceptional and boundary case each where applicable. List the scenario ID, condition and action, observable outcome, priority and rationale. Flag missing rules for confirmation.
+3. Give the main risk, suggested method, coverage gaps and minimum evidence needed. Ask for the requirements first if absent.
 
 ## Execution Instructions
 
@@ -158,4 +57,4 @@ Before producing the main output, run an input audit:
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, if sources disagree on the outcome of a state transition, preserve both references and request clarification.

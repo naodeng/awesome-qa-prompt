@@ -33,7 +33,9 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ## API Testing Plan: [API System Name]
 
 ### Testing Overview
@@ -105,7 +107,7 @@ pm.test("Response has user data", function () {
     pm.expect(responseJson).to.have.property('id');
     pm.expect(responseJson.name).to.eql('Test User');
 });
-```text
+```
 
 #### AT-002: Data Query API Testing
 **API Information:**
@@ -150,7 +152,7 @@ load_test:
       assertions:
         - response_code: 201
         - response_time: < 1000ms
-```text
+```
 
 **Performance Requirements:**
 - **Response Time:** P95 ≤ 500ms
@@ -189,7 +191,7 @@ curl -X DELETE "https://api.example.com/users/123" \
 
 # Expected: 403 Forbidden
 
-```text
+```
 
 **Input Validation Testing:**
 ```bash
@@ -209,7 +211,7 @@ curl -X POST "https://api.example.com/users" \
 curl -X POST "https://api.example.com/users" \
   -H "Content-Type: application/json" \
   -d '{"name": "'$(python -c "print('A' * 10000)")'"}'
-```text
+```
 
 ### Contract Testing
 
@@ -250,7 +252,7 @@ describe('User API Contract', () => {
     expect(user.name).toBe('John Doe');
   });
 });
-```text
+```
 
 ### Automation Framework
 
@@ -279,7 +281,7 @@ api-test-framework/
 │   └── products.json
 └── reports/
     └── test-results.html
-```text
+```
 
 #### CI/CD Integration
 ```yaml
@@ -312,7 +314,7 @@ jobs:
           name: API Test Results
           path: target/surefire-reports/*.xml
           reporter: java-junit
-```text
+```
 
 ### Data Management
 
@@ -337,7 +339,7 @@ public Object[][] userData() {
 public void testCreateUser(String name, String email, int expectedStatus) {
     // Test logic
 }
-```text
+```
 
 ### Test Report
 
@@ -360,7 +362,7 @@ public void testCreateUser(String name, String email, int expectedStatus) {
 - **Security Hardening:** Security vulnerability fix recommendations
 - **Function Enhancement:** Function defect fix recommendations
 - **Monitoring Alerting:** API monitoring and alerting mechanism recommendations
-```
+````
 
 ---
 
@@ -372,4 +374,4 @@ public void testCreateUser(String name, String email, int expectedStatus) {
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, check persisted state against the creation contract in addition to the response code.

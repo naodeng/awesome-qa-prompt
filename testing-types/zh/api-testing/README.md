@@ -38,24 +38,20 @@ API测试模块提供了全面的API测试策略和方法指导，涵盖REST、G
 - **安全评估报告：** 专业的API安全风险评估
 - **问题跟踪管理：** 完整的问题发现和跟踪机制
 
-## 文件说明
-
 ## 版本选择建议
 
-- `Standard-version/`：默认推荐，适合大多数实际场景
-- `*_Lite.md`：信息较少、希望快速产出时使用
-- `*_Lean.md`：仅在该模块提供 Lean 版本时使用，适合更克制的输出
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`：适合你明确需要特定提示框架时再选用
+- [完整版](Standard-version/APITestingPrompt.md) — 默认选择，适合完整分析与交付。
+- [精简版](Standard-version/APITestingPrompt_Lite.md) — 目标明确时快速提取重点。
 
 ### 中文提示词
 
-- **文件：** `Standard-version/APITestingPrompt.md`
+- **文件：** [APITestingPrompt.md](Standard-version/APITestingPrompt.md)
 - **角色：** 资深API测试专家 (10年+API测试经验)
 - **适用场景：** 中文项目团队，微服务架构API测试
 
 ### 英文提示词
 
-- **文件：** `../../en/api-testing/Standard-version/APITestingPrompt.md`
+- **文件：** [APITestingPrompt.md](../../en/api-testing/Standard-version/APITestingPrompt.md)
 - **角色：** Senior API Testing Expert
 - **适用场景：** 国际化团队，英文项目环境
 
@@ -64,8 +60,8 @@ API测试模块提供了全面的API测试策略和方法指导，涵盖REST、G
 ### 快速开始
 
 1. **选择提示词文件**
-   - 中文项目使用 `Standard-version/APITestingPrompt.md`
-   - 英文项目使用 `../../en/api-testing/Standard-version/APITestingPrompt.md`
+   - 中文项目使用 [APITestingPrompt.md](Standard-version/APITestingPrompt.md)
+   - 英文项目使用 [APITestingPrompt.md](../../en/api-testing/Standard-version/APITestingPrompt.md)
 
 2. **准备输入材料**
    ```
@@ -90,7 +86,7 @@ API测试模块提供了全面的API测试策略和方法指导，涵盖REST、G
 测试工具：Postman、REST Assured、Karate DSL
 自动化程度：100%
 预期收益：确保API功能正确性和数据完整性
-```text
+```
 
 #### 2. GraphQL API测试
 
@@ -99,7 +95,7 @@ API测试模块提供了全面的API测试策略和方法指导，涵盖REST、G
 测试工具：GraphQL Playground、Apollo Studio
 自动化程度：90%
 预期收益：保证GraphQL API的性能和安全性
-```text
+```
 
 #### 3. API性能测试
 
@@ -108,7 +104,7 @@ API测试模块提供了全面的API测试策略和方法指导，涵盖REST、G
 测试工具：JMeter、K6、Artillery、Gatling
 自动化程度：95%
 预期收益：验证API在高负载下的性能表现
-```text
+```
 
 #### 4. API安全测试
 
@@ -117,7 +113,7 @@ API测试模块提供了全面的API测试策略和方法指导，涵盖REST、G
 测试工具：OWASP ZAP、Burp Suite、Postman
 自动化程度：80%
 预期收益：发现和修复API安全漏洞
-```text
+```
 
 ## 测试方法
 

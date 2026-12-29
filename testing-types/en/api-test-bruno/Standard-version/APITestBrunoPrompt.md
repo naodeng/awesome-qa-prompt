@@ -69,7 +69,7 @@ Prefer defaults; do not present a tool menu.
     staging.bru
   <folder-by-resource-or-flow>/
     <request-name>.bru
-```text
+```
 
 **Naming**
 

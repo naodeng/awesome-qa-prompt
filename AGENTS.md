@@ -10,13 +10,13 @@
 - **不是** AI 工具技能包：不要引入 `SKILL.md`、技能安装脚本，或照搬 [`awesome-qa-skills`](https://github.com/naodeng/awesome-qa-skills) 的目录形态
 - 可借鉴 skills 的质量原则：反编造、输入审计、最小可执行、文案克制
 - 核心内容：
-  - `testing-types/zh|en/<module>/`：测试类型与质量能力（Standard / 按需提供其他版本）
+  - `testing-types/zh|en/<module>/`：测试类型与质量能力（完整版 / 按需 Lite）
   - `Workflows/zh|en/`：日常、迭代、发布及专项质量工作流
   - `docs/catalog/prompts-index*.md`：按工作流和能力分类的双语虚拟索引
-  - `prompt-frameworks/`、`examples/`：框架说明与示例
+  - `prompt-frameworks/`、`docs/examples*.md`：框架说明与示例
   - `scripts/`：内容校验脚本
 
-默认入口：各模块 `Standard-version/`。
+默认入口：各模块 `Standard-version/` 下的完整版。
 
 ## Setup
 
@@ -38,7 +38,7 @@ npm install
 | `testing-types/zh/<module>/` | 中文测试类型模块 |
 | `testing-types/en/<module>/` | 英文测试类型模块 |
 | `*/Standard-version/` | 默认推荐 Prompt |
-| `*/CRISPE-version/` 等 | 框架变体（CRISPE / RISE / ICIO / ROSES / LangGPT） |
+| `prompt-frameworks/` | 提示框架的学习材料，不生成独立版本 |
 | `Workflows/` | 测试工作流 |
 | `docs/catalog/prompts-index*.md` | Prompt 虚拟分类与入口 |
 | `PROMPT_AUTHORING_STANDARD.md` | Prompt / README 编写硬规则 |
@@ -58,17 +58,17 @@ npm install
 
 ### 1. Prompt 正文
 
-- 优先改 `Standard-version/`；再按需同步 Lite / 框架 / 平台变体
+- 测试类型每个模块仅保留一个 `Standard-version/*Prompt.md` 和可选同名 `*Prompt_Lite.md`，双语同步；工作流角色文件按原有职责保留
 - 中英文同名模块尽量保持结构、用途、核心约束一致
 - 新增或修改的 Prompt 质量必须与仓库已有同类 Prompt 版本一致；不能只满足脚本校验，必须具备完整的角色、任务、分析维度、输入审计、禁止编造、降级规则、执行指令和结构化输出
 - Prompt 至少体现：输入完整性检查、禁止编造、信息不足时的降级、可执行输出
 - 未提供的 KPI / SLA / 覆盖率 / 并发等必须标为「待确认 / 建议值 / 示例值」，禁止写成既定目标
 - 不要加入「收到后立即开始执行」类无条件指令
-- LangGPT 变体尽量保留框架风格，但须在 Constrains / Guardrails / Workflow 中覆盖上述约束
+- Lite 只压缩篇幅和非必要输出，保留输入审计、降级和职责边界。多来源核对并入完整版，不为同一模块另建增强或框架文件
 
 ### 2. 模块 README
 
-- 中文模块默认指向中文 `Standard-version/`；英文模块同理
+- 模块 README 直接链接本语言完整版和已有 Lite，完整版排在前面
 - 语言切换链接必须指向真实路径（例如中文 README → `../../en/<module>/README.md`）
 - 所有相对链接必须可打开；禁止指向不存在的 `*_EN.md` 或错误的 `../testing-types/` 路径
 - 新增 Prompt 时同步更新 `docs/catalog/prompts-index.md` 与英文索引，按工作流和四层能力体系分类；虚拟分类不改变物理目录。
@@ -104,15 +104,21 @@ npm run check:all
 npm run check:prompts
 npm run check:markdown-format
 npm run check:semantic-boundary
+npm run check:prompt-quality
+npm run check:review-evals
+npm test
 ```
 
 检查含义：
 
-- `check:prompts`：根 README + `testing-types/**` 的坏链、禁用文案、模块入口约定等
+- `check:prompts`：双语文件配对、Standard 直链、输入输出与缺证处理线索、路由限制和测试评审示例表格等
+- `check:prompt-quality`：双语首页、索引和示例入口对齐，基础编号目录和严格基线内的专项结构检查
+- `npm test`：本地临时样本验证静态规则与分类检查器，不调用模型
+- `check:review-evals`：静态校验评测样本，不运行模型
 - `check:markdown-format`：仓库内 Markdown 格式问题（含尾随空格等）
 - `check:semantic-boundary`：Prompt 文件不得声称真实执行测试、检测漏洞、生成高覆盖率用例 / 测试执行报告（含英文直译与近义改写），提交时由 `.githooks/pre-commit` 自动执行
 
-CI 工作流：`.github/workflows/prompt-check.yml`（PR / push 到 `main` 会跑 Prompt Check）。
+CI 工作流：`.github/workflows/prompt-check.yml`（PR / push 到 `main` 运行 `npm run check:all`）。
 
 本地通过后再提交；若 CI 失败，先在本地复现并修复。
 
@@ -165,7 +171,7 @@ PR 正文建议包含：
 ## Do not
 
 - 不要把愿景写成现状，或编造仓库里不存在的模块 / 路径
-- 不要为了「风格统一」删除框架变体或平台场景版
+- 保留平台和工具专项模块、独立的增强能力模块与框架学习材料，不恢复旧文件变体
 - 不要在无用户要求时做大规模无关重构
 - 不要跳过 `npm run check:all` 就声称完成
 

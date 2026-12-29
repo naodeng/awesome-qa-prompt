@@ -36,24 +36,20 @@
 - **并发操作测试：** 多用户并发操作的流程测试
 - **数据流转验证：** 业务数据在系统中的流转测试
 
-## 文件说明
-
 ## 版本选择建议
 
-- `Standard-version/`：默认推荐，适合大多数实际场景
-- `*_Lite.md`：信息较少、希望快速产出时使用
-- `*_Lean.md`：仅在该模块提供 Lean 版本时使用，适合更克制的输出
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`：适合你明确需要特定提示框架时再选用
+- [完整版](Standard-version/ManualTestingPrompt.md) — 默认选择，适合完整分析与交付。
+- [精简版](Standard-version/ManualTestingPrompt_Lite.md) — 目标明确时快速提取重点。
 
 ### 中文提示词
 
-- **文件：** `Standard-version/ManualTestingPrompt.md`
+- **文件：** [ManualTestingPrompt.md](Standard-version/ManualTestingPrompt.md)
 - **角色：** 资深手动测试专家 (12年+测试经验)
 - **适用场景：** 中文项目团队，需要人工测试验证的场景
 
 ### 英文提示词
 
-- **文件：** `../../en/manual-testing/Standard-version/ManualTestingPrompt.md`
+- **文件：** [ManualTestingPrompt.md](../../en/manual-testing/Standard-version/ManualTestingPrompt.md)
 - **角色：** Senior Manual Testing Expert
 - **适用场景：** 国际化团队，英文项目环境
 
@@ -62,8 +58,8 @@
 ### 快速开始
 
 1. **选择提示词文件**
-   - 中文项目使用 `Standard-version/ManualTestingPrompt.md`
-   - 英文项目使用 `../../en/manual-testing/Standard-version/ManualTestingPrompt.md`
+   - 中文项目使用 [ManualTestingPrompt.md](Standard-version/ManualTestingPrompt.md)
+   - 英文项目使用 [ManualTestingPrompt.md](../../en/manual-testing/Standard-version/ManualTestingPrompt.md)
 
 2. **准备输入材料**
    ```
@@ -87,7 +83,7 @@
 适用情况：新功能上线前、用户体验优化、边界情况发现
 测试方法：基于章程的结构化探索
 预期收益：发现自动化测试难以覆盖的问题
-```text
+```
 
 #### 2. 可用性测试
 
@@ -95,7 +91,7 @@
 适用情况：产品改版、新用户引导、界面优化
 测试方法：真实用户参与的任务导向测试
 预期收益：提升用户满意度和产品易用性
-```text
+```
 
 #### 3. 兼容性测试
 
@@ -103,7 +99,7 @@
 适用情况：多平台发布、浏览器支持、设备适配
 测试方法：跨环境的并行测试验证
 预期收益：确保产品在各种环境下正常运行
-```text
+```
 
 #### 4. 业务流程测试
 
@@ -111,7 +107,7 @@
 适用情况：复杂业务逻辑、端到端场景、异常处理
 测试方法：基于真实业务场景的流程验证
 预期收益：保证业务流程的完整性和正确性
-```text
+```
 
 ## 测试方法
 

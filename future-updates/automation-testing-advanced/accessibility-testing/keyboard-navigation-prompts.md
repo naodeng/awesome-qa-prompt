@@ -153,7 +153,7 @@ Generate:
 
 ## 3. Focus Indicator Testing
 
-```
+````
 Create focus indicator test cases:
 
 Application: [APPLICATION_NAME]
@@ -253,11 +253,11 @@ Generate:
 - Contrast measurements
 - Browser compatibility matrix
 - CSS recommendations
-```
+````
 
 ## 4. Skip Link Testing
 
-```
+````
 Generate skip link test cases:
 
 Page: [PAGE_NAME]
@@ -339,11 +339,11 @@ Generate:
 - Testing checklist
 - Browser compatibility notes
 - Best practices
-```
+````
 
 ## 5. Form Navigation Testing
 
-```
+````
 Create form navigation test cases:
 
 Form: [FORM_NAME]
@@ -452,11 +452,11 @@ Generate:
 - Field-by-field test cases
 - Error scenario tests
 - Submission workflow tests
-```
+````
 
 ## 6. Modal Dialog Keyboard Navigation
 
-```
+````
 Generate modal dialog test cases:
 
 Component: Modal Dialog
@@ -554,11 +554,11 @@ Generate:
 - Focus trap implementation
 - Close behavior tests
 - ARIA requirements
-```
+````
 
 ## 7. Dropdown Menu Keyboard Navigation
 
-```
+````
 Create dropdown menu test cases:
 
 Component: Dropdown Menu
@@ -659,11 +659,11 @@ Generate:
 - Keyboard interaction matrix
 - ARIA requirements
 - Implementation examples
-```
+````
 
 ## 8. Tab Interface Keyboard Navigation
 
-```
+````
 Generate tab interface test cases:
 
 Component: Tabs
@@ -751,11 +751,11 @@ Generate:
 - Activation method comparison
 - ARIA implementation guide
 - Keyboard interaction patterns
-```
+````
 
 ## 9. Custom Component Keyboard Testing
 
-```
+````
 Create keyboard tests for custom components:
 
 Component: [COMPONENT_NAME]
@@ -857,7 +857,7 @@ Generate:
 - Expected keyboard mappings
 - ARIA requirements
 - Implementation examples
-```
+````
 
 ## 10. Keyboard Navigation Testing Checklist
 

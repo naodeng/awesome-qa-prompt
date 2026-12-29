@@ -36,30 +36,26 @@ The Security Testing module provides comprehensive security testing guidance, he
 - **Mobile Security:** App security, data storage, communication
 - **Network Security:** SSL/TLS, firewall, DDoS protection
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
-
-### Chinese Prompts
-
-- **File:** `Standard-version/SecurityTestingPrompt.md`
-- **Role:** Senior Security Testing Expert (10+ years experience)
-- **Use Case:** Chinese project teams, security testing requirements
+- [Full](Standard-version/SecurityTestingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/SecurityTestingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ### English Prompts
 
-- **File:** `Standard-version/SecurityTestingPrompt.md`
+- **File:** [SecurityTestingPrompt.md](Standard-version/SecurityTestingPrompt.md)
 - **Role:** Senior Security Testing Expert
 - **Use Case:** International teams, English project environments
 
+### Chinese Prompts
+
+- **File:** [SecurityTestingPrompt.md](../../zh/security-testing/Standard-version/SecurityTestingPrompt.md)
+- **Role:** Senior Security Testing Expert (10+ years experience)
+- **Use Case:** Chinese project teams, security testing requirements
+
 ### Lite Version Prompts
 
-- **File:** `Standard-version/SecurityTestingPrompt_Lite.md` / `Standard-version/SecurityTestingPrompt_Lite.md`
+- **File:** [SecurityTestingPrompt_Lite.md](Standard-version/SecurityTestingPrompt_Lite.md)
 - **Features:** Quick start, focused on core security testing concepts
 - **Use Case:** Quick security assessment and basic testing
 

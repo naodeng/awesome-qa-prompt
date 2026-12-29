@@ -57,10 +57,9 @@ function categoryOf(row) {
 
 function standardFile(lang, module) {
   const dir = join(root, 'testing-types', lang, module, 'Standard-version');
-  const files = readdirSync(dir).filter((file) => file.endsWith('.md') && !file.includes('_Lite')).sort();
-  if (files.length === 0) throw new Error(`No Standard Prompt for ${lang}/${module}.`);
-  const base = files.find((file) => !/-(?:Mobile|Web|Default)\.md$/u.test(file));
-  return base ?? files[0];
+  const files = readdirSync(dir).filter(file => file.endsWith("Prompt.md"));
+  if (files.length !== 1) throw new Error(`Expected one full Standard prompt for ${lang}/${module}.`);
+  return files[0];
 }
 
 function render(lang) {
@@ -68,13 +67,13 @@ function render(lang) {
   const lines = zh ? [
     '<div align="right"><strong>简体中文</strong> · <a href="./PROMPT_COVERAGE_200_EN.md">English</a></div>',
     '', '# 205 项 QA Prompt 分类目录', '',
-    '本目录以 1–205 项能力清单为基准，按使用场景重新归入十个类别。每一项都链接到中文模块入口和可直接复制的 Standard Prompt；英文目录与本目录保持相同编号和模块映射。', '',
+    '本目录以 1–205 项能力清单为基准，按使用场景重新归入十个类别。每一项都链接到中文模块入口和可直接复制的完整版 Prompt，按需从模块页选择 Lite；英文目录与本目录保持相同编号和模块映射。', '',
     '> “覆盖”表示仓库中存在对应的中英文 Prompt Baseline，不表示已经对真实系统执行测试或得出验证结论。', '',
     '[返回项目首页](./README.md) · [Testing Workflows](./Workflows/zh/README.md)',
   ] : [
     '<div align="right"><a href="./PROMPT_COVERAGE_200.md">简体中文</a> · <strong>English</strong></div>',
     '', '# 205-Capability QA Prompt Catalog', '',
-    'This catalog reorganizes the numbered 1–205 capability list into ten usage-oriented categories. Every item links to its English module entry and copy-ready Standard Prompt; numbering and module mapping mirror the Chinese catalog.', '',
+    'This catalog reorganizes the numbered 1–205 capability list into ten usage-oriented categories. Every item links to its English module entry and copy-ready full prompt. Choose Lite on the module page when available. Numbering and module mappings mirror the Chinese catalog.', '',
     '> “Covered” means that a bilingual Prompt Baseline exists in this repository. It does not mean that tests were run against a real system or that any result was verified.', '',
     '[Back to project home](./README_EN.md) · [Testing Workflows](./Workflows/en/README.md)',
   ];
@@ -104,44 +103,9 @@ function render(lang) {
   return lines.join('\n');
 }
 
-function renderReadmeCatalog(lang) {
-  const zh = lang === 'zh';
-  const lines = [zh ? '## Prompt 分类目录' : '## Prompt Catalog', '', zh
-    ? '当前目录覆盖 **205 项能力、205 个独立模块**。以下十个分类直接展示全部 Prompt；带原始编号和 Standard 文件直链的矩阵见 [完整 Prompt 目录](./PROMPT_COVERAGE_200.md)。'
-    : 'The catalog covers **205 capabilities in 205 independent modules**. All Prompts are listed directly in the ten categories below; see the [complete Prompt catalog](./PROMPT_COVERAGE_200_EN.md) for original numbering and direct Standard-file links.'];
-
-  categories.forEach((category, index) => {
-    const selected = rows.filter((row) => categoryOf(row) === index);
-    lines.push('', `### ${index + 1}. ${zh ? category.zh : category.en}`, '',
-      zh ? `共 ${selected.length} 项。` : `${selected.length} capabilities.`, '',
-      zh ? '| Prompt | 原始类型 | 模块入口 |' : '| Prompt | Original type | Module entry |',
-      '| --- | --- | --- |');
-    for (const row of selected) {
-      const name = zh ? `${row.zh} / ${row.en}` : `${row.en} / ${row.zh}`;
-      const moduleLink = `./testing-types/${lang}/${row.module}/README.md`;
-      lines.push(`| ${name} | ${zh ? row.type : (typeNames.get(row.type) ?? row.type)} | [${row.module}](${moduleLink}) |`);
-    }
-    const anchor = zh
-      ? `./PROMPT_COVERAGE_200.md#${index + 1}-${category.zh.replaceAll('、', '').replaceAll(' ', '-').toLowerCase()}`
-      : `./PROMPT_COVERAGE_200_EN.md#${index + 1}-${category.en.replaceAll(',', '').replaceAll(' ', '-').toLowerCase()}`;
-    lines.push('', zh
-      ? `[查看该分类的编号与 Standard Prompt →](${anchor})`
-      : `[View numbering and Standard Prompts for this category →](${anchor})`);
-  });
-  return lines.join('\n');
-}
-
-function updateReadme(lang) {
-  const path = join(root, lang === 'zh' ? 'README.md' : 'README_EN.md');
-  const current = readFileSync(path, 'utf8');
-  const replacement = `${renderReadmeCatalog(lang)}\n\n## Testing Workflows`;
-  const updated = current.replace(/## (?:Prompt 分类目录|Prompt Catalog)[\s\S]*?\n## Testing Workflows/u, replacement);
-  if (updated === current && !current.match(/## (?:Prompt 分类目录|Prompt Catalog)[\s\S]*?\n## Testing Workflows/u)) throw new Error(`Unable to locate Prompt catalog section in ${path}.`);
-  writeFileSync(path, updated);
-}
-
-writeFileSync(join(root, 'PROMPT_COVERAGE_200.md'), render('zh'));
-writeFileSync(join(root, 'PROMPT_COVERAGE_200_EN.md'), render('en'));
-updateReadme('zh');
-updateReadme('en');
-console.log('Generated bilingual categorized Prompt catalogs.');
+// 首页还包含编号目录以外的模块。只生成两份编号目录，先验证两种语言再写入。
+const zhCatalog = render('zh');
+const enCatalog = render('en');
+writeFileSync(join(root, 'PROMPT_COVERAGE_200.md'), zhCatalog);
+writeFileSync(join(root, 'PROMPT_COVERAGE_200_EN.md'), enCatalog);
+console.log('Generated bilingual numbered Prompt catalogs.');

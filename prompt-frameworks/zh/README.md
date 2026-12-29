@@ -63,13 +63,4 @@ prompt-frameworks/
 
 1. **浏览框架介绍**：查看 `frameworks/` 目录下的各个框架介绍文件
 2. **选择合适的框架**：根据测试场景的特点选择最适合的框架
-3. **查看实际应用**：在 `testing-types/` 目录下查看各测试类型的具体应用示例
-
-## 📖 相关资源
-
-- **测试类型提示词**：查看 `testing-types/` 目录，了解各测试类型在不同框架下的实际应用
-- **框架版本**：每个测试类型都提供了 Standard-version 和 TOP 5 框架版本（ROSES-version, LangGPT-version, ICIO-version, CRISPE-version, RISE-version）
-
----
-
-**最后更新**: 2025-01-26
+3. **实际使用**：从[分类索引](../../docs/catalog/prompts-index.md)选取完整版或可用的精简版。这里的框架用于学习和改写，不单独分发每个模块的框架版本。

@@ -30,7 +30,7 @@ function checkFile(file) {
   const text = readFileSync(file, "utf8");
   const lines = text.split(/\r?\n/);
 
-  let fenceOpen = false;
+  let fenceWidth = 0;
   let fenceStartLine = 0;
 
   for (let i = 0; i < lines.length; i += 1) {
@@ -45,17 +45,18 @@ function checkFile(file) {
       addIssue(file, lineNo, "contains tab character (use spaces instead)");
     }
 
-    if (/^```/.test(line)) {
-      if (!fenceOpen) {
-        fenceOpen = true;
-        fenceStartLine = lineNo;
-      } else {
-        fenceOpen = false;
-      }
+    // Markdown 结束围栏不能带语言标签，也不能短于起始围栏。
+    const fence = line.match(/^ {0,3}(`{3,})([^`]*)$/);
+    if (!fence) continue;
+    if (!fenceWidth) {
+      fenceWidth = fence[1].length;
+      fenceStartLine = lineNo;
+    } else if (fence[1].length >= fenceWidth && !fence[2].trim()) {
+      fenceWidth = 0;
     }
   }
 
-  if (fenceOpen) {
+  if (fenceWidth) {
     addIssue(file, fenceStartLine, "has unclosed fenced code block");
   }
 }

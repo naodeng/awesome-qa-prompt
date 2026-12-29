@@ -122,7 +122,9 @@ Before producing the main output, run an input audit:
 
 Please output the AI-assisted testing solution in the following Markdown format:
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ---
 
 ## AI-Assisted Testing Solution: [Project/System Name]
@@ -183,7 +185,7 @@ class IntelligentTestGenerator:
             test_cases.extend(cases)
 
         return test_cases
-```text
+```
 
 **Evaluation Metrics:**
 - Generated case count: Target 300% improvement
@@ -224,7 +226,7 @@ class DefectPredictionModel:
         features = self.feature_extractor.extract(code_modules)
         probabilities = self.model.predict_proba(features)
         return probabilities
-```text
+```
 
 **Prediction Accuracy Targets:**
 - Precision: ≥ 80%
@@ -330,7 +332,7 @@ class DefectPredictionModel:
 - **Open Source Contribution:** [Contributing AI testing tools to open source community]
 
 ---
-```
+````
 
 ---
 
@@ -442,4 +444,4 @@ class DefectPredictionModel:
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+Compare generated or repaired artifacts with a human-reviewed baseline. Record original and proposed values, false positives, missed cases and review evidence. Without labels, give a validation method only. For example, verify that a repaired locator still targets the same business action.

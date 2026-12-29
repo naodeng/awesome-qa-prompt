@@ -34,14 +34,13 @@ function walk(dir, acc = []) {
       if (entry === ".git" || entry === "node_modules" || entry === ".vitepress") continue;
       walk(full, acc);
     } else if (full.endsWith(".md")) {
-      const relPath = path.relative(root, full);
+      const relPath = path.relative(root, full).replaceAll("\\", "/");
       const inScope =
         relPath === "README.md" ||
         relPath === "README_EN.md" ||
         relPath.startsWith("testing-types/") ||
         relPath.startsWith("Workflows/") ||
         relPath.startsWith("future-updates/") ||
-        relPath.startsWith("examples/") ||
         relPath.startsWith("docs/") ||
         relPath.startsWith("prompt-frameworks/");
       if (!inScope) continue;

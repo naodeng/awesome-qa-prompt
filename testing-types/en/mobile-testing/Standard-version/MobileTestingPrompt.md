@@ -133,11 +133,17 @@ Before producing the main output, run an input audit:
 
 ---
 
+### Focused checks
+
+For applicable permission revocation, calls, reconnection or upgrades, map prior state → trigger → recovery path → data to retain or clear. Distinguish real-device checks from emulator coverage. Only when Appium is requested, distinguish native and WebView contexts and specify platform locator evidence, observable wait conditions and failure artifacts. Do not install drivers or control devices.
+
 ## Output Format
 
 Please output mobile testing plans in the following Markdown format:
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ---
 
 ## Mobile Testing Plan: [Application Name]
@@ -348,7 +354,7 @@ public void testLoginFunctionality() {
     // Verify successful login
     onView(withText("Welcome")).check(matches(isDisplayed()));
 }
-```text
+```
 
 ---
 
@@ -378,7 +384,7 @@ public void testLoginFunctionality() {
 - **Release Recommendations:** [Release recommendations based on test results]
 
 ---
-```
+````
 
 ---
 
@@ -454,4 +460,4 @@ public void testLoginFunctionality() {
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+Group cases by device, OS and app lifecycle. Record permission, network, battery and resource measurement conditions. Compare like-for-like data and list uncovered devices. For example, check pending edits and duplicate requests after switching networks and resuming.

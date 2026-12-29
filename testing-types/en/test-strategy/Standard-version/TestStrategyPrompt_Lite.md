@@ -43,7 +43,9 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ## Test Strategy: [Project Name]
 
 ### Strategy Overview
@@ -221,7 +223,7 @@ Before producing the main output, run an input audit:
 - **Rollback Preparation:** Prepare quick rollback solutions
 - **Enhanced Monitoring:** Strengthen system monitoring after release
 - **Emergency Response:** Establish quick response mechanisms
-```text
+````
 
 ---
 
@@ -233,4 +235,4 @@ Before producing the main output, run an input audit:
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, when integration is unavailable, identify contract checks that can proceed and behavior still requiring integration.

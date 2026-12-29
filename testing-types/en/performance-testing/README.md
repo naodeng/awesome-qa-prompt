@@ -36,30 +36,26 @@ The Performance Testing module provides comprehensive performance testing guidan
 - **K6:** Modern load testing tool
 - **Locust:** Python-based load testing framework
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
-
-### Chinese Prompts
-
-- **File:** `Standard-version/PerformanceTestingPrompt.md`
-- **Role:** Senior Performance Testing Expert (10+ years experience)
-- **Use Case:** Chinese project teams, performance testing requirements
+- [Full](Standard-version/PerformanceTestingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/PerformanceTestingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ### English Prompts
 
-- **File:** `Standard-version/PerformanceTestingPrompt.md`
+- **File:** [PerformanceTestingPrompt.md](Standard-version/PerformanceTestingPrompt.md)
 - **Role:** Senior Performance Testing Expert
 - **Use Case:** International teams, English project environments
 
+### Chinese Prompts
+
+- **File:** [PerformanceTestingPrompt.md](../../zh/performance-testing/Standard-version/PerformanceTestingPrompt.md)
+- **Role:** Senior Performance Testing Expert (10+ years experience)
+- **Use Case:** Chinese project teams, performance testing requirements
+
 ### Lite Version Prompts
 
-- **File:** `Standard-version/PerformanceTestingPrompt_Lite.md` / `Standard-version/PerformanceTestingPrompt_Lite.md`
+- **File:** [PerformanceTestingPrompt_Lite.md](Standard-version/PerformanceTestingPrompt_Lite.md)
 - **Features:** Quick start, focused on core performance testing concepts
 - **Use Case:** Quick performance assessment and basic testing
 

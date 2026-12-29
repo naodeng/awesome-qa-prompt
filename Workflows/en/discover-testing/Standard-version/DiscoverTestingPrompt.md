@@ -1,6 +1,6 @@
 # Testing Prompt Router Prompt
 
-<!-- Prompt purpose: Supports Testing Prompt Router by organizing input evidence, constraints, risks, validation priorities, decision criteria, and actionable QA next steps without inventing facts. -->
+<!-- Prompt purpose: Select an entry and hand off minimal inputs without doing the target task. -->
 Recommends the testing-type prompts or workflow prompts to use based on the user goal, context, and constraints, including order of use.
 
 ## Guardrails And Degradation Rules
@@ -20,8 +20,8 @@ When information is incomplete, recommend the minimum useful combination and lab
 ## Execution Instructions
 
 1. Classify the user goal as requirements, strategy, cases, execution, tool-specific testing, review, reporting, or release workflow.
-2. Recommend 1-3 matching prompts and explain the order of use.
-3. Recommend only prompt paths that exist in this repository.
+2. Recommend one primary prompt and at most one necessary supporting prompt. Explain the order.
+3. Use only names in the routing table or an available catalog. For an unverified entry, give the task category and ask for the relevant catalog excerpt. Never guess a path.
 4. Provide a minimal copy-ready input template for the next step.
 
 ## Router Prompt
@@ -58,7 +58,7 @@ Pick by **main intent** (do not list multiple primaries):
 
 | Main intent | Primary prompt |
 | --- | --- |
-| Clarify requirements/conflicts/testability | `requirements-analysis`; multi-source conflicts / structured decision fields → `requirements-analysis-plus` |
+| Clarify requirements/conflicts/testability | `requirements-analysis`; additional risk modeling and design handoff → `requirements-analysis-plus` |
 | Strategy / depth / gates | `test-strategy`; milestones, owners, checkable gates → `test-strategy-plus` |
 | Write cases | `test-case-writing`; multi-source + traceability matrix → `testcase-writer-plus` |
 | Review cases | `test-case-reviewer`; severities + retest order → `test-case-reviewer-plus` |
@@ -71,7 +71,7 @@ Pick by **main intent** (do not list multiple primaries):
 | Test report | `test-reporting` |
 | AI-assisted testing ideas | `ai-assisted-testing` |
 
-**Plus vs baseline**: user asks for enhanced/plus/multi-source/trace/gate-grade, or materials clearly conflict across sources → plus; otherwise default baseline to avoid over-engineering.
+**Plus vs baseline**: default to the full prompt of the base module. Full requirements analysis handles source conflicts. Use an independent enhanced module listed above only on request or for extra traceability, risk modeling or gates. For a narrow task, mention Lite within the same primary recommendation only if available.
 
 **Toolchain locked**: prefer the tool-specific prompt (e.g. `api-test-pytest`) over generic `api-testing` unless the user wants a plan rather than a script set.
 
@@ -94,7 +94,7 @@ Forbidden:
 
 ### 4. When information is incomplete
 
-Still give the **best current primary** plus assumptions; note what info could change the route. Do not refuse to recommend.
+Pick a known primary entry and state assumptions and information that could change the route. If no match can be verified, mark the primary as pending and omit support.
 
 ## What to do
 
@@ -106,7 +106,7 @@ Still give the **best current primary** plus assumptions; note what info could c
 ## Minimum Coverage Checklist
 
 - main goal
-- unique primary prompt (exact directory/`name`)
+- one primary recommendation (verified name or pending)
 - optional supporting prompt (or explicit “none”)
 - why (workflow/type, baseline/plus, toolchain if relevant)
 - handoff next step
@@ -133,7 +133,7 @@ Still give the **best current primary** plus assumptions; note what info could c
 
 ## Quality Bar
 
-- Exactly one primary; name matches repo prompt `name` (lowercase hyphenated).
+- Give one primary entry. Preserve the case of a verified name or explain why it is pending.
 - Short and actionable; do not expand into a full test document.
 - No relative-path links to other prompt files.
 
@@ -146,7 +146,7 @@ Still give the **best current primary** plus assumptions; note what info could c
 
 ## Pre-delivery checklist
 
-- [ ] Primary is unique and correctly named
+- [ ] One primary, verified or marked pending
 - [ ] Supporting prompt ≤1, or “none”
 - [ ] Rationale maps to rules (workflow/type, plus, toolchain)
 - [ ] Next step is handoff, not full execution

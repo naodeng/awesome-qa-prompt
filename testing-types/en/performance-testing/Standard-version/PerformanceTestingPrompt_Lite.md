@@ -33,7 +33,9 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ## Performance Testing Plan: [System Name]
 
 ### Testing Overview
@@ -115,7 +117,7 @@ Before producing the main output, run an input audit:
 - **Performance bottleneck identification**
 - **Optimization recommendations**
 - **Risk assessment**
-```text
+````
 
 ---
 
@@ -127,4 +129,4 @@ Before producing the main output, run an input audit:
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, correlate lower throughput with errors and resource usage in the same window before suggesting a bottleneck.

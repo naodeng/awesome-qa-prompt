@@ -36,30 +36,26 @@ The Automation Testing module provides comprehensive test automation guidance, h
 - **Desktop Automation:** WinAppDriver, Sikuli
 - **Cross-Platform:** Unified automation framework
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
-
-### Chinese Prompts
-
-- **File:** `Standard-version/AutomationTestingPrompt.md`
-- **Role:** Senior Test Automation Architect (10+ years experience)
-- **Use Case:** Chinese project teams, automation framework design
+- [Full](Standard-version/AutomationTestingPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/AutomationTestingPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 ### English Prompts
 
-- **File:** `Standard-version/AutomationTestingPrompt.md`
+- **File:** [AutomationTestingPrompt.md](Standard-version/AutomationTestingPrompt.md)
 - **Role:** Senior Test Automation Architect
 - **Use Case:** International teams, English project environments
 
+### Chinese Prompts
+
+- **File:** [AutomationTestingPrompt.md](../../zh/automation-testing/Standard-version/AutomationTestingPrompt.md)
+- **Role:** Senior Test Automation Architect (10+ years experience)
+- **Use Case:** Chinese project teams, automation framework design
+
 ### Lite Version Prompts
 
-- **File:** `Standard-version/AutomationTestingPrompt_Lite.md` / `Standard-version/AutomationTestingPrompt_Lite.md`
+- **File:** [AutomationTestingPrompt_Lite.md](Standard-version/AutomationTestingPrompt_Lite.md)
 - **Features:** Quick start, focused on core automation concepts
 - **Use Case:** Quick automation assessment and basic framework setup
 

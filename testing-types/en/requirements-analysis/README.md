@@ -44,14 +44,10 @@ The Requirements Analysis module provides professional test analysis guidance, h
 - **Resource Requirements:** Estimate human, time, and tool resources
 - **Coverage Analysis:** Analyze functional, scenario, and risk coverage
 
-## File Description
-
 ## Version Selection Guide
 
-- `Standard-version/`: the default recommendation for most real-world use cases
-- `*_Lite.md`: use when the input is limited or you want a faster output
-- `*_Lean.md`: use only when a module provides a Lean variant and you want a more restrained result
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`: use only when you explicitly want that prompting framework
+- [Full](Standard-version/RequirementsAnalysisPrompt.md) — Reconcile sources, trace conflicts and assess testability.
+- [Lite](Standard-version/RequirementsAnalysisPrompt_Lite.md) — Summarize scope, positive, exceptional and boundary cases, and risks. Request a 300-word limit if needed.
 
 ## Platform Scenario Variants
 
@@ -60,50 +56,13 @@ The Requirements Analysis module provides professional test analysis guidance, h
 - [Mobile version](../requirements-analysis-Mobile/README.md): focuses on iOS / Android app scenarios, including device and OS differences, install/upgrade flows, permission dialogs, app lifecycle, and weak-network interruptions
 - If your task does not need platform separation, use the default prompt without a platform suffix
 
-### Full Version Prompts
+### Multiple sources
 
-- **Chinese Version:** `Standard-version/RequirementsAnalysisPrompt.md` (v0.3)
-- **English Version:** `Standard-version/RequirementsAnalysisPrompt.md` (v0.3)
-- **Role:** Senior Web Full-Stack Testing Expert (10+ years experience)
-- **Output Content:**
-  - Business background analysis
-  - Test scope definition
-  - Test scenario design (table format)
-  - Test method planning
-  - Test strategy recommendations
-  - Test coverage analysis
-- **Use Case:** Comprehensive requirements analysis and test planning for complex projects
-
-### Plus Version Prompts (Multi-Format Requirements Parsing)
-
-- **Chinese Version:** `Standard-version/RequirementsAnalysisPrompt_Plus.md` (v0.4)
-- **English Version:** `Standard-version/RequirementsAnalysisPrompt_Plus.md` (v0.4)
-- **Features:** Supports Word/HTML/JSON/Markdown/Excel inputs, runs input auditing and cross-document consistency checks before producing requirements analysis conclusions
-- **Output Content:**
-  - Input inventory and parsability assessment
-  - Cross-document conflict/gap detection
-  - Requirement decomposition and testability assessment
-  - Test scope, key scenarios, and risk recommendations
-  - Confirmation backlog and minimum executable conclusion
-- **Use Case:** Projects with distributed requirement sources and mixed formats that need one unified analysis conclusion
-
-### Lite Version Prompts
-
-- **Chinese Version:** `Standard-version/RequirementsAnalysisPrompt_Lite.md` (v0.2)
-- **English Version:** `Standard-version/RequirementsAnalysisPrompt_Lite.md` (v0.2)
-- **Features:** Quick start, focused on core points, concise output
-- **Output Content:**
-  - Business background (simplified)
-  - Test scope (simplified)
-  - Test scenario design (table format)
-  - Test methods (simplified)
-  - Test strategy (simplified)
-  - Coverage analysis (simplified)
-- **Use Case:** Rapid requirements analysis and test scenario planning
+Supply readable Word, HTML, JSON, Markdown, Excel or CSV excerpts with versions and section, field or row references. Where sources disagree, record the conflict and its impact before confirming expected behavior.
 
 ### Version Update Notes
 
-- **v0.4 (2026-03-11):** Added Plus version with multi-format requirements parsing support (Word/HTML/JSON/Markdown/Excel)
+- **v0.4 (2026-03-11):** Introduced multi-format analysis, now in the full prompt
 - **v0.3 (2025-01-16):** Added test methods section, optimized output format
 - **v0.2 (2025-01-16):** Focused on business background, test scope, test scenarios, removed specific test case steps
 - **v0.1 (2025-01-14):** Initial version
@@ -114,7 +73,6 @@ The Requirements Analysis module provides professional test analysis guidance, h
 
 1. **Select Prompt File**
    - **Full Version:** In-depth requirements analysis, comprehensive test planning, detailed method guidance
-   - **Plus Version:** Unified parsing across multi-format requirement docs with conflict detection and testability conclusions
    - **Lite Version:** Quick scenario design, core test coverage, concise output
 
 2. **Prepare Input Materials**
@@ -150,7 +108,7 @@ Input: New feature requirements document
 Output: Business background + Test scope + Test scenario design
 Method: Scenario testing + Boundary value analysis
 Expected: Comprehensive test planning and scenario coverage
-```text
+```
 
 #### 2. Complex Business Logic Analysis
 
@@ -159,7 +117,7 @@ Input: Business rules and flowcharts
 Output: Business rules organization + Decision table scenarios + State transition scenarios
 Method: Decision table method + State transition testing
 Expected: All combination scenarios and state transition coverage
-```text
+```
 
 #### 3. Test Strategy Development
 
@@ -168,7 +126,7 @@ Input: Project requirements and constraints
 Output: Test strategy + Risk assessment + Resource planning
 Method: Risk analysis + Resource assessment
 Expected: Complete test strategy and execution plan
-```text
+```
 
 #### 4. Test Review Preparation
 
@@ -177,7 +135,7 @@ Input: Requirements document and business rules
 Output: Structured requirements analysis report
 Method: Comprehensive test analysis methods
 Expected: Analysis report suitable for team review and discussion
-```text
+```
 
 ## Test Design Methods
 
@@ -283,7 +241,7 @@ Expected: Analysis report suitable for team review and discussion
 - Functional Coverage: [Core function coverage status]
 - Scenario Coverage: [Number of positive/negative/boundary scenarios]
 - Risk Coverage: [High/medium/low risk scenario coverage]
-```text
+```
 
 ## Related Modules
 

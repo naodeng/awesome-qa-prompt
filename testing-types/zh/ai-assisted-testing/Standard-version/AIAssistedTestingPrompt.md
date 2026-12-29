@@ -125,7 +125,9 @@
 
 请按以下 Markdown 格式输出AI辅助测试方案：
 
-```markdown
+> 以下模板中的数据、阈值、状态和工具仅为示例。输出时按输入替换，缺失项标待确认。仅提供设计或分析，不代为运行命令、修改环境或作出审批决定。
+
+````markdown
 ---
 
 ## AI辅助测试方案：[项目/系统名称]
@@ -186,7 +188,7 @@ class IntelligentTestGenerator:
             test_cases.extend(cases)
 
         return test_cases
-```text
+```
 
 **评估指标：**
 - 生成用例数量：目标提升 300%
@@ -227,7 +229,7 @@ class DefectPredictionModel:
         features = self.feature_extractor.extract(code_modules)
         probabilities = self.model.predict_proba(features)
         return probabilities
-```text
+```
 
 **预测准确率目标：**
 - 精确率 (Precision)：[待确认]
@@ -272,7 +274,7 @@ class IntelligentTestSelector:
         )
 
         return selected_tests
-```text
+```
 
 #### 场景四：自愈测试脚本
 
@@ -318,7 +320,7 @@ class SelfHealingTestScript:
         # 3. 使用视觉AI定位
         element = self.visual_ai.find_similar_element(original_locator)
         return element
-```text
+```
 
 ---
 
@@ -440,7 +442,7 @@ class SelfHealingTestScript:
 - **开源贡献：** [向开源社区贡献AI测试工具]
 
 ---
-```
+````
 
 ---
 
@@ -552,4 +554,4 @@ class SelfHealingTestScript:
 4. 对所有建议给出简短依据，并优先给出最小可执行方案。
 5. 仅在用户明确要求或上下文足够时，补充脚本、配置、示例代码或扩展方案。
 
-**请在收到输入后，先完成输入审计，再输出正式结果。**
+将自动生成或修复的结果与人工确认的基线对照，记录原值、候选值、误报、漏报及人工复核依据。没有标注样本时只给出验证方法。例如，定位器修复后应确认仍指向同一业务操作。

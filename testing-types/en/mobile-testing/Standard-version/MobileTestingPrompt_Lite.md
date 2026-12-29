@@ -33,7 +33,9 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ## Mobile Testing Plan: [Application Name]
 
 ### Testing Overview
@@ -157,7 +159,7 @@ public void testLogin() {
     // Verify login success
     Assert.assertTrue(driver.findElement(By.id("homeTitle")).isDisplayed());
 }
-```text
+```
 
 ### Test Execution Plan
 
@@ -186,7 +188,7 @@ public void testLogin() {
 | System upgrades | Medium | Timely adaptation testing |
 | Performance issues | High | Performance monitoring optimization |
 | Security vulnerabilities | High | Enhanced security testing |
-```
+````
 
 ---
 
@@ -198,4 +200,4 @@ public void testLogin() {
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, check pending edits and duplicate requests after switching networks and resuming.

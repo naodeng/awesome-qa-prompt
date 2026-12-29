@@ -12,26 +12,29 @@ Contributions to prompts, READMEs, docs, and workflows are welcome, but changes 
 4. Run locally:
 
 ```bash
-npm run check:prompts
-npm run check:semantic-boundary
+npm run check:all
 ```
+
+Static checks cover language pairs, default links, input and output cues, selected example tables and responsibility boundaries. For changed examples, compare inputs, expected findings and handling of missing evidence. Checks do not call models.
 
 `npm install` automatically enables the `.githooks/pre-commit` hook, which runs the semantic boundary check on every commit. If it does not take effect, run `git config core.hooksPath .githooks` manually.
 
 ## Recommended Workflow
 
+Maintainers work directly on `develop`. External contributors can open a PR from a fork.
+
 ```bash
 git clone https://github.com/naodeng/awesome-qa-prompt.git
 cd awesome-qa-prompt
-git checkout -b feature/your-change
+git switch develop
 npm install
-npm run check:prompts
+npm run check:all
 ```
 
 ## Prompt Change Requirements
 
 - Prefer updating `Standard-version/` first
-- If you also update framework variants, keep the core behavioral constraints aligned
+- Keep one full prompt per testing-type module with an optional matching Lite. Update both languages, links and examples together. Keep framework guidance separate.
 - When the input is incomplete, prompts must perform an input audit before generating the main result
 - Missing metrics must be marked as `TBD`, `recommended`, or `example values`
 - Do not force unnecessary metadata such as approvers, dates, budgets, or environment details by default
@@ -60,7 +63,7 @@ Example:
 - add guardrails to Standard-version prompts
 
 ## Validation
-- npm run check:prompts
+- npm run check:all
 ```
 
 ## Current Automated Check
@@ -68,6 +71,6 @@ Example:
 GitHub Actions runs `Prompt Check` on pushes to `main` and on pull requests:
 
 - install dependencies
-- run `npm run check:prompts`
+- run `npm run check:all`
 
 If the check fails, reproduce it locally and fix it before submitting.

@@ -109,7 +109,7 @@ Generate:
 
 ## 3. Google Cloud Functions Testing
 
-```
+````
 Generate Cloud Functions testing scenarios:
 
 Function: [FUNCTION_NAME]
@@ -182,7 +182,7 @@ Generate:
 - Integration tests
 - Performance benchmarks
 - Error handling validation
-```
+````
 
 ## 4. Google Cloud SQL Testing
 
@@ -487,7 +487,7 @@ Generate:
 
 ## 9. Google Cloud Build Testing
 
-```
+````
 Generate Cloud Build CI/CD testing scenarios:
 
 Build Trigger: [GITHUB/CLOUD_SOURCE_REPOS/BITBUCKET]
@@ -562,7 +562,7 @@ Generate:
 - Deployment validation
 - Rollback procedures
 - Build optimization
-```
+````
 
 ## 10. Google Cloud IAM and Security Testing
 

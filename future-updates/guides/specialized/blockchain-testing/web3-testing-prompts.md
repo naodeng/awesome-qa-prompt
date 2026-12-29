@@ -226,9 +226,9 @@ Quality indicators:
 
 ## 🔗 Related Prompts
 
-- [Security Testing](../../automation-qa/security-testing/) - Security best practices
-- [API Testing](../../automation-qa/api-automation/) - For Web3 API testing
-- [Performance Testing](../../automation-qa/load-testing/) - For blockchain load testing
+- [Security Testing](../../../automation-testing-advanced/security-testing/) - Security best practices
+- [API Testing](../../../automation-testing-advanced/api-automation/) - For Web3 API testing
+- [Performance Testing](../../../automation-testing-advanced/load-testing/) - For blockchain load testing
 
 ## 📚 Additional Resources
 

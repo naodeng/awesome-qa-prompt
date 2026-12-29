@@ -18,7 +18,7 @@ Testing Web3 applications, smart contracts, and blockchain integrations.
 - Transaction validation
 - Gas optimization testing
 
-### [IoT Testing](iot-testing/)
+### IoT Testing (historical reference, file unavailable)
 Testing Internet of Things devices and ecosystems.
 
 **Topics**:
@@ -28,7 +28,7 @@ Testing Internet of Things devices and ecosystems.
 - IoT protocol testing
 - Device firmware testing
 
-### [ML Model Testing](ml-model-testing/)
+### ML Model Testing (historical reference, file unavailable)
 Testing machine learning models and AI systems.
 
 **Topics**:
@@ -38,7 +38,7 @@ Testing machine learning models and AI systems.
 - Model performance testing
 - A/B testing for ML models
 
-### [Game Testing](game-testing/)
+### Game Testing (historical reference, file unavailable)
 Testing video games and interactive entertainment.
 
 **Topics**:
@@ -71,9 +71,9 @@ Use specialized testing prompts when:
 
 ## 🔗 Related Resources
 
-- [Security Testing](../automation-qa/security-testing/) - For security aspects
-- [Performance Testing](../automation-qa/load-testing/) - For performance aspects
-- [API Testing](../automation-qa/api-automation/) - For API integration
+- [Security Testing](../../automation-testing-advanced/security-testing/) - For security aspects
+- [Performance Testing](../../automation-testing-advanced/load-testing/) - For performance aspects
+- [API Testing](../../automation-testing-advanced/api-automation/) - For API integration
 
 ---
 
@@ -81,7 +81,7 @@ Use specialized testing prompts when:
 
 Have expertise in a specialized testing domain? We welcome contributions!
 
-See [Contribution Guidelines](../docs/contribution-guidelines.md) for how to add new specialized testing prompts.
+See [Contribution Guidelines](../../../CONTRIBUTING_EN.md) for how to add new specialized testing prompts.
 
 ---
 

@@ -18,10 +18,8 @@
 
 ## 版本选择建议
 
-- `Standard-version/`：默认推荐，适合大多数实际场景
-- `*_Lite.md`：输入较少或需要快速产出时使用
-- `*_Lean.md`：仅在模块提供 Lean 版本时使用，适合更克制的输出
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`：仅在你明确需要特定提示框架时再选用
+- [完整版](Standard-version/BugReportingPrompt.md) — 默认选择，适合完整分析与交付。
+- [精简版](Standard-version/BugReportingPrompt_Lite.md) — 目标明确时快速提取重点。
 
 ### [BugReportingPrompt.md](Standard-version/BugReportingPrompt.md)
 

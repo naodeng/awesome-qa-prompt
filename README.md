@@ -19,8 +19,8 @@
 ## 快速使用
 
 1. 从下方虚拟分类选择能力，或使用 [Testing Prompt Router](./Workflows/zh/discover-testing/README.md)。
-2. 打开模块的 `Standard-version`；小任务可按需选择 Lite 或框架变体。
-3. 将真实材料放入 Prompt 的 `<qa_context>`，不要补写不存在的指标、环境或结论。
+2. 默认打开 `Standard-version` 下的完整版。目标单一且模块提供 Lite 时，可用精简版。
+3. 按 Prompt 的输入说明粘贴脱敏材料。有 `<qa_context>` 时替换标签内的占位文字。可参考[输入与预期结果示例](./docs/examples.md)。
 4. 使用输出前检查假设、待确认项和证据来源。
 
 ## Prompt 虚拟分类
@@ -424,10 +424,9 @@ Workflow 将多个 Prompt 组织成可执行的质量活动，不只是单个模
 | 版本 | 使用场景 |
 | --- | --- |
 | Standard | 默认入口，结构完整，可直接复制 |
-| Lite | 小任务或上下文较短时使用 |
-| CRISPE / RISE / ICIO / ROSES | 需要特定 Prompt 框架时使用 |
-| LangGPT | 需要明确角色、约束和工作流时使用 |
-| Web / Mobile / Framework | 特定平台或测试框架场景；例如 [test-strategy-Web](./testing-types/zh/test-strategy-Web/README.md) 和 [test-strategy-Mobile](./testing-types/zh/test-strategy-Mobile/README.md) |
+| Lite | 模块提供时，用于输入较少、只需核心结果的任务 |
+
+旧链接迁移时，框架完整版和多来源需求分析请选同模块完整版，框架精简版和短摘要请选 Lite。Web、Mobile 及工具专项按测试对象选择。框架学习材料见 [Prompt 框架](./prompt-frameworks/zh/README.md)。
 
 已拆分平台版本的模块还包括：[test-case-reviewer（默认）](./testing-types/zh/test-case-reviewer/README.md) · [test-case-reviewer-Web](./testing-types/zh/test-case-reviewer-Web/README.md) · [test-case-reviewer-Mobile](./testing-types/zh/test-case-reviewer-Mobile/README.md)
 
@@ -436,11 +435,12 @@ Workflow 将多个 Prompt 组织成可执行的质量活动，不只是单个模
 | 文档 | 用途 |
 | --- | --- |
 | [Prompt 虚拟分类索引](./docs/catalog/prompts-index.md) | 工作流与四层能力分类，链接到 Standard 入口 |
-| [基础 Prompt 目录](./PROMPT_COVERAGE_200.md) | 原始 200 项能力的编号、分类、模块和入口 |
+| [基础 Prompt 目录](./PROMPT_COVERAGE_200.md) | 205 项基础能力的编号、分类、模块和入口 |
 | [Testing Workflows](./Workflows/zh/README.md) | Router、AI 质量分析、日常、迭代和发布流程 |
 | [贡献指南](./CONTRIBUTING.md) | 贡献、开发、提交和 PR 流程 |
 | [Prompt 编写规范](./PROMPT_AUTHORING_STANDARD.md) | Prompt 与模块 README 的质量要求 |
-| [使用示例](./examples/README.md) | 基础、进阶和最佳实践入口 |
+| [使用示例](./docs/examples.md) | 可复制输入与预期判断 |
+| [迭代路线图](./docs/roadmap.md) | 静态检查、分批整改与待办 |
 | [License](./LICENSE) | 正式许可文本 |
 
 ## License 与支持

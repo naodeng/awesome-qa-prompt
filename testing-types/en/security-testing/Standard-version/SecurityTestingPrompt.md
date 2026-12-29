@@ -97,7 +97,9 @@ Before producing the main output, run an input audit:
 
 Please output the security testing plan in the following Markdown format:
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ---
 
 ## Security Testing Plan: [System/Application Name]
@@ -207,7 +209,7 @@ curl -X POST "http://target.com/search" \
 # 3. Union-based injection
 
 curl -X GET "http://target.com/user?id=1 UNION SELECT 1,username,password FROM users--"
-```text
+```
 
 **Expected Results:**
 - **Security Controls Effective:** [Security control measures correctly block attacks]
@@ -369,7 +371,7 @@ curl -X GET "http://target.com/user?id=1 UNION SELECT 1,username,password FROM u
 - **Continuous Monitoring:** [Continuous monitoring recommendations for compliance status]
 
 ---
-```
+````
 
 ---
 
@@ -445,4 +447,4 @@ curl -X GET "http://target.com/user?id=1 UNION SELECT 1,username,password FROM u
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+Stay within the authorized scope and supplied materials. Map assets, roles, trust boundaries and protection requirements to controls, available evidence and human review. Avoid inferring compliance. For example, check that the permission matrix specifies both allowed and denied outcomes.

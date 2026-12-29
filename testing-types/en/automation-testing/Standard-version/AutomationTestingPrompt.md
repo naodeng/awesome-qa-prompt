@@ -124,7 +124,9 @@ Before producing the main output, run an input audit:
 ## Output Format
 
 Please output test automation plans in the following Markdown format:
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ---
 
 ## Test Automation Plan: [Project/System Name]
@@ -230,7 +232,7 @@ public abstract class BasePage {
         element.sendKeys(text);
     }
 }
-```text
+```
 
 ---
 
@@ -267,7 +269,7 @@ public void testUserLogin() {
     Assert.assertTrue(homePage.isUserLoggedIn());
     Assert.assertEquals(homePage.getWelcomeMessage(), "Welcome, testuser!");
 }
-```text
+```
 
 **Verification Points:**
 - [Functional verification points]
@@ -333,7 +335,7 @@ pipeline {
         }
     }
 }
-```text
+```
 
 ---
 
@@ -370,7 +372,7 @@ pipeline {
 - **Execution Optimization:** [Optimization of test execution paths and strategies]
 
 ---
-```
+````
 
 ---
 
@@ -446,4 +448,4 @@ pipeline {
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For each candidate identify test layer, trigger, data isolation, failure evidence and maintenance cost. Distinguish the first failure from retries so intermittent failures remain visible. For example, retain the first failure log reference even when a retry passes.

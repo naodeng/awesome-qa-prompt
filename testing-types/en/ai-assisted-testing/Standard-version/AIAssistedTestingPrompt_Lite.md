@@ -33,7 +33,9 @@ Before producing the main output, run an input audit:
 
 ## Output Format
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ## AI-Assisted Testing Plan: [Project Name]
 
 ### Plan Overview
@@ -68,7 +70,7 @@ class TestGenerator:
             test_cases.extend(cases)
 
         return test_cases
-```text
+```
 
 **Expected Results:** 300% improvement in test case generation efficiency
 
@@ -93,7 +95,7 @@ class DefectPredictor:
         features = self.extract_features(new_code)
         risk_score = self.model.predict_proba(features)
         return risk_score
-```text
+```
 
 **Expected Results:** 25% improvement in defect discovery rate, 40% improvement in test efficiency
 
@@ -117,7 +119,7 @@ class SelfHealingScript:
         except:
             # 2. Smart backup strategies
             return self.smart_locator.find_alternative(locator)
-```text
+```
 
 **Expected Results:** 60% reduction in script maintenance costs
 
@@ -165,7 +167,7 @@ AI Testing Platform
     ├── Web Interface
     ├── Test Tool Integration
     └── Report Display
-```text
+```
 
 ### Effect Evaluation
 
@@ -199,7 +201,7 @@ AI Testing Platform
 - **Business Metrics:** Test efficiency improvement ≥ 50%
 - **User Metrics:** Team satisfaction ≥ 4.0 points
 - **ROI Metrics:** Achieve return on investment within 18 months
-```
+````
 
 ---
 
@@ -211,4 +213,4 @@ AI Testing Platform
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For example, verify that a repaired locator still targets the same business action.

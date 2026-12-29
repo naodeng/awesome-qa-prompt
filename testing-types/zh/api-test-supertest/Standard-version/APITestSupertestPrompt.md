@@ -66,7 +66,7 @@ tests/
   <resource>.test.js     # 或 .test.ts（仅当项目已是 TS）
 jest.config.cjs          # 已有则沿用
 package.json             # script: "test": "jest --runInBand"
-```text
+```
 
 **被测入口（二选一，按材料判定；缺省写清假设）**
 

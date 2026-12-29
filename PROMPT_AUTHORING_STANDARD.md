@@ -2,11 +2,11 @@
 
 # Prompt 编写标准
 
-本规范用于约束 `awesome-qa-prompt` 仓库内新增或修改的 Prompt、README 和框架变体，避免再次出现断链、过度模板化、默认编造和固定 KPI 误导等问题。
+本规范用于约束 `awesome-qa-prompt` 仓库内新增或修改的 Prompt、README 和精简版，避免再次出现断链、过度模板化、默认编造和固定 KPI 误导等问题。
 
 ## 仓库定位
 
-- 本仓库是 **QA Prompt Baseline**，维护可复制使用的提示词与多框架/平台变体。
+- 本仓库是 **QA Prompt Baseline**，维护可复制使用的提示词及平台专项内容。
 - 不要求 skill 化结构（无需 `SKILL.md`、安装脚本或工具技能目录）。
 - 质量上对齐常见约定：输入审计、禁止编造、最小可执行、链接真实可用；形态上保持 Prompt 合集，不与 `awesome-qa-skills` 混同。
 
@@ -16,16 +16,6 @@
 - `testing-types/en/*/README.md`
 - `testing-types/zh/*/Standard-version/*.md`
 - `testing-types/en/*/Standard-version/*.md`
-- `testing-types/zh/*/CRISPE-version/*.md`
-- `testing-types/en/*/CRISPE-version/*.md`
-- `testing-types/zh/*/RISE-version/*.md`
-- `testing-types/en/*/RISE-version/*.md`
-- `testing-types/zh/*/ICIO-version/*.md`
-- `testing-types/en/*/ICIO-version/*.md`
-- `testing-types/zh/*/ROSES-version/*.md`
-- `testing-types/en/*/ROSES-version/*.md`
-- `testing-types/zh/*/LangGPT-version/*.md`
-- `testing-types/en/*/LangGPT-version/*.md`
 - `Workflows/zh/**/README.md`
 - `Workflows/en/**/README.md`
 - `Workflows/zh/*/Standard-version/*.md`
@@ -44,7 +34,7 @@
 
 ## 必备结构
 
-所有非 LangGPT Prompt 至少应包含以下能力约束：
+所有 Prompt 至少应包含以下能力约束：
 
 1. 输入完整性检查
 2. 禁止编造
@@ -128,13 +118,11 @@ Prompt 必须显式禁止编造以下内容：
 - 最终批准、驳回、发布、风险接受、豁免、负责人和排期确认必须留给有权限的人
 - 如果输入包含人工决定，只能按其可核查来源和版本记录；不得从会议名称、角色存在或流程阶段推断决定已作出
 
-## LangGPT 特殊要求
+## 测试类型的版本规则
 
-LangGPT 版本尽量保持原框架风格，但仍需覆盖以下能力：
-
-- 在 `Constrains` 或等价位置约束禁止编造
-- 在 `Workflow` 中加入输入审计和澄清判断
-- 在 `Initialization` 中明确“先输入审计，再正式输出”
+- 每个模块的 `Standard-version/` 保留一个 `<名称>Prompt.md`。仅在有明确短任务时提供同名 `<名称>Prompt_Lite.md`，两种语言的文件名和用途一致。
+- Lite 可压缩解释、示例和可选字段。输入审计、证据边界、禁止编造、降级和最小可执行输出必须保留。
+- 模块 README 先链接本语言完整版，再链接已有 Lite。框架知识留在 [框架指南](./prompt-frameworks/zh/README.md)。独立平台、工具专项及工作流角色不按文件变体合并。
 
 ## 修改检查清单
 
@@ -143,7 +131,7 @@ LangGPT 版本尽量保持原框架风格，但仍需覆盖以下能力：
 - [ ] 不存在硬编码 KPI 冒充真实目标
 - [ ] 不存在“立即开始执行”式无条件输出指令
 - [ ] 中英文版本行为一致
-- [ ] Lite / Full / 各框架版本的核心约束一致
+- [ ] Lite 与完整版的核心约束一致
 - [ ] 工作流角色 Prompt 保持独立，条件参与结果有依据且未被静默省略
 - [ ] 工作流汇总保留角色与 Artifact 追溯、冲突和证据缺口
 - [ ] 审批、发布、豁免和风险接受等 Human Task 未由 AI 代替

@@ -95,7 +95,9 @@ Before producing the main output, run an input audit:
 
 Please output the accessibility testing plan in the following Markdown format:
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ---
 
 ## Accessibility Testing Plan: [Product/System Name]
@@ -216,7 +218,7 @@ describe('Accessibility Tests', () => {
     expect(headingViolations).toHaveLength(0);
   });
 });
-```text
+```
 
 **Manual Testing Checklist:**
 - [ ] All images have appropriate alt text
@@ -247,7 +249,7 @@ Expected Results:
 - All content can be read correctly
 - Interactive element states are clear
 - Form operations are smooth and barrier-free
-```text
+```
 
 **Keyboard Navigation Testing:**
 ```
@@ -266,7 +268,7 @@ Keyboard Shortcuts Verification:
 - Space: Select checkboxes or radio buttons
 - Arrow keys: Navigate within option groups
 - Esc: Close modal dialogs
-```text
+```
 
 **Color Contrast Testing:**
 ```bash
@@ -292,7 +294,7 @@ Testing Tools:
 - WebAIM Contrast Checker
 - Colour Contrast Analyser (CCA)
 - Chrome DevTools Accessibility Panel
-```text
+```
 
 **Expected Results:**
 - **Compliance Verification:** Meets WCAG 2.1 AA level standard requirements
@@ -356,7 +358,7 @@ Scenario 3: Multimedia content control
 2. Use keyboard to control play/pause
 3. Adjust volume and progress
 4. Turn captions on/off
-```text
+```
 
 #### 3. Mobile Device Accessibility Testing
 
@@ -439,7 +441,7 @@ Scenario 3: Multimedia content control
 - **Cognitively Impaired User Feedback:** [Content comprehension and operation simplicity]
 
 ---
-```
+````
 
 ---
 
@@ -515,4 +517,4 @@ Scenario 3: Multimedia content control
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+For each task capture input method, focus order, accessible names, feedback and the blocked step. Separate automated checks from manual verification and cite the applicable standard and version. For example, check whether focus returns to the trigger when a dialog closes.

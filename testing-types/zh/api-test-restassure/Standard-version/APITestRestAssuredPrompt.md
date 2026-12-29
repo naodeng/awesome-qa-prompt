@@ -67,7 +67,7 @@ src/test/java/com/example/api/
   <Resource>ApiTest.java    # 按资源或业务流程
 src/test/resources/
   test.properties           # baseUrl 等非密钥默认；密钥优先环境变量
-```text
+```
 
 构建：默认 Maven + JUnit 5 + REST Assured；若用户已是 Gradle/TestNG，**对齐现有**，不要强行改栈。
 

@@ -450,7 +450,7 @@ Generate:
 
 ## 6. ARIA Implementation Testing
 
-```
+````
 Generate ARIA testing scenarios for screen readers:
 
 Application: [APPLICATION_NAME]
@@ -578,11 +578,11 @@ Generate:
 - Expected screen reader output
 - Implementation examples
 - Common ARIA mistakes to avoid
-```
+````
 
 ## 7. Screen Reader Testing for Single Page Applications (SPA)
 
-```
+````
 Create SPA-specific screen reader test cases:
 
 Application: [SPA_NAME]
@@ -680,7 +680,7 @@ Generate:
 - Focus management strategies
 - Live region implementations
 - Testing checklist for SPAs
-```
+````
 
 ## 8. Screen Reader Testing Documentation
 
@@ -738,7 +738,7 @@ Generate:
 
 ## 9. Common Screen Reader Issues and Solutions
 
-```
+````
 Document common screen reader issues:
 
 Issue: Images without alt text
@@ -815,7 +815,7 @@ Generate:
 - Quick fix guide
 - Testing shortcuts
 - Common mistakes checklist
-```
+````
 
 ## 10. Screen Reader Testing Checklist
 

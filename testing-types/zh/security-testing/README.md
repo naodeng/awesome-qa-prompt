@@ -36,24 +36,20 @@
 - **ATT&CK框架：** 攻击者战术、技术和程序分析
 - **风险评估：** 安全风险等级评估和影响分析
 
-## 文件说明
-
 ## 版本选择建议
 
-- `Standard-version/`：默认推荐，适合大多数实际场景
-- `*_Lite.md`：信息较少、希望快速产出时使用
-- `*_Lean.md`：仅在该模块提供 Lean 版本时使用，适合更克制的输出
-- `CRISPE/RISE/ICIO/ROSES/LangGPT`：适合你明确需要特定提示框架时再选用
+- [完整版](Standard-version/SecurityTestingPrompt.md) — 默认选择，适合完整分析与交付。
+- [精简版](Standard-version/SecurityTestingPrompt_Lite.md) — 目标明确时快速提取重点。
 
 ### 中文提示词
 
-- **文件：** `Standard-version/SecurityTestingPrompt.md`
+- **文件：** [SecurityTestingPrompt.md](Standard-version/SecurityTestingPrompt.md)
 - **角色：** 资深安全测试专家 (10年+安全测试经验)
 - **适用场景：** 中文项目团队，系统安全评估和加固
 
 ### 英文提示词
 
-- **文件：** `../../en/security-testing/Standard-version/SecurityTestingPrompt.md`
+- **文件：** [SecurityTestingPrompt.md](../../en/security-testing/Standard-version/SecurityTestingPrompt.md)
 - **角色：** Senior Security Testing Expert
 - **适用场景：** 国际化团队，英文项目环境
 
@@ -62,8 +58,8 @@
 ### 快速开始
 
 1. **选择提示词文件**
-   - 中文项目使用 `Standard-version/SecurityTestingPrompt.md`
-   - 英文项目使用 `../../en/security-testing/Standard-version/SecurityTestingPrompt.md`
+   - 中文项目使用 [SecurityTestingPrompt.md](Standard-version/SecurityTestingPrompt.md)
+   - 英文项目使用 [SecurityTestingPrompt.md](../../en/security-testing/Standard-version/SecurityTestingPrompt.md)
 
 2. **准备输入材料**
    ```
@@ -88,7 +84,7 @@
 测试方法：黑盒测试、白盒测试、灰盒测试
 工具推荐：OWASP ZAP、Burp Suite、Nessus
 预期收益：发现并修复Web应用安全漏洞
-```text
+```
 
 #### 2. API安全测试
 
@@ -97,7 +93,7 @@
 测试方法：API安全扫描、业务逻辑测试、权限验证
 工具推荐：Postman、REST Assured、API Security Scanner
 预期收益：保证API接口的安全性和可靠性
-```text
+```
 
 #### 3. 移动应用安全测试
 
@@ -106,7 +102,7 @@
 测试方法：静态分析、动态分析、逆向工程
 工具推荐：MobSF、QARK、Frida、Objection
 预期收益：确保移动应用在各种威胁下的安全性
-```text
+```
 
 #### 4. 渗透测试
 
@@ -115,7 +111,7 @@
 测试方法：信息收集、漏洞利用、后渗透、报告编写
 工具推荐：Kali Linux、Metasploit、Nmap、Wireshark
 预期收益：模拟真实攻击，发现深层安全问题
-```text
+```
 
 ## 安全测试方法
 

@@ -89,7 +89,7 @@ perf/
   resources/
     data/                # 可选：feeder CSV（仅占位说明）
   README.md              # 如何跑、系统属性 / 环境变量名
-```text
+```
 
 **注入 / 执行默认**
 
@@ -106,7 +106,7 @@ perf/
 assertions:
   - global responseTime percentile(95) < 500   # 假设，待确认
   - global failedRequests percent < 1          # 假设，待确认
-```text
+```
 
 DSL 示意（按项目语言二选一形态即可，勿强行混写）：
 
@@ -115,7 +115,7 @@ DSL 示意（按项目语言二选一形态即可，勿强行混写）：
   global.responseTime.percentile(95).lt(500),  // 假设
   global.failedRequests.percent.lt(1)            // 假设
 )
-```text
+```
 
 - 优先对关键 request 名做定向断言，而不是只写一句空话
 - 有用户给出的 SLA 时，用用户数字替换，并注明来源

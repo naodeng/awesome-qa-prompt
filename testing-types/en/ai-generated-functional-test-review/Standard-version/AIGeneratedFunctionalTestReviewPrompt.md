@@ -41,17 +41,19 @@ Return:
 2. Known information, gaps, assumptions, and risks
 3. For every test, check in order: intended behavior, production behavior exercised, observable business outcome, expected-value independence, whether a key dependency is mocked or replaced, whether failures are swallowed, whether wrong business behavior can pass, and a candidate minimal regression.
 4. Classification threshold: label STRONG only when all of an independent expected value, observable business assertion, and candidate minimal regression are present; missing any one is WEAK. Label FAKE for no meaningful assertion, replacement of the claimed business-result source, swallowed failure, or existence/coverage-only checks. Use Needs confirmation when evidence is insufficient. A candidate minimal regression is a static inference; do not claim it is proven to fail without mutation-test or human-review evidence.
-5. Result table:
+5. Result table: rate confidence High, Medium or Low by the available test, implementation and business evidence. Rate potential business impact High, Medium or Low, or use Needs confirmation when unknown.
 
 | Case reference | Classification | Confidence | Impact | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong business can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 6. Missing scenarios, state branches, and rules to confirm
 7. Clarifying questions and human review items
 8. Self-check: unsupported rules, vague expected results, and invented facts
 
-## Classification Example
+## Classification Examples
 
-| Case reference | Classification | Confidence | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong business can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Save address | WEAK | High | Save address; toast only | Success toast | Not replaced | Wrong values can persist | Drop postal code | Assert queried normalized fields |
+This fictional summary lists all assertions and replacements for the case. Implementation and impact evidence are missing, so confidence is low and impact needs confirmation. The candidate regression illustrates a possible missed defect.
+
+| Case reference | Classification | Confidence | Impact | Behavior and observable business outcome | Evidence reference | Mock/replacement status | Problem and why wrong business can still pass | Candidate minimal regression (static inference) | Missing assertion/revision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Save address | WEAK | Low | Needs confirmation | Save address; toast only | Success toast | Not replaced | Wrong values can persist | Drop postal code | Assert queried normalized fields |

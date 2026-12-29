@@ -6,17 +6,7 @@ This is the standalone Web variant of Test Case Review. Return to the [default T
 
 ## Prompt Files
 
-- [CRISPE-version/TestCaseReviewer-CRISPE-Full.md](CRISPE-version/TestCaseReviewer-CRISPE-Full.md)
-- [CRISPE-version/TestCaseReviewer-CRISPE-Lite.md](CRISPE-version/TestCaseReviewer-CRISPE-Lite.md)
-- [ICIO-version/TestCaseReviewer-ICIO-Full.md](ICIO-version/TestCaseReviewer-ICIO-Full.md)
-- [ICIO-version/TestCaseReviewer-ICIO-Lite.md](ICIO-version/TestCaseReviewer-ICIO-Lite.md)
-- [LangGPT-version/TestCaseReviewer-LangGPT-Full.md](LangGPT-version/TestCaseReviewer-LangGPT-Full.md)
-- [LangGPT-version/TestCaseReviewer-LangGPT-Lite.md](LangGPT-version/TestCaseReviewer-LangGPT-Lite.md)
-- [RISE-version/TestCaseReviewer-RISE-Full.md](RISE-version/TestCaseReviewer-RISE-Full.md)
-- [RISE-version/TestCaseReviewer-RISE-Lite.md](RISE-version/TestCaseReviewer-RISE-Lite.md)
-- [ROSES-version/TestCaseReviewer-ROSES-Full.md](ROSES-version/TestCaseReviewer-ROSES-Full.md)
-- [ROSES-version/TestCaseReviewer-ROSES-Lite.md](ROSES-version/TestCaseReviewer-ROSES-Lite.md)
-- [Standard-version/TestCaseReviewerPrompt.md](Standard-version/TestCaseReviewerPrompt.md)
-- [Standard-version/TestCaseReviewerPrompt_Lite.md](Standard-version/TestCaseReviewerPrompt_Lite.md)
+- [Full](Standard-version/TestCaseReviewerPrompt.md) — Default for detailed analysis and deliverables.
+- [Lite](Standard-version/TestCaseReviewerPrompt_Lite.md) — Focus on essentials for a narrow task.
 
 Platform-specific concerns are separated from the default module for focused Web analysis, design, or review.

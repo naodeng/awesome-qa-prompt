@@ -257,7 +257,7 @@ Quality indicators:
 ## 🔗 Related Prompts
 
 - [Exploratory Testing](../exploratory-testing/exploratory-testing-prompts.md) - For exploratory approaches
-- [Accessibility Testing](../../automation-qa/accessibility-testing/) - For accessibility focus
+- [Accessibility Testing](../../automation-testing-advanced/accessibility-testing/) - For accessibility focus
 - [Test Planning](../test-planning/) - For overall test strategy
 
 ## 📚 Additional Resources

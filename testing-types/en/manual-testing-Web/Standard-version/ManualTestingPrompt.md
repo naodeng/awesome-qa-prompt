@@ -102,11 +102,17 @@ Before producing the main output, run an input audit:
 
 ---
 
+### Focused checks
+
+For exploratory work, specify the behavior, available sources, risk hypothesis and stop condition in a session charter. Allocate time only when a budget is supplied. In a debrief separate observations, reproducible issues and unexplored branches, citing evidence and the next charter. Without session notes, provide only the charter and a blank log.
+
 ## Output Format
 
 Please output the manual testing plan in the following Markdown format:
 
-```markdown
+> Data, thresholds, statuses and tools in the template are illustrative. Substitute supplied facts and flag gaps as TBD. Provide design or analysis only. Do not run commands, change environments or approve decisions.
+
+````markdown
 ---
 
 ## Manual Testing Plan: [Product/System Name]
@@ -352,7 +358,7 @@ Unexplored Areas:
 - **Improvement Suggestions:** [Improvement suggestions for testing process]
 
 ---
-```text
+````
 
 ---
 
@@ -428,4 +434,4 @@ Unexplored Areas:
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.
 
-**After receiving the input, complete the input audit first, then produce the main deliverable.**
+Outline an exploratory session with a goal, starting state, variables, observations and stop condition. Distinguish usability friction, business failures and observations needing confirmation. For example, follow registration to the first core action and note where an interrupted task can resume.
