@@ -6,6 +6,8 @@ Navigation follows cross-phase workflows and four capability layers. Files remai
 
 The capability structure follows [awesome-qa-skills](https://github.com/naodeng/awesome-qa-skills). Skill governance entries are copyable prompts; legacy prompts without a corresponding Skills topic are listed under relevant topics.
 
+Use the Router below for selection. For authoring and review, see the [framework guide](../prompt-frameworks/en/README.md).
+
 <a name="cross-phase-workflows"></a>
 
 ## Cross-phase workflows

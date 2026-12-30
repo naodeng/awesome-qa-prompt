@@ -426,7 +426,7 @@ Role Prompts run independently and Synthesis Prompts preserve consensus and disa
 | Standard | Default, complete, and copy-ready |
 | Lite | When available, use for a focused task requiring only the essential output |
 
-For older links, use the module’s full prompt for framework Full or multi-source analysis and Lite for framework Lite or short summaries. Choose platform and tool modules by the system under test. For learning resources, see [Prompt frameworks](./prompt-frameworks/en/README.md).
+For older links, use the module’s full prompt for framework Full or multi-source analysis and Lite for framework Lite or short summaries. Choose platform and tool modules by the system under test. For learning resources, see [Prompt frameworks](./docs/prompt-frameworks/en/README.md).
 
 Other modules with split platform versions include: [test-case-reviewer (default)](./testing-types/en/test-case-reviewer/README.md) · [test-case-reviewer-Web](./testing-types/en/test-case-reviewer-Web/README.md) · [test-case-reviewer-Mobile](./testing-types/en/test-case-reviewer-Mobile/README.md)
 

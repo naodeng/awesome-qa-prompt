@@ -26,9 +26,8 @@ function walk(dir, acc = []) {
         relPath.startsWith("docs/catalog/") ||
         relPath.startsWith("docs/roadmap") ||
         relPath.startsWith("docs/examples") ||
-        relPath === "future-updates/README.md" ||
         /^(AGENTS|CONTRIBUTING|PROMPT_AUTHORING_STANDARD)(_EN)?\.md$/.test(relPath) ||
-        relPath.startsWith("prompt-frameworks/") ||
+        relPath.startsWith("docs/prompt-frameworks/") ||
         relPath.startsWith("testing-types/") ||
         relPath.startsWith("Workflows/");
       if (!inScope) continue;
@@ -93,8 +92,8 @@ function checkContent(file, body) {
   const parts = body.split(/^[ \t]*(<\/?qa_context>)[ \t]*$/m);
   // 使用示例要求替换一个明确的输入块，删除整个标签对也必须报错。
   const [group, , module] = rel(file).split("/");
-  if (group === "testing-types" && file.endsWith("Prompt.md") && exampleModules.includes(module) && parts.length !== 5) {
-    addIssue(file, "usage example target requires exactly one qa_context block");
+  if (group === "testing-types" && file.endsWith("Prompt.md") && (exampleModules.includes(module) || tieredModules.has(module)) && parts.length !== 5) {
+    addIssue(file, "prompt requires exactly one qa_context block");
   }
   for (let i = 1; i < parts.length; i += 4) {
     if (parts[i] !== "<qa_context>" || !parts[i + 1].trim() || parts[i + 2] !== "</qa_context>") {
@@ -140,6 +139,13 @@ function checkStandardPromptGuardrails(file, text) {
 }
 
 // 仅为已有明确交付物的模块检查少量关键列，避免把通用模板当作专项结果。
+// 本批合并材料的模块沿用各自的输出格式，共同检查输入和降级所需的材料入口。
+const tieredModules = new Set([
+  "accessibility-testing", "mobile-testing", "manual-testing", "automation-testing",
+  "api-test-postman", "ui-test-playwright", "ci-cd-test-design", "contract-test-generation",
+  "regression-test-selection", "test-data-pollution-analysis",
+]);
+
 const specialistFields = {
   "acceptance-criteria-reviewer": [["触发条件", "可观察结果", "可测性判定"], ["Trigger", "Observable outcome", "Testability verdict"]],
   "requirement-gap-analyzer": [["缺口类型", "影响路径", "澄清问题"], ["Gap type", "Affected path", "Clarification"]],
@@ -155,7 +161,7 @@ function checkSpecialist(file, lang, module, text) {
   if (module === "bug-reporting" && /^\|[^\n]*?(?:\||→)[ \t]*(?:已关闭|待验证|Closed|Pending Verification)[ \t]*\|/im.test(text)) {
     addIssue(file, "prefilled bug transition in report table");
   }
-  if (!Object.hasOwn(specialistFields, module) || file.endsWith("_Lite.md")) return;
+  if (file.endsWith("_Lite.md") || (!tieredModules.has(module) && !Object.hasOwn(specialistFields, module))) return;
   const fields = specialistFields[module];
   const tiers = lang === "zh"
     ? ["最小输入：", "可选输入：", "条件输入："]
@@ -168,6 +174,7 @@ function checkSpecialist(file, lang, module, text) {
       addIssue(file, "missing input tier " + label);
     }
   }
+  if (!fields) return;
   const outputHeading = lang === "zh" ? /^## 执行指令\s*$/m : /^## Execution Instructions\s*$/m;
   const output = text.split(outputHeading)[1]?.split(/^## /m)[0] ?? "";
   const table = output.match(/^\|(.+)\|\r?\n\|((?:[ \t]*:?-{3,}:?[ \t]*\|)+)$/m);
@@ -206,12 +213,59 @@ function checkExamples(file, text) {
   }
 }
 
+// 固定相近意图的双语映射，避免两个有效模块互换时漏报。
+const routes = [
+  ["梳理整体需求与冲突", "Analyze requirements and conflicts", "requirements-analysis"],
+  ["整体测试策略与门禁", "Overall strategy and gates", "test-strategy"],
+  ["编写用例", "Write cases", "test-case-writing"],
+  ["评审用例", "Review cases", "test-case-reviewer"],
+  ["根据证据撰写测试报告", "Write a report from evidence", "test-reporting"],
+  ["统筹发布窗口、阶段和门禁", "Coordinate release windows, phases and gates", "release-testing-workflow"],
+  ["审查验收标准", "Review acceptance criteria", "acceptance-criteria-reviewer"],
+  ["查找遗漏的需求或异常分支", "Find missing requirements or exception paths", "requirement-gap-analyzer"],
+  ["评估可测试性、可观察性与可控性", "Assess testability, observability and controllability", "testability-analysis"],
+  ["划定本次变更的测试范围", "Scope tests for a change", "test-scope-analysis"],
+  ["设计最小冒烟集", "Design a minimal smoke suite", "smoke-test-generation"],
+  ["核查报告结论的证据", "Review a report", "test-report-review"],
+  ["分析发布就绪情况", "Assess release readiness", "release-readiness-analysis"],
+  ["研判 Go/No-Go 风险", "Assess Go/No-Go risk", "go-no-go-risk-analysis"],
+  ["设计生产验证步骤", "Design production verification steps", "production-verification-generation"],
+  ["审核 AI 生成用例的依据、断言与覆盖缺口", "Review AI-generated cases for grounding, assertions and coverage gaps", "ai-generated-test-review"],
+];
+
+function checkRouter(file, lang, body) {
+  const rules = body.replace(/^ *```[^\n]*\n[\s\S]*?^ *``` *$/gm, "");
+  const rows = rules.split("\n").map(row => row.split("|").map(cell => cell.trim()));
+  for (const [zh, en, target] of routes) {
+    const label = lang === "zh" ? zh : en;
+    const matches = rows.filter(row => row[1] === label);
+    const cell = matches[0]?.[2] ?? "";
+    const primary = "`" + target + "`";
+    const general = ["requirements-analysis", "test-strategy", "test-case-writing", "test-case-reviewer"].includes(target);
+    const valid = cell === primary || (general && cell.startsWith(primary + (lang === "zh" ? "；" : ";")));
+    if (matches.length !== 1 || !valid || matches[0].length !== 4) {
+      addIssue(file, "wrong route for " + label);
+    }
+  }
+  // 同时检查工具、辅助推荐及表外评审分支，避免指向不存在的本语言入口。
+  const targets = new Set([...rules.matchAll(/`([a-z0-9]+(?:-[a-z0-9]+)+)`/g)].map(m => m[1]));
+  for (const target of targets) {
+    const dir = path.join(root, "testing-types", lang, target, "Standard-version");
+    const exists = target.endsWith("-workflow")
+      ? paths.has(`Workflows/${lang}/${target}.md`)
+      : statSync(dir, { throwIfNoEntry: false })?.isDirectory() &&
+        readdirSync(dir).some(name => name.endsWith("Prompt.md") &&
+          paths.has(`testing-types/${lang}/${target}/Standard-version/${name}`));
+    if (!exists) addIssue(file, "missing route target: " + target);
+  }
+}
+
 const files = walk(root);
 const paths = new Set(files.map(rel));
 let prompts = 0;
 for (const file of files) {
   const name = rel(file);
-  const pair = name.match(/^(testing-types|Workflows)\/(zh|en)\/(.+)$/);
+  const pair = name.match(/^(testing-types|Workflows|docs\/prompt-frameworks)\/(zh|en)\/(.+)$/);
   if (pair && !paths.has(`${pair[1]}/${pair[2] === "zh" ? "en" : "zh"}/${pair[3]}`)) {
     addIssue(file, "missing bilingual counterpart");
   }
@@ -239,6 +293,20 @@ for (const file of files) {
   } else {
     checkLinks(file, visible);
     if (name === "docs/examples.md" || name === "docs/examples_EN.md") checkExamples(file, visible);
+  }
+  if (pair?.[1] === "Workflows" && pair[3] === "discover-testing/Standard-version/DiscoverTestingPrompt.md") {
+    checkRouter(file, pair[2], visible);
+  }
+  // 框架演示与使用示例一共享订单规则，只比对输入，不要求五种输出相同。
+  if (pair?.[1] === "docs/prompt-frameworks" && pair[3].startsWith("frameworks/")) {
+    const source = pair[2] === "zh" ? "docs/examples.md" : "docs/examples_EN.md";
+    const order = paths.has(source) && readFileSync(path.join(root, source), "utf8")
+      .replaceAll("\r\n", "\n").match(/^```text\n([\s\S]*?)^```/m)?.[1];
+    const example = visible.replaceAll("\r\n", "\n").match(/^```text\n([\s\S]*?)^```/m)?.[1];
+    if (!order || !example?.includes(order)) addIssue(file, "framework example differs from " + source);
+  }
+  if (name.startsWith("docs/prompt-frameworks/") && /\]\(\/(?:Base\/|RequirementsAnalysis\/)/.test(visible)) {
+    addIssue(file, "obsolete framework link");
   }
   if (name.includes("/discover-testing/") && /(?:推荐|recommend)[^\n]*?1\s*[-–~至]\s*3/i.test(text)) {
     addIssue(file, "Router allows one primary and at most one supporting prompt");

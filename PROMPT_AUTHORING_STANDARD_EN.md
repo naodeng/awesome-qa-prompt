@@ -117,7 +117,7 @@ Correct examples:
 
 - Keep one `<Name>Prompt.md` in each module’s `Standard-version/`. Add a matching `<Name>Prompt_Lite.md` only for a distinct short task. Match filenames and purpose in both languages.
 - Lite may shorten explanations, examples and optional fields. Preserve input audits, evidence limits, non-fabrication, fallback and actionable output.
-- Link the local full prompt first and Lite when available. Keep framework concepts in the [framework guide](./prompt-frameworks/en/README.md). Preserve separate platform and tool modules and workflow roles.
+- Link the local full prompt first and Lite when available. Keep framework concepts in the [framework guide](./docs/prompt-frameworks/en/README.md). Preserve separate platform and tool modules and workflow roles.
 
 ## Change Checklist
 

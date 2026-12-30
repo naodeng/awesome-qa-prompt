@@ -147,3 +147,52 @@ test('Chinese examples require limits and Chinese specialist prompts require loc
   write(path, readFileSync(path, 'utf8').replace('## 必要输入', '## Required Inputs'));
   check('check-prompts.mjs', /missing input tier/);
 });
+
+test('router rejects swapped specialist targets and missing local prompts', t => {
+  const { write, check } = fixture(t);
+  const file = 'Workflows/en/discover-testing/Standard-version/DiscoverTestingPrompt.md';
+  const router = readFileSync(file, 'utf8');
+  write(file, router.replace('test-report-review', 'test-reporting'));
+  check('check-prompts.mjs', /wrong route for Review a report/);
+  write(file, router);
+  check('check-prompts.mjs', /missing route target: test-report-review/);
+});
+
+test('framework guidance rejects obsolete root links and missing translations', t => {
+  const { write, check } = fixture(t);
+  const file = 'docs/prompt-frameworks/en/README.md';
+  write(file, '[obsolete](/RequirementsAnalysis/)');
+  check('check-prompts.mjs', /obsolete framework link/);
+  write(file, '# Guide');
+  check('check-prompts.mjs', /missing bilingual counterpart/);
+  write(file.replace('/en/', '/zh/'), '# 指南');
+  check('check-prompts.mjs');
+});
+
+test('a second primary in a specialist route cannot hide behind a valid first target', t => {
+  const { write, check } = fixture(t);
+  const file = 'Workflows/zh/discover-testing/Standard-version/DiscoverTestingPrompt.md';
+  write(file, readFileSync(file, 'utf8').replace('`test-report-review`', '`test-report-review` / `test-reporting`'));
+  check('check-prompts.mjs', /wrong route for 核查报告/);
+});
+
+test('merged modules need local input tiers and a copyable material block', t => {
+  const { write, check } = fixture(t);
+  const file = 'testing-types/en/api-test-postman/Standard-version/APITestPostmanPrompt.md';
+  const content = readFileSync(file, 'utf8');
+  write(file, content.replace(/^- Conditional input: .*$/m, ''));
+  check('check-prompts.mjs', /missing input tier Conditional/);
+  write(file, content.replace(/<qa_context>\n[\s\S]*?\n<\/qa_context>/, ''));
+  check('check-prompts.mjs', /requires exactly one qa_context block/);
+});
+
+test('framework examples must use the order rules in the matching language', t => {
+  const { write, check } = fixture(t);
+  for (const lang of ['en', 'zh']) {
+    const file = 'docs/prompt-frameworks/' + lang + '/frameworks/ICIO.md';
+    const examples = lang === 'en' ? 'docs/examples_EN.md' : 'docs/examples.md';
+    write(examples, readFileSync(examples, 'utf8'));
+    write(file, readFileSync(file, 'utf8').replace('AC-2', 'AC-3'));
+  }
+  check('check-prompts.mjs', /framework example differs/);
+});

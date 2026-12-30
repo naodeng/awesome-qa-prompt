@@ -122,7 +122,7 @@ Prompt 必须显式禁止编造以下内容：
 
 - 每个模块的 `Standard-version/` 保留一个 `<名称>Prompt.md`。仅在有明确短任务时提供同名 `<名称>Prompt_Lite.md`，两种语言的文件名和用途一致。
 - Lite 可压缩解释、示例和可选字段。输入审计、证据边界、禁止编造、降级和最小可执行输出必须保留。
-- 模块 README 先链接本语言完整版，再链接已有 Lite。框架知识留在 [框架指南](./prompt-frameworks/zh/README.md)。独立平台、工具专项及工作流角色不按文件变体合并。
+- 模块 README 先链接本语言完整版，再链接已有 Lite。框架知识留在 [框架指南](./docs/prompt-frameworks/zh/README.md)。独立平台、工具专项及工作流角色不按文件变体合并。
 
 ## 修改检查清单
 

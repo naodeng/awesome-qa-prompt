@@ -426,7 +426,7 @@ Workflow 将多个 Prompt 组织成可执行的质量活动，不只是单个模
 | Standard | 默认入口，结构完整，可直接复制 |
 | Lite | 模块提供时，用于输入较少、只需核心结果的任务 |
 
-旧链接迁移时，框架完整版和多来源需求分析请选同模块完整版，框架精简版和短摘要请选 Lite。Web、Mobile 及工具专项按测试对象选择。框架学习材料见 [Prompt 框架](./prompt-frameworks/zh/README.md)。
+旧链接迁移时，框架完整版和多来源需求分析请选同模块完整版，框架精简版和短摘要请选 Lite。Web、Mobile 及工具专项按测试对象选择。框架学习材料见 [Prompt 框架](./docs/prompt-frameworks/zh/README.md)。
 
 已拆分平台版本的模块还包括：[test-case-reviewer（默认）](./testing-types/zh/test-case-reviewer/README.md) · [test-case-reviewer-Web](./testing-types/zh/test-case-reviewer-Web/README.md) · [test-case-reviewer-Mobile](./testing-types/zh/test-case-reviewer-Mobile/README.md)
 

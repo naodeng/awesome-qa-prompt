@@ -40,9 +40,7 @@ function walk(dir, acc = []) {
         relPath === "README_EN.md" ||
         relPath.startsWith("testing-types/") ||
         relPath.startsWith("Workflows/") ||
-        relPath.startsWith("future-updates/") ||
-        relPath.startsWith("docs/") ||
-        relPath.startsWith("prompt-frameworks/");
+        relPath.startsWith("docs/");
       if (!inScope) continue;
       acc.push(full);
     }
