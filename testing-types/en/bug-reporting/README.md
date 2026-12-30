@@ -4,6 +4,8 @@ English | [简体中文](../../zh/bug-reporting/README.md)
 
 ## Module Overview
 
+Supply the observed symptom and known actions. Add redacted logs, version and expected behavior sources if available. Request observations first if missing. Distinguish unassigned from assigned. Without evidence, leave reproduction, fix, verification and closure unconfirmed.
+
 The Bug Reporting module provides professional defect reporting guidance, helping testing teams write clear, complete, and actionable bug reports to improve defect resolution efficiency and team collaboration.
 
 ## Core Features
@@ -11,16 +13,18 @@ The Bug Reporting module provides professional defect reporting guidance, helpin
 ### 🐛 Complete Bug Report Structure
 
 - **Clear Title:** Concise and descriptive bug title
-- **Detailed Description:** Complete bug reproduction steps
+- **Detailed Description:** Known steps and missing context
 - **Expected vs Actual:** Clear expected and actual results
 - **Evidence:** Screenshots, videos, and logs
 
 ### 🎯 Effective Communication
 
-- **Severity Classification:** Critical, High, Medium, Low
-- **Priority Setting:** P0, P1, P2, P3
+Use the project’s scale when supplied. The following levels are examples. Leave ratings open if supporting evidence is absent.
+
+- **Severity Classification:** Critical, Major, Minor, Trivial
+- **Suggested Priority:** Urgent, High, Medium, Low
 - **Environment Details:** OS, browser, version information
-- **Reproducibility:** Consistent, Intermittent, Random
+- **Reproducibility:** Confirmed, intermittent or unknown, with the source
 
 ### 🔍 Quality Standards
 
@@ -29,7 +33,7 @@ The Bug Reporting module provides professional defect reporting guidance, helpin
 - **Isolated:** One issue per bug report
 - **Actionable:** Provides enough information for developers
 
-### 🌐 Tool Integration
+### 🌐 Tracking tools for human operators
 
 - **Jira:** Popular bug tracking system
 - **Azure DevOps:** Microsoft DevOps platform
@@ -44,13 +48,13 @@ The Bug Reporting module provides professional defect reporting guidance, helpin
 ### English Prompts
 
 - **File:** [BugReportingPrompt.md](Standard-version/BugReportingPrompt.md)
-- **Role:** Senior QA Engineer
+- **Role:** Senior Bug Management Expert
 - **Use Case:** International teams, English project environments
 
 ### Chinese Prompts
 
 - **File:** [BugReportingPrompt.md](../../zh/bug-reporting/Standard-version/BugReportingPrompt.md)
-- **Role:** Senior QA Engineer (10+ years experience)
+- **Role:** Senior Bug Management Expert
 - **Use Case:** Chinese project teams, bug reporting standards
 
 ### Lite Version Prompts
@@ -60,6 +64,8 @@ The Bug Reporting module provides professional defect reporting guidance, helpin
 - **Use Case:** Quick bug reporting and basic documentation
 
 ## Usage Guide
+
+Paste redacted material into `<qa_context>`. Full can include documented history. Lite returns one row per symptom.
 
 ### Quick Start
 
@@ -78,8 +84,8 @@ The Bug Reporting module provides professional defect reporting guidance, helpin
 
 3. **Get Professional Bug Report**
    - Well-structured bug report
-   - Appropriate severity and priority
-   - Complete reproduction steps
+   - Evidence-based severity and priority suggestions
+   - Known actions and evidence gaps
    - Relevant attachments and evidence
 
 ## Related Modules

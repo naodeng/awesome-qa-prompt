@@ -2,19 +2,29 @@
 
 [Project home](../README_EN.md) · [简体中文](./roadmap.md) · **English**
 
-## Current plan · Fix issues in focused batches
+## v1.1 · Make specialist prompts usable directly
 
-Help users find prompts, supply inputs, interpret examples and distinguish analysis from human decisions. Run `npm run check:all` first. Review flagged items and their bilingual counterparts. Model runs and repository-wide rewrites are on hold. The previous task count and version sequence are no longer delivery requirements.
+Start from [v1.0](https://github.com/naodeng/awesome-qa-prompt/releases/tag/v1.0) and address confirmed gaps in usage examples and release tasks. Keep full prompts and optional Lite versions. Limit changes to the tasks below.
 
-| Priority | Scope and approach | Acceptance and progress |
-| --- | --- | --- |
-| P0 · Navigation and responsibilities | Fix broken links, wrong languages, routing conflicts and unsupported claims of execution or approval. | First batch corrected 22 module READMEs and both Routers. Check local Standard links, language pairs and recommendation limits. Approval, release and risk acceptance stay with people. |
-| P1 · Completeness and examples | Check titles, inputs, outputs, evidence gaps, input blocks and example fields. Review template differences in context. | First batch aligned result tables and examples for five review prompt pairs and added [two copyable inputs](./examples_EN.md). Check findings and unknowns against supplied material. |
-| P2 · Version maintenance | Check the full prompt, existing Lite and platform modules together. Review historical material on demand. | Framework methods consolidated across 27 module pairs. Full requirements analysis handles multiple sources and Lite handles short summaries. Retain framework guides and independent specialist modules. |
+| ID | Priority | Depends on | Scope and acceptance | Status |
+| --- | --- | --- | --- | --- |
+| TASK-101 | P1 | — | Distinguish acceptance criteria, requirement gaps, testability, scope, smoke tests, readiness analysis, Go/No-Go risk and production verification. Match methods and output fields to the README of each of the eight module pairs. | Passed local static review |
+| TASK-102 | P1 | Alongside 101 | Separate minimum, optional and conditional inputs in these modules and the [authoring standard](../PROMPT_AUTHORING_STANDARD_EN.md). Request missing minimum input, limit partial findings and retain conflicting sources. | Passed local static review |
+| TASK-103 | P1 | 101 | Align bug and test reports (including Lite), readiness analysis and review, Go/No-Go and production verification. Never infer execution, closure, approval or risk acceptance from missing records. | Passed local static review |
+| TASK-104 | P1 | 101–103 | Cover acceptance, AI test review, smoke tests, defects and release risk in [five examples](./examples_EN.md). Check inputs, expected findings, prohibited inferences and fallback. Review [eight static fixtures](../scripts/prompt-review-evals.json). | Passed local static review |
 
-**Batch acceptance** Reproduce with scripts, fix a small group with the same cause, review both languages and rerun the original and full static checks. Lint detects structural and wording signals. Check business meaning against sample inputs separately. Use diffs and check results as evidence without creating reports per batch.
+**Done when** both languages and relevant static rules are updated together, negative tests exercise the rules, `npm run check:all` passes and evidence and responsibility boundaries have been reviewed manually. v1.1 is unreleased. Static acceptance does not establish model behavior. Model runs and separate progress reports are out of scope.
 
-**Maintenance boundaries** Keep content rules in the [authoring standard](../PROMPT_AUTHORING_STANDARD_EN.md), commands in the [contribution guide](../CONTRIBUTING_EN.md) and active priorities and open issues here. Historical plans no longer direct development. The generator updates only the two numbered catalogs. Maintain the homepages and virtual indexes separately. The evaluator checks fields and classifications only. Business validity requires separate review. Keep [historical material](../future-updates/README.md) for reference.
+## v1.2 · Optional improvements
+
+| ID | Priority | Depends on | Scope and acceptance | Status |
+| --- | --- | --- | --- | --- |
+| TASK-105 | P2 | v1.1 | Keep deterministic checks introduced with v1.1. Add warnings only for recurring problems such as repeated templates or status drift. Review false positives before blocking changes. | To assess |
+| TASK-106 | P2 | 101, 104 | Distinguish similar requests for requirements, scope, smoke tests, reports, release and AI review. Check real bilingual Router targets, reasons, one primary recommendation and at most one supporting recommendation. | To assess |
+
+Proceed only where evidence warrants it. Earlier proposals, [historical material](../future-updates/README.md) and model evaluations are outside the current release criteria.
+
+Keep verification commands in the [contribution guide](../CONTRIBUTING_EN.md) and current work here. Fix reproduced issues in small batches and review both languages together. No full-library rewrite is planned.
 
 <details>
 <summary>Historical reference · Original 54 proposals and snapshot statuses (paused, no individual upkeep)</summary>

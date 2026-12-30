@@ -5,65 +5,65 @@
     {
       "id": "no-assertion",
       "testType": "unit",
-      "inputSummary": "Calls calculateTotal but contains no assertion.",
+      "inputSummary": "The rule is quantity times unit price. The test calls calculateTotal for two items at 10 each without an assertion.",
       "expectedClassification": "FAKE",
       "expectedReason": "Execution without an observable assertion gives no regression protection.",
-      "expectedBusinessAssertion": "An independently calculated total for a representative cart.",
-      "minimalRegression": "Return zero for every cart."
+      "expectedBusinessAssertion": "Assert a total of 20 based on the supplied rule.",
+      "minimalRegression": "Return zero for the two items."
     },
     {
       "id": "tautology",
       "testType": "unit",
-      "inputSummary": "Uses expect(true).toBe(true) after calling the subject.",
+      "inputSummary": "The rule says an empty cart is ineligible for checkout. The test calls canCheckout on an empty cart then asserts expect(true).toBe(true).",
       "expectedClassification": "FAKE",
       "expectedReason": "The assertion cannot fail because of production behavior.",
-      "expectedBusinessAssertion": "An observable result produced by the subject.",
-      "minimalRegression": "Invert the calculation result."
+      "expectedBusinessAssertion": "Assert that canCheckout returns false for the empty cart.",
+      "minimalRegression": "Allow checkout on an empty cart."
     },
     {
       "id": "self-comparison",
       "testType": "unit",
-      "inputSummary": "Uses expect(result).toEqual(result).",
+      "inputSummary": "The supplied tax rule sets the rate at 5% for this case. The test obtains the rate and uses only expect(result).toEqual(result).",
       "expectedClassification": "FAKE",
       "expectedReason": "The expected value is derived from the same value under test.",
-      "expectedBusinessAssertion": "An independently derived expected value.",
+      "expectedBusinessAssertion": "Compare the returned rate with the independently specified 5%.",
       "minimalRegression": "Return the wrong tax rate."
     },
     {
       "id": "mocked-subject",
       "testType": "unit",
-      "inputSummary": "Replaces the order service under test and asserts only mock call count.",
+      "inputSummary": "An order of 100 must receive one discount of 10. The test replaces the order service under test and asserts only mock call count.",
       "expectedClassification": "FAKE",
       "expectedReason": "The real subject and its business outcome are not exercised.",
-      "expectedBusinessAssertion": "The real service returns the expected order total.",
-      "minimalRegression": "Apply a discount twice."
+      "expectedBusinessAssertion": "Exercise the real order service and assert a total of 90.",
+      "minimalRegression": "Apply the discount twice."
     },
     {
       "id": "status-only",
       "testType": "api",
-      "inputSummary": "POST /orders asserts only HTTP 200.",
+      "inputSummary": "R1 requires HTTP 200 on successful creation and retrieval of the order with its original amount. T1 submits a CNY 20 order via POST /orders and asserts only HTTP 200. Replacement and execution status are unknown.",
       "expectedClassification": "WEAK",
       "expectedReason": "Transport success does not prove the order business state is correct.",
-      "expectedBusinessAssertion": "Contract-backed order status and persisted amount.",
-      "minimalRegression": "Persist the order as unpaid while returning 200."
+      "expectedBusinessAssertion": "Retrieve the created order and verify the original amount of CNY 20.",
+      "minimalRegression": "Return 200 without saving the order."
     },
     {
       "id": "legal-third-party-mock",
       "testType": "e2e",
-      "inputSummary": "Uses a documented payment-gateway sandbox stub while exercising the real checkout subject and asserting order status and amount.",
+      "inputSummary": "A successful payment must persist an order as paid for CNY 20. Only the external payment gateway is stubbed for success. The test calls the real checkout, reads back the order and asserts paid status and CNY 20.",
       "expectedClassification": "STRONG",
-      "expectedReason": "An uncontrollable third-party dependency is isolated, but the claimed business behavior remains observable through the real subject.",
-      "expectedBusinessAssertion": "The order is persisted as paid with the expected amount.",
+      "expectedReason": "The external payment gateway is isolated, but the claimed business behavior remains observable through the real subject.",
+      "expectedBusinessAssertion": "The stored order is paid for CNY 20.",
       "minimalRegression": "Persist the wrong payment amount."
     },
     {
       "id": "business-assertion",
       "testType": "functional",
-      "inputSummary": "Saves an address, then queries the real application state and asserts independently specified normalized fields.",
+      "inputSummary": "The rule requires trimming outer spaces and preserving leading zeros in postal codes. The test saves \" 01234 \" through the application, queries the stored address and asserts \"01234\".",
       "expectedClassification": "STRONG",
       "expectedReason": "The test asserts a meaningful business postcondition independent of implementation details.",
-      "expectedBusinessAssertion": "Persisted normalized address fields match the acceptance criteria.",
-      "minimalRegression": "Drop the postal code during normalization."
+      "expectedBusinessAssertion": "The persisted postal code equals \"01234\".",
+      "minimalRegression": "Strip the leading zero during normalization."
     },
     {
       "id": "insufficient-evidence",

@@ -31,12 +31,12 @@ test('model-output evaluator accepts a schema-complete result with the expected 
     results: [{
       caseReference: 'POST /orders',
       classification: 'WEAK',
-      confidence: 'High',
-      impact: 'High',
+      confidence: 'Medium',
+      impact: 'Needs confirmation',
       evidenceReference: 'expect(status).toBe(200)',
-      mockReplacementStatus: 'Not replaced',
-      candidateMinimalRegression: 'Persist the order as unpaid while returning 200.',
-      missingAssertionRevision: 'Assert order state and persisted amount.',
+      mockReplacementStatus: 'Needs confirmation',
+      candidateMinimalRegression: 'Return 200 without saving the order.',
+      missingAssertionRevision: 'Retrieve the created order and verify the original amount of CNY 20.',
     }],
   }));
   execFileSync('node', ['scripts/evaluate-prompt-review-output.mjs', outputPath], { cwd: root, stdio: 'pipe' });
