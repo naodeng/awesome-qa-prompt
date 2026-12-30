@@ -13,7 +13,7 @@
   - `testing-types/zh|en/<module>/`：测试类型与质量能力（完整版 / 按需 Lite）
   - `Workflows/zh|en/`：日常、迭代、发布及专项质量工作流
   - `docs/catalog/prompts-index*.md`：按工作流和能力分类的双语虚拟索引
-  - `prompt-frameworks/`、`docs/examples*.md`：框架说明与示例
+  - `docs/prompt-frameworks/`、`docs/examples*.md`：框架说明与示例
   - `scripts/`：内容校验脚本
 
 默认入口：各模块 `Standard-version/` 下的完整版。
@@ -38,7 +38,7 @@ npm install
 | `testing-types/zh/<module>/` | 中文测试类型模块 |
 | `testing-types/en/<module>/` | 英文测试类型模块 |
 | `*/Standard-version/` | 默认推荐 Prompt |
-| `prompt-frameworks/` | 提示框架的学习材料，不生成独立版本 |
+| `docs/prompt-frameworks/` | 提示框架的学习材料，不生成独立版本 |
 | `Workflows/` | 测试工作流 |
 | `docs/catalog/prompts-index*.md` | Prompt 虚拟分类与入口 |
 | `PROMPT_AUTHORING_STANDARD.md` | Prompt / README 编写硬规则 |
@@ -50,7 +50,7 @@ npm install
 | `.githooks/pre-commit` | 提交前自动运行语义越界检查 |
 | `.github/workflows/prompt-check.yml` | CI：Prompt Check |
 
-模块目录通常包含：`README.md` + `Standard-version/` + 多个 `*-version/`。
+测试类型模块包含 `README.md` 和 `Standard-version/`，后者放完整版与按需提供的 Lite。
 
 ## How to work on changes
 

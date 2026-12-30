@@ -6,6 +6,8 @@
 
 参考 [awesome-qa-skills](https://github.com/naodeng/awesome-qa-skills) 的能力分类。Skill 治理条目提供可复制的 Prompt；未在该项目分类中对应的既有 Prompt 也按主题列出。
 
+不确定入口时使用下方测试路由。编写或审核 Prompt 请看[框架指南](../prompt-frameworks/zh/README.md)。
+
 <a name="cross-phase-workflows"></a>
 
 ## 跨阶段工作流

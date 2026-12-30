@@ -20,3 +20,5 @@ Recommends the testing-type prompts or workflow prompts to use based on the user
 ## Usage Tip
 
 Describe the goal, materials, stage and constraints. Choose one primary prompt and, only if necessary, one supporting prompt. Explain the order.
+
+For example, use `test-report-review` to audit conclusions and `test-reporting` to write a report from records. Supply the original request and intended deliverable. When no entry can be verified, mark the choice pending and omit support.

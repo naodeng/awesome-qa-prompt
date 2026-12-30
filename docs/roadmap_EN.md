@@ -2,29 +2,45 @@
 
 [Project home](../README_EN.md) · [简体中文](./roadmap.md) · **English**
 
-## v1.1 · Make specialist prompts usable directly
+## v1.1 · Make specialist prompts usable directly (released)
 
-Start from [v1.0](https://github.com/naodeng/awesome-qa-prompt/releases/tag/v1.0) and address confirmed gaps in usage examples and release tasks. Keep full prompts and optional Lite versions. Limit changes to the tasks below.
-
-| ID | Priority | Depends on | Scope and acceptance | Status |
-| --- | --- | --- | --- | --- |
-| TASK-101 | P1 | — | Distinguish acceptance criteria, requirement gaps, testability, scope, smoke tests, readiness analysis, Go/No-Go risk and production verification. Match methods and output fields to the README of each of the eight module pairs. | Passed local static review |
-| TASK-102 | P1 | Alongside 101 | Separate minimum, optional and conditional inputs in these modules and the [authoring standard](../PROMPT_AUTHORING_STANDARD_EN.md). Request missing minimum input, limit partial findings and retain conflicting sources. | Passed local static review |
-| TASK-103 | P1 | 101 | Align bug and test reports (including Lite), readiness analysis and review, Go/No-Go and production verification. Never infer execution, closure, approval or risk acceptance from missing records. | Passed local static review |
-| TASK-104 | P1 | 101–103 | Cover acceptance, AI test review, smoke tests, defects and release risk in [five examples](./examples_EN.md). Check inputs, expected findings, prohibited inferences and fallback. Review [eight static fixtures](../scripts/prompt-review-evals.json). | Passed local static review |
-
-**Done when** both languages and relevant static rules are updated together, negative tests exercise the rules, `npm run check:all` passes and evidence and responsibility boundaries have been reviewed manually. v1.1 is unreleased. Static acceptance does not establish model behavior. Model runs and separate progress reports are out of scope.
-
-## v1.2 · Optional improvements
+[Version 1.1](https://github.com/naodeng/awesome-qa-prompt/releases/tag/v1.1) was released on 2026-12-30. After [PR #22](https://github.com/naodeng/awesome-qa-prompt/pull/22) merged into `main`, [CI for df805a5](https://github.com/naodeng/awesome-qa-prompt/actions/runs/52654038699) passed `npm run check:all`. Verification covered static checks and content review only. No models were run.
 
 | ID | Priority | Depends on | Scope and acceptance | Status |
 | --- | --- | --- | --- | --- |
-| TASK-105 | P2 | v1.1 | Keep deterministic checks introduced with v1.1. Add warnings only for recurring problems such as repeated templates or status drift. Review false positives before blocking changes. | To assess |
-| TASK-106 | P2 | 101, 104 | Distinguish similar requests for requirements, scope, smoke tests, reports, release and AI review. Check real bilingual Router targets, reasons, one primary recommendation and at most one supporting recommendation. | To assess |
+| TASK-101 | P1 | — | Distinguish acceptance criteria, requirement gaps, testability, scope, smoke tests, readiness analysis, Go/No-Go risk and production verification. Match methods and output fields to the README of each of the eight module pairs. | Released |
+| TASK-102 | P1 | Alongside 101 | Separate minimum, optional and conditional inputs in these modules and the [authoring standard](../PROMPT_AUTHORING_STANDARD_EN.md). Request missing minimum input, limit partial findings and retain conflicting sources. | Released |
+| TASK-103 | P1 | 101 | Align bug and test reports (including Lite), readiness analysis and review, Go/No-Go and production verification. Never infer execution, closure, approval or risk acceptance from missing records. | Released |
+| TASK-104 | P1 | 101–103 | Cover acceptance, AI test review, smoke tests, defects and release risk in [five examples](./examples_EN.md). Check inputs, expected findings, prohibited inferences and fallback. Review [eight static fixtures](../scripts/prompt-review-evals.json). | Released |
 
-Proceed only where evidence warrants it. Earlier proposals, [historical material](../future-updates/README.md) and model evaluations are outside the current release criteria.
+## v1.2 · Route similar requests to the right prompt (unreleased)
 
-Keep verification commands in the [contribution guide](../CONTRIBUTING_EN.md) and current work here. Fix reproduced issues in small batches and review both languages together. No full-library rewrite is planned.
+| ID | Priority | Depends on | Decision and scope | Status |
+| --- | --- | --- | --- | --- |
+| TASK-106 | P1 | 101, 104 | The [Router](../Workflows/en/discover-testing/Standard-version/DiscoverTestingPrompt.md) distinguishes general requests from ten specialist entries across six groups, including all eight v1.1 specialists. Keep the full list in the [catalog](./catalog/prompts-index_EN.md). | Passed local static checks |
+| TASK-105 | P2 | v1.1 | Defer library-wide warnings for template similarity and status drift. Shared structure alone does not establish overlapping responsibilities. Add a targeted rule with positive and negative cases only when fixing a reproducible, misleading result. | Deferred, non-blocking |
+
+**TASK-106 implementation and acceptance**
+
+Use the [examples](./examples_EN.md) to check these six groups by requested deliverable.
+
+| Area | General request | Requests that need a specialist |
+| --- | --- | --- |
+| Requirements | Analyze requirements | Review acceptance criteria, identify gaps or assess testability |
+| Scope | Define the test strategy | Define what to test for this change |
+| Smoke tests | Write test cases | Select a minimal pre-release smoke suite |
+| Reports | Write a report from evidence | Check whether an existing report supports its conclusions |
+| Release | Plan the [release workflow](../Workflows/en/release-testing-workflow.md) | Assess readiness, analyze Go/No-Go risk or design production verification |
+| AI review | Review ordinary test cases | Review AI-generated cases for grounding, assertions and coverage gaps |
+
+1. Check the request, rationale and real same-language path for each group. Allow one primary recommendation and at most one necessary supporting prompt. If no match can be verified, mark the choice as pending confirmation and omit supporting prompts. Risk analysis cannot grant release approval.
+2. Use static fixtures to check bilingual target mappings and catch incorrect or missing paths. Manually review all six responsibility boundaries. Run `npm run check:all` per the [contribution guide](../CONTRIBUTING_EN.md) and pass `git diff --check`. Skip model runs and make no claims about routing accuracy.
+
+## v1.2 directory changes
+
+- [Framework guide](./prompt-frameworks/en/README.md) consolidates the five references, a shared order example and a QA review checklist. Frameworks have no separate prompt variants.
+- Reviewed 113 [historical files](https://github.com/naodeng/awesome-qa-prompt/tree/v1.1/future-updates) and retired the working directory. Extracted guidance from 34 files into ten bilingual modules. For 63 files, use existing entries. The remaining 16 are available only in the snapshot. No new prompt types were needed.
+- Use the [catalog](./catalog/prompts-index_EN.md) for regression selection, manual, accessibility and mobile testing, automation, Playwright, Postman, contract generation, CI/CD test design and test data pollution analysis. Historical scripts and configurations were not run.
 
 <details>
 <summary>Historical reference · Original 54 proposals and snapshot statuses (paused, no individual upkeep)</summary>
