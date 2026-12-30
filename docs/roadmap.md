@@ -13,11 +13,13 @@
 | TASK-103 | P1 | 101 | 对齐缺陷报告、测试报告（含 Lite）、发布就绪分析与评审、Go/No-Go、生产验证。无记录不推定执行、关闭、审批或风险接受。 | 已发布 |
 | TASK-104 | P1 | 101–103 | [五组使用示例](./examples.md)覆盖验收、AI 用例审核、冒烟、缺陷与发布风险。逐项核对输入、预期、禁止推断和缺证处理，复核[八个静态样例](../scripts/prompt-review-evals.json)。 | 已发布 |
 
-## v1.2 · 让相近请求找到正确入口（未发布）
+## v1.2 · 让相近请求找到正确入口（已发布）
+
+[正式版 v1.2](https://github.com/naodeng/awesome-qa-prompt/releases/tag/v1.2) 于 2026-12-30 发布。[PR #23](https://github.com/naodeng/awesome-qa-prompt/pull/23) 的[合并前检查](https://github.com/naodeng/awesome-qa-prompt/actions/runs/52657430502)和合入 `main` 后的[提交 1af5c62 检查](https://github.com/naodeng/awesome-qa-prompt/actions/runs/52657497267)均通过。未运行模型，实际路由准确率尚未测量。
 
 | ID | 优先级 | 依赖 | 取舍与范围 | 状态 |
 | --- | --- | --- | --- | --- |
-| TASK-106 | P1 | 101、104 | [Router](../Workflows/zh/discover-testing/Standard-version/DiscoverTestingPrompt.md) 按六组交付物区分通用入口与十个专项入口，覆盖 v1.1 的八个专项模块。完整清单仍由[索引](./catalog/prompts-index.md)维护。 | 已通过本地静态验收 |
+| TASK-106 | P1 | 101、104 | [Router](../Workflows/zh/discover-testing/Standard-version/DiscoverTestingPrompt.md) 按六组交付物区分通用入口与十个专项入口，覆盖 v1.1 的八个专项模块。完整清单仍由[索引](./catalog/prompts-index.md)维护。 | 已发布 |
 | TASK-105 | P2 | v1.1 | 暂缓全库模板相似度和状态差异告警。共用结构本身不能证明职责重复。仅在复现具体误导后，随修复加入能区分正反例的规则。 | 暂缓，不阻塞发布 |
 
 **TASK-106 实施与验收**
@@ -34,9 +36,9 @@
 | AI 审核 | 评审普通用例 | 审核 AI 生成用例的依据、断言与覆盖缺口 |
 
 1. 每组核对请求、推荐理由和本语言真实路径。一个主推荐，至多一个必要的辅助推荐。无法核实匹配项时标为待确认，不给辅助推荐。风险分析不得代替发布审批。
-2. 用静态样例检查双语目标对应关系，验证错指和缺失路径能被检出。人工核对六组职责边界，按[贡献指南](../CONTRIBUTING.md)运行 `npm run check:all`，并通过 `git diff --check`。不运行模型，不据此推断路由准确率。
+2. 静态样例核对双语映射，覆盖目标错指和路径缺失。本地 `git diff --check` 和 `npm run check:all` 均通过，包括 18 项回归测试。检查命令见[贡献指南](../CONTRIBUTING.md)。
 
-## v1.2 目录治理
+### 目录治理
 
 - [框架指南](./prompt-frameworks/zh/README.md)整合五种框架、同一个订单案例及 QA 自检清单。框架不再单独生成 Prompt 版本。
 - 已审核 113 份[历史资料](https://github.com/naodeng/awesome-qa-prompt/tree/v1.1/future-updates)并移除原目录。34 份提取要点补入十个双语模块，63 份沿用已有入口，16 份仅留版本快照。未新增提示词类型。
