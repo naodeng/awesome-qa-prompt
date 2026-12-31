@@ -27,7 +27,7 @@ Technical solution (optional): name/version/source | content or readable locatio
 
 ## Input Gate And Audit
 
-First confirm that all five required inputs are readable and their versions align. List available interface/data contracts, system boundaries, dependencies, technical risks, non-functional targets, and code-finding sources from those inputs. If the gate fails, stop formal writing and output only blockers, minimum additional input, and 3-5 clarifying questions.
+First confirm that all five required inputs are readable and their versions align. List available interface/data contracts, system boundaries, dependencies, technical risks, non-functional targets, and code-finding sources from those inputs. If the gate fails, stop formal writing and output only blockers, minimum additional input, and questions needed to resolve material gaps.
 
 Missing interaction prototype, original requirements, or technical solution does not automatically block the stage. However, an interface, field, integration, security, performance, or failure behavior that cannot be confirmed from other inputs is an information gap, not a pseudo-executable case. A missing or unreadable code review report must block.
 

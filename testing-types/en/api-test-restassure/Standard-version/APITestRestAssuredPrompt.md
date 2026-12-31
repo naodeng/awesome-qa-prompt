@@ -10,8 +10,8 @@ An API automation prompt for the Java Rest Assured stack, covering request wrapp
 Before the main output, run an input audit:
 
 - List known information, missing information, key assumptions, and main risks
-- If missing information materially affects the result, ask 3-5 high-value clarifying questions first
-- If the user does not provide more detail, continue with the minimum necessary assumptions and explicitly label them
+- With no material, request only minimum input. With partial input, ask only about gaps that affect the result.
+- Draft only what the evidence supports once minimum input is available. Label assumptions and their impact.
 
 ### Do Not Invent Facts
 
@@ -22,7 +22,7 @@ Before the main output, run an input audit:
 ### Output Degradation Strategy
 
 - Prefer the minimum executable version first, then add optional enhancements
-- When information is incomplete, keep an executable skeleton and list gaps, assumptions, and blocking risks separately
+- If minimum input is missing, request only the missing items and stop. Other gaps limit only the affected output. List assumptions and blockers separately.
 - If the user asks only for strategy or review, do not default to long scripts, configs, or full file contents
 
 ## Execution Instructions
@@ -102,7 +102,7 @@ If a base class or layering already exists, **align to it**.
 - **Do not invent** paths, fields, status codes, or JSON paths the user did not provide.
 - Do not switch to Spring MockMvc / Karate / a non-Java stack unless the user asks.
 - If materials give relative paths without a host, use a placeholder `baseUrl` and list the gap — do not invent a gateway hostname as confirmed fact.
-- If information is incomplete, still ship a usable first version (package layout + Base + confirmed case outlines) and list assumptions.
+- With minimum input available, provide a draft (package layout + Base + confirmed case outlines) and list assumptions.
 - Unless the user asks for runnable files, prefer structure and method outlines over huge full class dumps.
 
 ## Minimum coverage checklist

@@ -2,6 +2,8 @@
 
 <div align="right"><a href="../zh/daily-testing-workflow.md">简体中文</a> · <strong>English</strong></div>
 
+> Adapt the sample schedule, roles and checklists to project policy. Authorized people perform the actions. Prompts support planning and review. Execution, success and approval require matching records.
+
 ## 📋 Metadata
 
 - **Audience**: QA Engineers, Test Automation Engineers
@@ -32,7 +34,7 @@ A practical workflow guide for QA engineers to efficiently use the QA Prompt Lib
 
 **Prompts to Use**:
 - [Automation Testing](../../testing-types/en/automation-testing/README.md) - Check pipeline status
-- [Test Strategy](../../testing-types/en/test-strategy/README.md) - Prepare test data
+- [Test data generation](../../testing-types/en/test-data-generation/README.md)
 
 **Actions**:
 - Verify test environments are up
@@ -48,7 +50,7 @@ A practical workflow guide for QA engineers to efficiently use the QA Prompt Lib
 **Workflow**:
 1. Use [Test Case Writing](../../testing-types/en/test-case-writing/README.md)
 2. Generate comprehensive test scenarios
-3. Add [Requirements Analysis](../../testing-types/en/requirements-analysis/README.md) edge case tests
+3. [Boundary value analysis](../../testing-types/en/boundary-value-analysis/README.md)
 4. Review with [Functional Testing](../../testing-types/en/functional-testing/README.md) checklist
 
 **Example Prompt Flow**:
@@ -73,8 +75,8 @@ A practical workflow guide for QA engineers to efficiently use the QA Prompt Lib
 ### Writing New Tests
 
 **Choose Your Framework**:
-- **Selenium**: Use [Automation Testing](../../testing-types/en/automation-testing/README.md)
-- **Playwright**: Use [Automation Testing](../../testing-types/en/automation-testing/README.md)
+- [Selenium UI testing](../../testing-types/en/ui-test-selenium/README.md)
+- [Playwright UI testing](../../testing-types/en/ui-test-playwright/README.md)
 - **API**: Use [API Testing](../../testing-types/en/api-testing/README.md)
 
 **Workflow**:
@@ -104,7 +106,7 @@ A practical workflow guide for QA engineers to efficiently use the QA Prompt Lib
 **Workflow**:
 1. Use [Manual Testing](../../testing-types/en/manual-testing/README.md) exploratory scenarios
 2. Create a test charter
-3. Time-box session (60-90 min)
+3. Explore within the agreed time limit.
 4. Document findings
 5. Log bugs
 
@@ -143,7 +145,7 @@ Heuristics: [SFDPOT, FEW HICCUPS, etc.]
 ### For UI Changes
 
 **Workflow**:
-1. Use [Accessibility Testing](../../testing-types/en/accessibility-testing/README.md) visual testing scenarios
+1. [Visual regression testing](../../testing-types/en/visual-regression-testing/README.md)
 2. Set up visual regression tests
 3. Capture baseline screenshots
 4. Run comparison tests
@@ -160,7 +162,7 @@ Heuristics: [SFDPOT, FEW HICCUPS, etc.]
 ### For Critical User Journeys
 
 **Workflow**:
-1. Use [Functional Testing](../../testing-types/en/functional-testing/README.md) E2E scenarios
+1. [Cross-system E2E testing](../../testing-types/en/cross-system-e2e-testing/README.md)
 2. Map complete user journey
 3. Generate E2E test code
 4. Validate across all systems
@@ -186,7 +188,7 @@ Heuristics: [SFDPOT, FEW HICCUPS, etc.]
 
 **Prompts to Use**:
 - [Test Reporting](../../testing-types/en/test-reporting/README.md)
-- [Test Strategy](../../testing-types/en/test-strategy/README.md) - Quality assessment
+- [Test report review](../../testing-types/en/test-report-review/README.md)
 
 **Generate**:
 - Test coverage reports

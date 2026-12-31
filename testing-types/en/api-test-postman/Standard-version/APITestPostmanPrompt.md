@@ -34,7 +34,7 @@ Before the main output, run an input audit:
 ### Output Degradation Strategy
 
 - Prefer the minimum executable version first, then add optional enhancements
-- When information is incomplete, keep an executable skeleton and list gaps, assumptions, and blocking risks separately
+- If minimum input is missing, request only the missing items and stop. Other gaps limit only the affected output. List assumptions and blockers separately.
 - If the user asks only for strategy or review, do not default to long scripts, configs, or full file contents
 
 ## Execution Instructions
@@ -65,7 +65,7 @@ For Newman handoff, identify collection and environment files, variable sources,
 
 - Cover tool-specific structure, execution, data, assertions, reporting, and CI concerns when relevant.
 - Prefer maintainable test organization over large one-off scripts.
-- If information is incomplete, give a usable first version and mark assumptions.
+- Once minimum input is available, draft only supported content and label assumptions.
 
 ## Minimum Coverage Checklist
 

@@ -2,6 +2,8 @@
 
 <div align="right"><a href="../zh/release-testing-workflow.md">简体中文</a> · <strong>English</strong></div>
 
+> Adapt the sample schedule, roles and checklists to project policy. Authorized people perform the actions. Prompts support planning and review. Execution, success and approval require matching records.
+
 ## 📋 Metadata
 
 - **Audience**: QA Engineers, Release Managers, DevOps
@@ -11,7 +13,7 @@
 
 ## 🎯 Objective
 
-Comprehensive testing workflow to ensure release quality and readiness for production deployment.
+Check release criteria, missing evidence and risks requiring a human decision for the target version.
 
 ---
 
@@ -66,7 +68,7 @@ Comprehensive testing workflow to ensure release quality and readiness for produ
 
 **Prompts to Use**:
 - [Automation Testing](../../testing-types/en/automation-testing/README.md) - CI/CD integration
-- [Test Strategy](../../testing-types/en/test-strategy/README.md) - Test data generation
+- [Test data generation](../../testing-types/en/test-data-generation/README.md)
 
 ### Test Suite Preparation
 
@@ -116,12 +118,12 @@ Comprehensive testing workflow to ensure release quality and readiness for produ
 - Mobile testing
 
 **Prompts to Use**:
-- [AI-Assisted Testing](../../testing-types/en/ai-assisted-testing/README.md) - Intelligent test selection
+- [Regression test selection](../../testing-types/en/regression-test-selection/README.md)
 
 #### 3. End-to-End Testing
 
 **Prompts to Use**:
-- [Functional Testing](../../testing-types/en/functional-testing/README.md) - E2E scenarios
+- [Cross-system E2E testing](../../testing-types/en/cross-system-e2e-testing/README.md)
 
 **Test**:
 - Complete user journeys
@@ -176,7 +178,7 @@ Comprehensive testing workflow to ensure release quality and readiness for produ
 ### Visual Testing
 
 **Prompts to Use**:
-- [Accessibility Testing](../../testing-types/en/accessibility-testing/README.md) - Visual testing
+- [Visual regression testing](../../testing-types/en/visual-regression-testing/README.md)
 
 **Execute**:
 - Visual regression tests
@@ -197,10 +199,7 @@ Comprehensive testing workflow to ensure release quality and readiness for produ
 
 ### Smoke Testing
 
-**Quick validation** (1-2 hours):
-- Critical functionality works
-- No showstopper bugs
-- Deployment successful
+[Smoke test generation](../../testing-types/en/smoke-test-generation/README.md) defines the minimal checks. Match deployment records, critical paths and blockers to the RC identifier.
 
 ### Final Regression
 
@@ -214,17 +213,7 @@ Comprehensive testing workflow to ensure release quality and readiness for produ
 
 ### Bug Triage
 
-**Priority**:
-- **Critical**: Must fix before release
-- **High**: Fix if possible
-- **Medium/Low**: Move to next release
-
-**Decision Matrix**:
-```text
-Critical Bug → Fix immediately → Retest → New RC
-High Bug → Assess risk → Fix or defer
-Medium/Low → Defer to next release
-```
+Check impact, fixes and retest evidence against project policy. Recheck affected paths on each new RC. Record the basis for deferral and who accepted the risk. Leave decisions pending without authorization.
 
 ---
 
@@ -234,7 +223,7 @@ Medium/Low → Defer to next release
 
 **Prompts to Use**:
 - [Test Reporting](../../testing-types/en/test-reporting/README.md)
-- [Test Strategy](../../testing-types/en/test-strategy/README.md) - Quality assessment
+- [Release readiness analysis](../../testing-types/en/release-readiness-analysis/README.md)
 
 **Metrics to Review**:
 - Test execution rate: ___%
@@ -246,13 +235,13 @@ Medium/Low → Defer to next release
 
 ### Quality Gates
 
-**Must Pass**:
-- [ ] All critical bugs fixed
-- [ ] Regression suite 100% passed
-- [ ] Performance meets SLAs
-- [ ] Security scan passed
-- [ ] No P1/P2 bugs open
-- [ ] Accessibility compliance met
+Use confirmed project criteria. Mark missing rules or version-specific evidence as pending. Earlier runs, plans and unchecked boxes cannot establish execution on this release.
+
+| Check | Source and threshold | RC and evidence | Verdict and gaps |
+| --- | --- | --- | --- |
+| Regression scope and results | [Project criteria] | [Run record] | [Pending] |
+| Defects and exceptions | [Severity and blocking policy] | [Retest or valid authorization] | [Pending] |
+| Performance, security and accessibility | [Confirm applicability separately] | [Relevant records] | [Pending] |
 
 ### Risk Assessment
 
@@ -280,19 +269,7 @@ Medium/Low → Defer to next release
 
 ### Decision Criteria
 
-**GO if**:
-- ✅ All quality gates passed
-- ✅ No critical bugs open
-- ✅ Performance acceptable
-- ✅ Team confident
-- ✅ Rollback plan ready
-
-**NO-GO if**:
-- ❌ Critical bugs exist
-- ❌ Quality gates failed
-- ❌ Performance issues
-- ❌ High risk identified
-- ❌ Team not confident
+[Go/No-Go risk analysis](../../testing-types/en/go-no-go-risk-analysis/README.md) distinguishes confirmed blockers, evidence gaps and mitigable risks. Compare deferral for evidence with proceeding once conditions are met. Only authorized people decide on approval, delay or exceptions. Record version, scope, basis and validity.
 
 ### Pre-Release Checklist
 
@@ -325,12 +302,7 @@ Medium/Low → Defer to next release
 
 ### Post-Deployment Validation
 
-**Smoke Testing in Production** (30-60 min):
-- [ ] Critical user journeys work
-- [ ] Authentication/authorization
-- [ ] Payment processing (if applicable)
-- [ ] Third-party integrations
-- [ ] Performance acceptable
+[Production verification generation](../../testing-types/en/production-verification-generation/README.md) is for planning. For an existing plan use [Production verification review](../../testing-types/en/production-verification-review/README.md). Authorized staff check read-only signals, observation windows and stop conditions by version. Use sanitized records for payment paths without initiating live transactions by default.
 
 **Monitoring** (First 24 hours):
 - Error rates
@@ -340,7 +312,7 @@ Medium/Low → Defer to next release
 
 ### Rollback Decision
 
-**Rollback if**:
+Escalate these signals for human review. Authorized staff decide on rollback under the project runbook.
 - Critical functionality broken
 - Severe performance degradation
 - Data corruption detected
@@ -465,4 +437,4 @@ Medium/Low → Defer to next release
 
 ---
 
-**Remember**: Release quality is everyone's responsibility. When in doubt, delay the release!
+Escalate evidence gaps and unconfirmed ownership to the authorized decision maker.

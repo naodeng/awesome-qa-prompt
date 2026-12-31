@@ -29,11 +29,11 @@ Prefer real materials supplied by the user:
 - scope, environment, version, time budget, toolchain, and prohibited actions
 - existing results, historical failures, monitoring evidence, and stakeholder concerns
 
-If critical input is absent, list `Working Assumptions` and `Open Questions`, then still deliver a bounded first pass.
+If minimum input is missing, request it and stop. Otherwise list assumptions and open questions and draft only supported portions.
 
 ### Handling Missing or Insufficient Information
 
-- After the input audit, if missing information could change priority, decision criteria, comparability, or the safety boundary, ask 3-5 highest-value clarification questions first and state which conclusion each question affects.
+- After the input audit, ask only about gaps affecting priority, decision criteria, comparability or safety and state which conclusion each question affects.
 - If a critical input prevents a safe formal conclusion, mark it `BLOCKED`; if partial analysis is possible but evidence is insufficient, mark it `INSUFFICIENT_EVIDENCE`; mark unresolved values, thresholds, or decisions as `TBD`.
 - If the user does not provide the missing material, deliver only a bounded first pass: separate affected conclusions, recommendations, and validation items, and state the smallest evidence-gathering action; never present it as formal pass/fail, release, risk acceptance, or safety approval.
 

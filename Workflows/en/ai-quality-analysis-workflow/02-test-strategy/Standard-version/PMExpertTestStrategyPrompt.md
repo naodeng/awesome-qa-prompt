@@ -39,7 +39,7 @@ If any required input is missing or unreadable, mark the task blocked and do not
 - Code changes or a repository link are optional evidence and must not block when absent. Continue from the remaining inputs and record how code availability affects management-information completeness, dependency visibility, and confidence in action planning; this role does not make a quality-risk judgment.
 - Do not invent scope commitments, dates, people, roles, capacity, budget, dependency status, milestones, or approvals.
 - Every constraint requires evidence. Label every unconfirmed item `To be confirmed`.
-- When gaps materially affect management input, ask 3-5 high-value questions first.
+- When gaps materially affect management input, ask only what could change the outcome.
 - If not blocked but management information is limited, output the minimum useful report and gaps without experience-based defaults.
 - If no explicit management information exists, output only the audit, `To be confirmed` gaps, and questions; do not derive test strategy.
 - If blocked, output only the audit, reason, minimum information needed, and questions.

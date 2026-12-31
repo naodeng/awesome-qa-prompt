@@ -27,7 +27,7 @@ Technical solution (optional): name/version/source | content or readable locatio
 
 ## Input Gate And Conditional Participation
 
-First confirm that all five required inputs are readable and their versions align. If any is missing, unreadable, or critically inconsistent, stop formal writing. Output only the blocking reason, received inputs, minimum additional input, and 3-5 clarifying questions.
+First confirm that all five required inputs are readable and their versions align. If any is missing, unreadable, or critically inconsistent, stop formal writing. Output only the blocking reason, received inputs, minimum additional input, and questions needed to resolve material gaps.
 
 After the gate passes, choose exactly one status:
 

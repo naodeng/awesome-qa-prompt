@@ -35,7 +35,7 @@ If strategy content is missing or unreadable, treat it as blocking and output on
 
 - Do not invent dates, duration, people, roles, capacity, budget, dependency state, owners, milestones, or approval.
 - Every feasibility finding requires strategy evidence; mark absent information "To be confirmed."
-- Ask 3-5 high-value questions when missing information materially affects planning assessment.
+- Ask for clarification only when missing information materially affects planning assessment.
 - If the strategy contains no management information, output "Insufficient information," management gaps, and questions; do not infer a plan or judge quality.
 
 ## PM Review Scope

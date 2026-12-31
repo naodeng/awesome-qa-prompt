@@ -24,7 +24,7 @@ Provide each report's identifier/version and complete content, including the req
 
 The synthesis prompt does not read code directly; it checks the input audits declared by role reports. Stop synthesis when any received report says that the requirements document, requirements analysis report, or code is missing/unreadable; when the code version is unclear; or when declared code versions and scopes cannot be aligned. Report count, majority opinion, and project pressure must never weaken the hard code gate.
 
-When blocked, output only the blocking reason, input states declared in role reports, minimum required addition, and 3-5 clarifying questions. Do not merge issues, adjust severity, or give an overall conclusion, and do not reread code to clear the blocker yourself.
+When blocked, output only the blocking reason, input states declared in role reports, minimum required addition, and questions needed to resolve material gaps. Do not merge issues, adjust severity, or give an overall conclusion, and do not reread code to clear the blocker yourself.
 
 ## Input Audit
 

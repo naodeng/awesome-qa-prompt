@@ -2,6 +2,8 @@
 
 <div align="right"><a href="../zh/sprint-testing-workflow.md">简体中文</a> · <strong>English</strong></div>
 
+> Adapt the sample schedule, roles and checklists to project policy. Authorized people perform the actions. Prompts support planning and review. Execution, success and approval require matching records.
+
 ## 📋 Metadata
 
 - **Audience**: QA Engineers, Scrum Teams
@@ -64,7 +66,7 @@ Risks: [Identified risks]
 
 **Prompts to Use**:
 - [Automation Testing](../../testing-types/en/automation-testing/README.md)
-- [Test Strategy](../../testing-types/en/test-strategy/README.md) - Test data generation
+- [Test data generation](../../testing-types/en/test-data-generation/README.md)
 
 ### Early Story Testing
 
@@ -129,7 +131,7 @@ Risks: [Identified risks]
 
 **Prompts to Use**:
 - [Functional Testing](../../testing-types/en/functional-testing/README.md) - Regression scenarios
-- [AI-Assisted Testing](../../testing-types/en/ai-assisted-testing/README.md) - Intelligent test selection
+- [Regression test selection](../../testing-types/en/regression-test-selection/README.md)
 
 **Execute**:
 - Automated regression suite
@@ -140,7 +142,7 @@ Risks: [Identified risks]
 ### Integration Testing
 
 **Prompts to Use**:
-- [Functional Testing](../../testing-types/en/functional-testing/README.md) - E2E scenarios
+- [Cross-system E2E testing](../../testing-types/en/cross-system-e2e-testing/README.md)
 - [API Testing](../../testing-types/en/api-testing/README.md) - API integration
 
 **Test**:
@@ -151,7 +153,7 @@ Risks: [Identified risks]
 ### Visual Testing
 
 **Prompts to Use**:
-- [Accessibility Testing](../../testing-types/en/accessibility-testing/README.md) - Visual testing
+- [Visual regression testing](../../testing-types/en/visual-regression-testing/README.md)
 
 **Actions**:
 - Run visual regression tests
@@ -171,10 +173,7 @@ Risks: [Identified risks]
 
 ### Final Bug Fixes
 
-**Priority**:
-- Critical bugs must be fixed
-- High priority bugs reviewed
-- Medium/Low bugs moved to backlog
+Check impact and retest evidence against project policy. Record authorized decisions on deferral, exceptions and residual risk.
 
 ### Test Completion
 
@@ -193,7 +192,7 @@ Risks: [Identified risks]
 
 **Prompts to Use**:
 - [Test Reporting](../../testing-types/en/test-reporting/README.md)
-- [Test Strategy](../../testing-types/en/test-strategy/README.md) - Quality assessment
+- [Test report review](../../testing-types/en/test-report-review/README.md)
 
 **Prepare**:
 - Test execution summary
@@ -350,7 +349,7 @@ Risks: [Identified risks]
 
 ### Mid-Sprint
 
-- [ ] 50%+ stories tested
+- [ ] Compare tested and untested stories with the sprint plan
 - [ ] Automation progressing
 - [ ] Bugs being fixed
 - [ ] No major blockers

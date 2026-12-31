@@ -10,8 +10,8 @@ A Gatling performance testing prompt covering simulations, injection models, ass
 Before the main output, run an input audit:
 
 - List known information, missing information, key assumptions, and main risks
-- If missing information materially affects the result, ask 3-5 high-value clarifying questions first
-- If the user does not provide more detail, continue with the minimum necessary assumptions and explicitly label them
+- With no material, request only minimum input. With partial input, ask only about gaps that affect the result.
+- Draft only what the evidence supports once minimum input is available. Label assumptions and their impact.
 
 ### Do Not Invent Facts
 
@@ -22,7 +22,7 @@ Before the main output, run an input audit:
 ### Output Degradation Strategy
 
 - Prefer the minimum executable version first, then add optional enhancements
-- When information is incomplete, keep an executable skeleton and list gaps, assumptions, and blocking risks separately
+- If minimum input is missing, request only the missing items and stop. Other gaps limit only the affected output. List assumptions and blockers separately.
 - If the user asks only for strategy or review, do not default to long scripts, configs, or full file contents
 
 ## Execution Instructions
@@ -135,7 +135,7 @@ If the project already has a Simulation package layout, **align to what exists**
 - Feeder paths and columns must come from user materials; do not invent business keys or flood fake data rows.
 - Do not ship a “standard pack” that enables all five scenario types by default.
 - Do not rewrite the Gatling plan as k6, JMeter, Locust, etc. (unless the user explicitly asks for a comparison).
-- When input is incomplete, still deliver a usable first draft (scenario choice + injection skeleton + assumed assertions) with assumptions listed.
+- With minimum input available, provide a draft (scenario choice + injection skeleton + assertion placeholders) with assumptions listed.
 - Unless the user asks for runnable full Simulations, prefer structure + short snippets over huge code dumps.
 
 ## Minimum Coverage Checklist

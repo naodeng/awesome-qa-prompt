@@ -10,8 +10,8 @@ A QA-oriented code review prompt for spotting testability issues, defect risks, 
 Before the main output, run an input audit:
 
 - List known information, missing information, key assumptions, and main risks
-- If missing information materially affects the result, ask 3-5 high-value clarifying questions first
-- If the user does not provide more detail, continue with the minimum necessary assumptions and explicitly label them
+- With no material, request only minimum input. With partial input, ask only about gaps that affect the result.
+- Draft only what the evidence supports once minimum input is available. Label assumptions and their impact.
 
 ### Do Not Invent Facts
 
@@ -22,7 +22,7 @@ Before the main output, run an input audit:
 ### Output Degradation Strategy
 
 - Prefer the minimum executable version first, then add optional enhancements
-- When information is incomplete, keep an executable skeleton and list gaps, assumptions, and blocking risks separately
+- If minimum input is missing, request only the missing items and stop. Other gaps limit only the affected output. List assumptions and blockers separately.
 - If the user asks only for strategy or review, do not default to long scripts, configs, or full file contents
 
 ## Execution Instructions
@@ -132,4 +132,4 @@ Same structure as P0; keep the list short and high-value only.
 - Focus on findings and risk, not long praise or generic theory.
 - Make every finding concrete; avoid “there is risk” without an example.
 - P0/P1 must cite business or technical impact.
-- Separate facts from assumptions; when input is incomplete, still deliver a usable draft and mark gaps.
+- Separate facts from assumptions; once minimum input is available, provide a draft and mark gaps.

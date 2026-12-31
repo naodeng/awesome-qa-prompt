@@ -89,10 +89,18 @@ function checkContent(file, body) {
   if (!/不足|缺失|缺少|缺口|不完整|待确认|missing|incomplete|insufficient|gap|lack/i.test(body)) {
     addIssue(file, "missing guidance for incomplete evidence");
   }
+  // 限定已出现的追问模板，避免误伤场景、数据和输出条数。
+  if (/(?:^|[^\d])3\s*[-–至~]\s*5\s*(?:个(?:高价值、可指派、可关闭的|会解除阻塞或实质影响评审的具体|最高价值|高价值|关键)?(?:澄清)?问题|(?:(?:high|highest)-value )?(?:specific |clarifying |clarification )?questions\b)/i.test(body)) {
+    addIssue(file, "fixed clarification count");
+  }
+  // 防止旧模板在缺少必要输入时仍要求生成脚本或可执行初版。
+  if (/^- (?:信息不足时保留可执行骨架|信息不完整时，先给可用第一版|When information is incomplete, keep an executable skeleton|If information is incomplete, give a usable first version)/im.test(body)) {
+    addIssue(file, "unconditional draft despite missing input");
+  }
   const parts = body.split(/^[ \t]*(<\/?qa_context>)[ \t]*$/m);
   // 使用示例要求替换一个明确的输入块，删除整个标签对也必须报错。
   const [group, , module] = rel(file).split("/");
-  if (group === "testing-types" && file.endsWith("Prompt.md") && (exampleModules.includes(module) || tieredModules.has(module)) && parts.length !== 5) {
+  if (group === "testing-types" && (tieredModules.has(module) || (file.endsWith("Prompt.md") && exampleModules.includes(module))) && parts.length !== 5) {
     addIssue(file, "prompt requires exactly one qa_context block");
   }
   for (let i = 1; i < parts.length; i += 4) {
@@ -146,7 +154,19 @@ const tieredModules = new Set([
   "regression-test-selection", "test-data-pollution-analysis",
 ]);
 
+// Lite 保留独立的精简结果表，不套用完整版字段。
+const liteFields = {
+  "manual-testing": [["起点", "操作与变化", "停止条件"], ["Starting point", "Actions and variations", "Stop condition"]],
+  "mobile-testing": [["操作与中断", "恢复预期与依据"], ["Actions and interruption", "Expected recovery and basis"]],
+  "accessibility-testing": [["操作方式", "预期焦点或播报"], ["Interaction", "Expected focus or announcement"]],
+  "automation-testing": [["隔离与清理", "断言来源"], ["Isolation and cleanup", "Assertion source"]],
+};
+
 const specialistFields = {
+  "boundary-value-analysis": [["边界与包含关系", "步长依据", "取值与位置"], ["Boundary and inclusion", "Increment basis", "Point and position"]],
+  "equivalence-partition-analysis": [["划分条件", "代表值", "遗漏或重叠"], ["Partition condition", "Representative", "Gaps or overlaps"]],
+  "boundary-data-generation": [["数据 ID", "字段与类型", "样本值"], ["Data ID", "Field and type", "Sample value"]],
+  "state-transition-analysis": [["源状态", "事件", "守卫条件", "目标状态"], ["Source state", "Event", "Guard", "Target state"]],
   "acceptance-criteria-reviewer": [["触发条件", "可观察结果", "可测性判定"], ["Trigger", "Observable outcome", "Testability verdict"]],
   "requirement-gap-analyzer": [["缺口类型", "影响路径", "澄清问题"], ["Gap type", "Affected path", "Clarification"]],
   "testability-analysis": [["可控条件", "观察点", "复现障碍"], ["Controllable conditions", "Observation point", "Reproduction barrier"]],
@@ -161,8 +181,8 @@ function checkSpecialist(file, lang, module, text) {
   if (module === "bug-reporting" && /^\|[^\n]*?(?:\||→)[ \t]*(?:已关闭|待验证|Closed|Pending Verification)[ \t]*\|/im.test(text)) {
     addIssue(file, "prefilled bug transition in report table");
   }
-  if (file.endsWith("_Lite.md") || (!tieredModules.has(module) && !Object.hasOwn(specialistFields, module))) return;
-  const fields = specialistFields[module];
+  if (!tieredModules.has(module) && (file.endsWith("_Lite.md") || !Object.hasOwn(specialistFields, module))) return;
+  const fields = file.endsWith("_Lite.md") ? liteFields[module] : specialistFields[module];
   const tiers = lang === "zh"
     ? ["最小输入：", "可选输入：", "条件输入："]
     : ["Minimum input:", "Optional input:", "Conditional input:"];
@@ -192,14 +212,48 @@ function checkSpecialist(file, lang, module, text) {
 const exampleModules = [
   "acceptance-criteria-reviewer", "ai-generated-test-review", "smoke-test-generation",
   "bug-reporting", "go-no-go-risk-analysis",
+  "boundary-value-analysis", "equivalence-partition-analysis", "boundary-data-generation", "state-transition-analysis",
 ];
+
+// 仅核对手写示例中可确定的事实，保留人工判断的空间。
+function checkExampleFacts(module, input, expected, evidence) {
+  switch (module) {
+    case "ai-generated-test-review":
+      return /HTTP 200/.test(input) && /T1 (?:为 |is )WEAK\b/.test(expected);
+    case "smoke-test-generation":
+      return [input, expected].every(line => /\bA17\b/.test(line) && /(?:\b20 元|CNY 20\b(?!\.\d))/.test(line));
+    case "go-no-go-risk-analysis":
+      return /G1[：:]\s*RC2\b/.test(input) && /G2[：:].*RC1.*RC2/.test(input) &&
+        /RC1/.test(evidence) && /RC2/.test(evidence);
+    case "state-transition-analysis":
+      return /T1[：:]/.test(input) && /T2[：:]/.test(input) &&
+        /禁止|prohibited/.test(expected) && /重复.*待确认|Repeated.*unspecified/.test(expected);
+    case "boundary-value-analysis":
+    case "boundary-data-generation":
+    case "equivalence-partition-analysis":
+      if (!/\b18\b.*\b60\b.*(?:包含两个端点|inclusive)/.test(input) || !/整数|integer/.test(input)) return false;
+      if (module === "equivalence-partition-analysis") {
+        return /\b12[、, ]+35(?:、| and )72\b.*\b20\.5\b/.test(expected) &&
+          /仅 35 有效|Only 35 is valid/.test(expected);
+      }
+      if (module === "boundary-data-generation") {
+        // 该示例固定为六个整数，完整匹配数组，避免混入字符串、额外元素或无效 JSON。
+        return /`\[\s*17\s*,\s*18\s*,\s*19\s*,\s*59\s*,\s*60\s*,\s*61\s*\]`/.test(expected) &&
+          /D1 和 D6 无效|D1 and D6 are invalid/.test(expected);
+      }
+      return /\b17[、, ]+18[、, ]+19\b.*\b59[、, ]+60[、, ]+61\b/.test(expected) &&
+        /17 和 61 无效|Only 17 and 61 are invalid/.test(expected);
+    default:
+      return true;
+  }
+}
 
 function checkExamples(file, text) {
   const en = file.endsWith("_EN.md");
   const labels = en ? ["Expected findings", "Evidence", "Limits"] : ["核对要点", "判断依据", "缺证与边界"];
   const sections = text.split(/^## /m);
   for (const [index, module] of exampleModules.entries()) {
-    const title = en ? `Example ${index + 1} ` : `示例${"一二三四五"[index]} `;
+    const title = en ? `Example ${index + 1} ` : `示例${"一二三四五六七八九"[index]} `;
     const section = sections.find(s => s.startsWith(title)) ?? "";
     const input = section.match(/^```text\r?\n([\s\S]*?)^```[ \t]*$/m);
     const intro = section.slice(0, input?.index);
@@ -209,12 +263,19 @@ function checkExamples(file, text) {
         labels.some(label => !notes.some(line =>
           line.startsWith(`**${label}**`) && line.slice(label.length + 4).trim()))) {
       addIssue(file, "incomplete usage example for " + module);
+    } else {
+      const [expected, evidence] = labels.map(label => notes.find(line => line.startsWith("**" + label + "**")));
+      if (!checkExampleFacts(module, input[1], expected, evidence)) addIssue(file, "example facts differ for " + module);
     }
   }
 }
 
 // 固定相近意图的双语映射，避免两个有效模块互换时漏报。
 const routes = [
+  ["分析端点和相邻取值", "Analyze endpoints and neighbors", "boundary-value-analysis"],
+  ["划分等价类并选代表值", "Partition classes and select representatives", "equivalence-partition-analysis"],
+  ["生成可加载的边界数据", "Generate loadable boundary data", "boundary-data-generation"],
+  ["根据状态和事件设计迁移路径", "Design paths from states and events", "state-transition-analysis"],
   ["梳理整体需求与冲突", "Analyze requirements and conflicts", "requirements-analysis"],
   ["整体测试策略与门禁", "Overall strategy and gates", "test-strategy"],
   ["编写用例", "Write cases", "test-case-writing"],
@@ -292,6 +353,30 @@ for (const file of files) {
     if (!paths.has(moduleReadme)) addIssue(file, "missing module README");
   } else {
     checkLinks(file, visible);
+    // 这三份工作流是指南，不经过 Standard-version 的路由检查。
+    const guide = name.match(/^Workflows\/(zh|en)\/(daily|sprint|release)-testing-workflow\.md$/);
+    if (guide) {
+      const targets = [
+        ["测试数据生成", "Test data generation", "test-data-generation"],
+        ["视觉回归测试", "Visual regression testing", "visual-regression-testing"],
+        ["跨系统端到端测试", "Cross-system E2E testing", "cross-system-e2e-testing"],
+      ];
+      if (guide[2] === "release") {
+        targets.push(
+          ["发布就绪分析", "Release readiness analysis", "release-readiness-analysis"],
+          ["Go/No-Go 风险分析", "Go/No-Go risk analysis", "go-no-go-risk-analysis"],
+          ["生产验证生成", "Production verification generation", "production-verification-generation"],
+          ["生产验证评审", "Production verification review", "production-verification-review"],
+        );
+      } else {
+        targets.push(["测试报告评审", "Test report review", "test-report-review"]);
+      }
+      for (const [zh, en, module] of targets) {
+        const label = guide[1] === "zh" ? zh : en;
+        const link = "[" + label + "](../../testing-types/" + guide[1] + "/" + module + "/README.md)";
+        if (!visible.includes(link)) addIssue(file, "missing or incorrect workflow target: " + module);
+      }
+    }
     if (name === "docs/examples.md" || name === "docs/examples_EN.md") checkExamples(file, visible);
   }
   if (pair?.[1] === "Workflows" && pair[3] === "discover-testing/Standard-version/DiscoverTestingPrompt.md") {

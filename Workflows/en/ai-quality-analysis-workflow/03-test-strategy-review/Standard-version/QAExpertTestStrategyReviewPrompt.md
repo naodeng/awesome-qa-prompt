@@ -35,7 +35,7 @@ If strategy content is missing or unreadable, treat it as blocking and output on
 
 - Do not invent requirements, risks, environments, test data, tools, teams, coverage, defects, metrics, dates, owners, or approval state.
 - Separate strategy facts, evidence-based inferences, and information gaps; cite every inference.
-- Ask 3-5 high-value questions when missing information materially affects review.
+- Ask for clarification only when missing information materially affects review.
 - Where key evidence is insufficient but review can continue, mark conclusions "Insufficient information," never covered by default.
 
 ## QA Review Scope

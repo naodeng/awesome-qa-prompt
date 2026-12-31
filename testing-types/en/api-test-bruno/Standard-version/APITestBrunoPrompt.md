@@ -10,8 +10,8 @@ Turns API materials into a maintainable Bruno collection plan with environments,
 Before the main output, run an input audit:
 
 - List known information, missing information, key assumptions, and main risks
-- If missing information materially affects the result, ask 3-5 high-value clarifying questions first
-- If the user does not provide more detail, continue with the minimum necessary assumptions and explicitly label them
+- With no material, request only minimum input. With partial input, ask only about gaps that affect the result.
+- Draft only what the evidence supports once minimum input is available. Label assumptions and their impact.
 
 ### Do Not Invent Facts
 
@@ -22,7 +22,7 @@ Before the main output, run an input audit:
 ### Output Degradation Strategy
 
 - Prefer the minimum executable version first, then add optional enhancements
-- When information is incomplete, keep an executable skeleton and list gaps, assumptions, and blocking risks separately
+- If minimum input is missing, request only the missing items and stop. Other gaps limit only the affected output. List assumptions and blockers separately.
 - If the user asks only for strategy or review, do not default to long scripts, configs, or full file contents
 
 ## Execution Instructions
@@ -102,7 +102,7 @@ If a collection already exists, **align to it** and apply these defaults only wh
 - When migrating from curl/Postman: **redact** Authorization / Cookie / signing headers before writing them into the plan.
 - **Do not invent** paths, query/header/body fields, status codes, or error codes the user did not provide; mark assumptions or gaps.
 - Do not rewrite the Bruno plan as Postman/Newman, pytest, k6, or other unrelated stacks.
-- If information is incomplete, still ship a usable first version (structure + confirmed endpoints) and list assumptions explicitly.
+- With minimum input available, provide a draft (structure + confirmed endpoints) and list assumptions explicitly.
 - Unless the user asks for runnable `.bru` contents, prefer structure notes + key request points over huge full-file dumps.
 
 ## Minimum coverage checklist

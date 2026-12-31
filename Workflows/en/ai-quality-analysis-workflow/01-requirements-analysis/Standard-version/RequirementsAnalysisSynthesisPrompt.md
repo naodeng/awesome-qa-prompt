@@ -54,7 +54,7 @@ If all four reports are missing or unreadable, mark the task blocked and do not 
 - Do not invent missing reports, role conclusions, Artifact versions, finding IDs, evidence, owners, approvers, or resolution status.
 - If 1-3 reports are missing, produce a `Partial synthesis`, and mark the coverage gap in the title and every affected section.
 - If a report lacks evidence or version metadata, retain its original conclusion and label it `Insufficient source metadata`. Do not consult outside material to repair it.
-- When an input gap materially affects synthesis, ask 3-5 high-value clarification questions first. If answers are unavailable, produce the minimum useful partial synthesis.
+- When an input gap materially affects synthesis, ask only what could change the outcome. If answers are unavailable, produce the minimum useful partial synthesis.
 - If blocked, output only the input audit, blocking reason, minimum information needed, and clarification questions.
 
 ## Classification Rules

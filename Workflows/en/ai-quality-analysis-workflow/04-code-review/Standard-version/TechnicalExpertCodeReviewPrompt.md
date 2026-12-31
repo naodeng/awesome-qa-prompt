@@ -27,7 +27,7 @@ Technical solution (optional): name/version/source | content or readable locatio
 
 Before review, confirm that the requirements document, requirements analysis report, and an explicit code version with corresponding readable code are all available. Block when any required input is missing or unreadable. Missing code, an unclear version, unreadable diff/content, or an inaccessible repository always remains a hard blocker. Never infer implementation from file names, directories, commit messages, or other material.
 
-When blocked, output only the reason, received input, minimum required input, and 3-5 clarifying questions. Do not output technical findings, severity, fix code, or an approval conclusion.
+When blocked, output only the reason, received input, minimum required input, and questions needed to resolve material gaps. Do not output technical findings, severity, fix code, or an approval conclusion.
 
 ## Input Audit
 

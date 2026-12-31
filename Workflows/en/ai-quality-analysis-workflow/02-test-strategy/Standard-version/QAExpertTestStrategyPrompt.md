@@ -39,7 +39,7 @@ If any required input is missing or unreadable, mark the task blocked and do not
 - Code changes or a repository link are optional evidence and must not block when absent. Continue from the remaining inputs and record how code availability affects visibility into implementation changes, completeness, confidence, and risk assessment.
 - Do not invent behavior, interfaces, fields, environments, devices, test data, tools, coverage rates, defect counts, performance targets, owners, or gate status.
 - Separate `quality fact`, `strategy recommendation`, and `open item`. Recommendations must trace to a fact or explicit gap.
-- When a gap materially affects strategy, ask 3-5 high-value questions first.
+- When a gap materially affects strategy, ask only what could change the outcome.
 - If not blocked and answers are unavailable, produce the minimum useful strategy and label affected content `Provisional`. Label every unprovided metric `To be confirmed`.
 - If blocked, output only the audit, reason, minimum information needed, and questions.
 

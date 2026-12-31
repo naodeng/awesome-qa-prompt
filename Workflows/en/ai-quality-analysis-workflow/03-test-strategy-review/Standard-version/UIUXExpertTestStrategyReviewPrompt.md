@@ -47,7 +47,7 @@ Missing or unreadable strategy content is blocking and yields `To be confirmed`.
 - Do not invent pages, flows, components, devices, breakpoints, baselines, research, accessibility levels, metrics, or approval.
 - When participating, review only triggered categories; mark others not applicable/not triggered.
 - When not participating, output only audit, participation decision, basis, risk boundary, and Human Task handoff.
-- When to be confirmed, list minimum missing input and 3-5 questions; do not assume no experience risk.
+- When to be confirmed, list minimum missing input and questions needed to resolve material gaps; do not assume no experience risk.
 
 ## UI/UX Review Scope
 

@@ -2,6 +2,8 @@
 
 <div align="right"><strong>简体中文</strong> · <a href="../en/daily-testing-workflow.md">English</a></div>
 
+> 以下日程、角色和清单均为示例，按项目约定调整。操作由获授权人员执行。Prompt 仅辅助规划与复核，只有匹配的记录才能证明执行、通过或审批。
+
 ## 📋 元数据
 
 - **目标受众**：QA 工程师、测试自动化工程师
@@ -32,7 +34,7 @@
 
 **使用的提示词**：
 - [自动化测试](../../testing-types/zh/automation-testing/README.md) - 检查流水线状态
-- [测试策略](../../testing-types/zh/test-strategy/README.md) - 准备测试数据
+- [测试数据生成](../../testing-types/zh/test-data-generation/README.md)
 
 **行动**：
 - 验证测试环境已启动
@@ -48,7 +50,7 @@
 **工作流程**：
 1. 使用 [测试用例编写](../../testing-types/zh/test-case-writing/README.md)
 2. 生成全面的测试场景
-3. 添加 [需求分析](../../testing-types/zh/requirements-analysis/README.md) 中的边界值测试
+3. [边界值分析](../../testing-types/zh/boundary-value-analysis/README.md)
 4. 使用 [功能测试](../../testing-types/zh/functional-testing/README.md) 检查清单审查
 
 **示例提示词流程**：
@@ -73,8 +75,8 @@
 ### 编写新测试
 
 **选择你的框架**：
-- **Selenium**: 使用 [自动化测试](../../testing-types/zh/automation-testing/README.md)
-- **Playwright**: 使用 [自动化测试](../../testing-types/zh/automation-testing/README.md)
+- [Selenium UI 测试](../../testing-types/zh/ui-test-selenium/README.md)
+- [Playwright UI 测试](../../testing-types/zh/ui-test-playwright/README.md)
 - **API**: 使用 [API测试](../../testing-types/zh/api-testing/README.md)
 
 **工作流程**：
@@ -104,7 +106,7 @@
 **工作流程**：
 1. 使用 [手动测试](../../testing-types/zh/manual-testing/README.md) 探索性测试场景
 2. 创建测试章程
-3. 限时会话（60-90分钟）
+3. 在约定时限内开展探索
 4. 记录发现
 5. 记录缺陷
 
@@ -143,7 +145,7 @@
 ### 针对 UI 变更
 
 **工作流程**：
-1. 使用 [可访问性测试](../../testing-types/zh/accessibility-testing/README.md) 视觉测试场景
+1. [视觉回归测试](../../testing-types/zh/visual-regression-testing/README.md)
 2. 设置视觉回归测试
 3. 捕获基线截图
 4. 运行对比测试
@@ -160,7 +162,7 @@
 ### 针对关键用户旅程
 
 **工作流程**：
-1. 使用 [功能测试](../../testing-types/zh/functional-testing/README.md) 端到端场景
+1. [跨系统端到端测试](../../testing-types/zh/cross-system-e2e-testing/README.md)
 2. 映射完整的用户旅程
 3. 生成端到端测试代码
 4. 跨所有系统验证
@@ -186,7 +188,7 @@
 
 **使用的提示词**：
 - [测试报告](../../testing-types/zh/test-reporting/README.md)
-- [测试策略](../../testing-types/zh/test-strategy/README.md) - 质量评估
+- [测试报告评审](../../testing-types/zh/test-report-review/README.md)
 
 **生成**：
 - 测试覆盖率报告

@@ -47,7 +47,7 @@ If the requirements document is missing or unreadable, mark the task blocked and
 
 - Do not invent pages, controls, copy, visual standards, devices, breakpoints, user research, accessibility conformance levels, metrics, owners, or approval conclusions.
 - Distinguish `material fact`, `evidence-based inference`, and `assumption to confirm`. State the basis for an inference and never present an assumption as a conclusion.
-- When missing information materially affects the result, ask 3-5 high-value clarification questions first.
+- When missing information materially affects the result, ask only what could change the outcome.
 - If the task is not blocked and answers are unavailable, continue with a minimum useful report. Mark interaction conclusions without prototype evidence `Open`.
 - If blocked, output only the input audit, blocking reason, minimum information needed, and clarification questions.
 

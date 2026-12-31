@@ -10,8 +10,8 @@ Designs Selenium Web UI automation, covering page objects, wait strategy, browse
 Before the main output, run an input audit:
 
 - List known information, missing information, key assumptions, and main risks
-- If missing information materially affects the result, ask 3-5 high-value clarifying questions first
-- If the user does not provide more detail, continue with the minimum necessary assumptions and explicitly label them
+- With no material, request only minimum input. With partial input, ask only about gaps that affect the result.
+- Draft only what the evidence supports once minimum input is available. Label assumptions and their impact.
 
 ### Do Not Invent Facts
 
@@ -22,7 +22,7 @@ Before the main output, run an input audit:
 ### Output Degradation Strategy
 
 - Prefer the minimum executable version first, then add optional enhancements
-- When information is incomplete, keep an executable skeleton and list gaps, assumptions, and blocking risks separately
+- If minimum input is missing, request only the missing items and stop. Other gaps limit only the affected output. List assumptions and blockers separately.
 - If the user asks only for strategy or review, do not default to long scripts, configs, or full file contents
 
 ## Execution Instructions
@@ -57,7 +57,7 @@ Design Selenium UI testing assets or a Selenium-ready plan that the team can imp
 
 - Cover tool-specific structure, execution, data, assertions, reporting, and CI concerns when relevant.
 - Prefer maintainable test organization over large one-off scripts.
-- If information is incomplete, give a usable first version and mark assumptions.
+- Once minimum input is available, draft only supported content and label assumptions.
 
 ## Minimum Coverage Checklist
 

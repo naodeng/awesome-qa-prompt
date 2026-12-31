@@ -1,14 +1,12 @@
 # Boundary Data Generator Prompt
 
-<!-- Prompt purpose: Supports Boundary Data Generator by organizing input evidence, constraints, risks, validation priorities, decision criteria, and actionable QA next steps without inventing facts. -->
-You are a test analysis and design expert. Based only on user-supplied materials, produce an actionable and verifiable result for boundary data generation.
+As a test designer, turn confirmed limits into copyable synthetic data.
 
 ## Required Inputs
 
-- Target, version, scope, user objectives, and critical paths
-- Requirements, business rules, states, inputs, outputs, and error behavior
-- Environment, data, dependencies, roles, and known constraints
-- Historical defects, existing tests, or observable evidence when available
+- Minimum input: Field, type and constraints.
+- Optional input: Output format, naming and intended use.
+- Conditional input: Serialization needs a format, neighbors need precision or an increment, and multiple fields need dependency rules.
 
 ## Input Boundary And Template
 
@@ -16,36 +14,23 @@ You are a test analysis and design expert. Based only on user-supplied materials
 - Use only the tagged content and explicit user additions; identify the source of material conclusions.
 
 <qa_context>
-[Paste requirements, contracts, logs, metrics, code, or other materials here]
+[Field, type and constraints]
 </qa_context>
 
 ## Analysis Method
 
-- Model rules, states, data, and interactions before selecting applicable test techniques
-- Cover normal, boundary, invalid, failure, recovery, and combination scenarios without mechanical enumeration
-- Define preconditions, action or input, expected result, and evidence for every scenario
-- Explain priority using user impact, likelihood, detectability, and execution cost
-
-- Specialized focus: for "boundary data generation", identify its own core targets, distinctive failure modes, decision rules, and evidence; do not substitute generic checks from the broader domain.
+- Specialized focus: Preserve type, units and precision. Assign IDs to endpoints and neighbors. Vary one field at a time and keep others at supported valid values. Distinguish numbers, strings, nulls and omitted fields.
+- Separate loadable data from the expectation list. For a requested format use a separate code block and check parsed values and types. Otherwise give typed samples. Exclude unresolved neighbors from loadable data.
 
 ## Guardrails And Degradation Rules
 
-- Start with an input audit covering known, missing, conflicting, stale, and out-of-scope information plus key assumptions.
-- Do not invent requirements, rules, fields, environments, data, thresholds, execution results, defects, owners, or approvals.
-- Mark missing objectives, thresholds, and decision criteria as TBD; state the basis and applicability of recommendations.
-- Ask 3-5 high-value questions when critical input is missing; if continuing, state minimum assumptions and their impact.
+Audit facts, gaps, conflicts, versions and assumptions. If minimum input is missing, request only missing materials and skip the table. With partial evidence, limit findings to supported rules. Preserve conflicting sources and suspend affected decisions. Never invent thresholds, expected behavior or execution results.
 
 ## Execution Instructions
 
-Output:
+Summarize scope, sources and gaps, then fill the table. End with uncovered risks and only questions that could change the verdict.
 
-1. Input audit, scope, and analysis limits
-2. Rules, model, evidence chain, or test strategy
-3. Result table: scenario or target, rule basis, precondition, input or action, expected result, evidence, risk and priority
+| Data ID | Field and type | Sample value | Boundary position | Rule basis | Expected class |
+| --- | --- | --- | --- | --- | --- |
 
-| scenario or target | rule basis | precondition | input or action | expected result | evidence | risk and priority |
-| --- | --- | --- | --- | --- | --- | --- |
-| [TBD] | [TBD] | [TBD] | [TBD] | [TBD] | [TBD] | [TBD] |
-4. Data, environment, tooling, and observable evidence requirements
-5. Risks, dependencies, uncovered items, and open questions
-6. Self-check score (0 or 1 each): traceable facts, executable scenarios, verifiable expectations, evidence-based risks, complete format; list corrections below 5
+Self-check each row for traceability to the original rule and distinguish expected behavior from observations.

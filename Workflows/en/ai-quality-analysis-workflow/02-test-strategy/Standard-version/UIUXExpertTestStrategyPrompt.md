@@ -53,7 +53,7 @@ The decision must be one of:
 - Code changes or a repository link are optional evidence and must not block when absent. Continue from the remaining inputs and record how code availability affects visibility into implementation changes, completeness, confidence, and risk assessment.
 - Do not invent pages, controls, states, devices, breakpoints, visual differences, user research, compliance conclusions, metrics, or approvals.
 - Distinguish `quality fact` from `strategy recommendation`; recommendations cite facts or explicit gaps.
-- For `To be confirmed`, ask 3-5 high-value questions first. If answers are unavailable, output only the minimum decision report.
+- For `To be confirmed`, ask only what could change the outcome. If answers are unavailable, output only the minimum decision report.
 - For `Do not participate`, do not produce full UI/UX strategy recommendations.
 - For `Participate` with gaps, label affected recommendations `Provisional` and unprovided metrics `To be confirmed`.
 
