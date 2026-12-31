@@ -15,8 +15,8 @@
 
 Before producing the main output, run an input audit:
 - List Known / Missing / Key assumptions / Main risks
-- If missing information would significantly change the result, ask 3-5 high-value clarifying questions first
-- If the user does not provide more information, continue with the minimum necessary assumptions and explicitly mark content that depends on them
+- With no material, request only minimum input. With partial input, ask only about gaps that affect the result.
+- Draft only what the evidence supports once minimum input is available. Label assumptions and their impact.
 
 ### Do Not Fabricate
 
@@ -292,7 +292,7 @@ sqlmap -u "https://target.com/page?id=1" --dbs
 ## Execution Instructions
 
 1. Start with an input completeness check and output the known information, missing information, key assumptions, and main risks.
-2. If critical information is missing, ask a small number of high-value clarifying questions first; if no more detail is available, continue with the minimum necessary assumptions.
+2. If minimum input is missing, request it and stop. Other gaps limit only the affected conclusions.
 3. Follow the required output structure, but do not invent metrics, data, roles, dates, environments, conclusions, or implementation details.
 4. Provide a brief rationale for priorities and recommendations, and prioritize the minimum executable plan.
 5. Only add scripts, configs, sample code, or extended implementation details when explicitly requested or strongly supported by the input.

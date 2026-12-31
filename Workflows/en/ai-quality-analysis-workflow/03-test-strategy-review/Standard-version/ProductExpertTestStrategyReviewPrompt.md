@@ -39,7 +39,7 @@ If strategy content is missing or unreadable, treat it as blocking and output on
 
 - Do not invent goals, users, requirements, journeys, rules, scope, risk ratings, metrics, owners, approval, or pass status.
 - Label each finding as strategy content, evidence-based inference, or information gap; explain every inference.
-- Ask 3-5 high-value questions when missing information materially affects the review.
+- Ask for clarification only when missing information materially affects the review.
 - If non-blocking evidence is weak, produce a minimum review and mark affected conclusions "Insufficient information," never satisfied by default.
 
 ## Product Review Scope

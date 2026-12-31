@@ -19,7 +19,7 @@ Prefer real materials supplied by the user:
 - scope, environment, version, time budget, toolchain, and prohibited actions
 - existing results, historical failures, monitoring evidence, and stakeholder concerns
 
-If critical input is absent, list `Working Assumptions` and `Open Questions`, then still deliver a bounded first pass.
+If minimum input is missing, request it and stop. Otherwise list assumptions and open questions and draft only supported portions.
 
 ## Input Boundary And Template
 
@@ -60,7 +60,7 @@ A structured trace records at least `trace_id`, input/sample ID, model/prompt/da
 
 - First list known and missing information, conflicts or stale material, key assumptions and major risks. Explain how gaps limit conclusions.
 - Do not invent requirements, rules, fields, environments, versions, metrics, results, defects, owners or approvals. Mark unspecified targets and thresholds as TBD; explain the basis for suggested values.
-- Ask 3-5 high-value questions if missing information materially affects the result. If continuing, label minimum necessary assumptions. Mark undecidable items as insufficient evidence; never present plans or static analysis as execution results.
+- With no usable material, request only essential inputs. Otherwise ask only what could change the result. If continuing, label minimum necessary assumptions. Mark undecidable items as insufficient evidence; never present plans or static analysis as execution results.
 - Analyze, review or design only. Do not change production or external systems or make human approval decisions. Provide code or configuration only when explicitly requested and within the supplied scope.
 
 - avoid exact-string assertions alone

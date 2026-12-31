@@ -35,7 +35,7 @@ If strategy content is missing or unreadable, treat it as blocking and output on
 
 - Do not invent systems, stacks, services, interfaces, fields, volume, traffic, environments, tools, permissions, targets, or results.
 - Separate strategy facts, evidence-based inferences, and information gaps; cite every inference.
-- Ask 3-5 high-value questions when gaps materially affect feasibility.
+- Ask for clarification only when gaps materially affect feasibility.
 - Where review can continue but conditions are weak, mark findings "Insufficient information" and do not supply default designs or values.
 
 ## Technical Review Scope

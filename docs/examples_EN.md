@@ -82,6 +82,65 @@ No RC2 run results, drill records or human decision were supplied.
 
 **Limits** Request RC2 payment results and drill records. Unknown execution cannot be called skipped or failed. Never infer clearance, a waiver or risk acceptance.
 
+## Example 6 · Boundary value analysis
+
+[Boundary value analysis](../testing-types/en/boundary-value-analysis/Standard-version/BoundaryValueAnalyzerPrompt.md)
+
+```text
+R2: Age must be an integer from 18 through 60 inclusive.
+```
+
+**Expected findings** Check 17, 18, 19 at the lower limit and 59, 60, 61 at the upper limit. Only 17 and 61 are invalid here.
+
+**Evidence** Adjacent integers differ by 1 and both endpoints are included.
+
+**Limits** If inclusion is unclear, ask. Never assume a unit increment for continuous quantities.
+
+## Example 7 · Equivalence partitioning
+
+[Equivalence partitioning](../testing-types/en/equivalence-partition-analysis/Standard-version/EquivalencePartitionAnalyzerPrompt.md)
+
+```text
+R2: Age must be an integer from 18 through 60 inclusive.
+```
+
+**Expected findings** For integers below 18, from 18 through 60 and above 60, choose 12, 35 and 72. Use 20.5 for non-integers. Only 35 is valid.
+
+**Evidence** Partition by integer status before splitting integers by range to avoid overlap.
+
+**Limits** Classify numeric inputs only. Ask about string conversion, error messages and null handling.
+
+## Example 8 · Boundary test data generation
+
+[Boundary test data generation](../testing-types/en/boundary-data-generation/Standard-version/BoundaryDataGeneratorPrompt.md)
+
+Outside the `<qa_context>` block, add “Return a JSON array of numbers with expectations listed separately.”
+
+```text
+R2: Age must be an integer from 18 through 60 inclusive.
+```
+
+**Expected findings** JSON samples are `[17,18,19,59,60,61]`. Assign D1 through D6 by position. D1 and D6 are invalid, the rest valid.
+
+**Evidence** Keep numeric types and separate labels from the array. Both endpoints are included and the next outward step is invalid.
+
+**Limits** Do not add API fields or claim that the system accepted or rejected any sample.
+
+## Example 9 · State transition analysis
+
+[State transition analysis](../testing-types/en/state-transition-analysis/Standard-version/StateTransitionAnalyzerPrompt.md)
+
+```text
+T1: An order starts in Pending and moves to Paid on payment success.
+T2: Cancellation is prohibited for Paid orders.
+```
+
+**Expected findings** Payment success moves Pending to Paid. Cancellation from Paid is prohibited. Repeated payment success remains unspecified.
+
+**Evidence** T1 defines the target and T2 only prohibits cancellation. Neither defines duplicate events.
+
+**Limits** Do not infer error codes or side effects. Given only an age range, request a starting state, event and transition rule.
+
 ## Entry Examples
 
 | Goal | Recommended entry | Notes |
@@ -94,7 +153,7 @@ No RC2 run results, drill records or human decision were supplied.
 
 ## Combination Principles
 
-- Start with a broad analysis Prompt, then use a specialized design Prompt.
+- Use the specialist Prompt directly for a clear goal. Start with broader analysis only when the scope needs clarification.
 - Pass only confirmed facts, explicit assumptions, and evidence from the previous step.
 - Avoid stacking several Prompts with the same objective; prefer the Router's minimum combination.
 - Workflows are practice guides. Approval, release, ownership, and accountability remain human responsibilities.

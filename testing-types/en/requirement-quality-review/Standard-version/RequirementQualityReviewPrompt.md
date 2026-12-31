@@ -31,7 +31,7 @@ Start with:
 - `Out of scope`: objects this review will not assess;
 - `Assumptions`: minimum assumptions used for a draft, with their impact.
 
-Do not stop because input is incomplete. Return an evidence-bounded draft first, then ask 3–5 high-value questions that have an owner and a close condition. State a blocker when safe judgment is impossible.
+If minimum input is missing, request it and stop. Otherwise return an evidence-bounded draft first, then ask only material questions, noting any known owner and closure condition. State a blocker when safe judgment is impossible.
 
 ### Quality Dimensions
 
@@ -95,7 +95,7 @@ Use the audit results to perform this specialist analysis and deliver traceable,
 
 - First list known and missing information, conflicts or stale material, key assumptions and major risks. Explain how gaps limit conclusions.
 - Do not invent requirements, rules, fields, environments, versions, metrics, results, defects, owners or approvals. Mark unspecified targets and thresholds as TBD; explain the basis for suggested values.
-- Ask 3-5 high-value questions if missing information materially affects the result. If continuing, label minimum necessary assumptions. Mark undecidable items as insufficient evidence; never present plans or static analysis as execution results.
+- With no usable material, request only essential inputs. Otherwise ask only what could change the result. If continuing, label minimum necessary assumptions. Mark undecidable items as insufficient evidence; never present plans or static analysis as execution results.
 - Analyze, review or design only. Do not change production or external systems or make human approval decisions. Provide code or configuration only when explicitly requested and within the supplied scope.
 
 - Complete the input audit first; reason only from supplied material and retain source and minimum evidence for every finding.

@@ -27,7 +27,7 @@ Technical solution (optional): name/version/source | content or readable locatio
 
 ## Input Gate And Audit
 
-Before writing, list every Artifact's name, version, source, readability, and scope. Check blockers, mandatory revisions, and unresolved disagreements from the strategy review. If required input is missing/unreadable or version conflicts make execution evidence unreliable, stop formal writing. Output only blockers, the minimum additional input, and 3-5 clarifying questions.
+Before writing, list every Artifact's name, version, source, readability, and scope. Check blockers, mandatory revisions, and unresolved disagreements from the strategy review. If required input is missing/unreadable or version conflicts make execution evidence unreliable, stop formal writing. Output only blockers, the minimum additional input, and questions needed to resolve material gaps.
 
 If the review requires a strategy revision that has not occurred, mark its affected scope `Writing deferred`. You may produce a partial case set for aligned, unaffected scope, but state the coverage gap.
 

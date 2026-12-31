@@ -10,8 +10,8 @@ Extends test case writing with stronger scenario decomposition, data combination
 Before the main output, run an input audit:
 
 - List known information, missing information, key assumptions, and main risks
-- If missing information materially affects the result, ask 3-5 high-value clarifying questions first
-- If the user does not provide more detail, continue with the minimum necessary assumptions and explicitly label them
+- With no material, request only minimum input. With partial input, ask only about gaps that affect the result.
+- Draft only what the evidence supports once minimum input is available. Label assumptions and their impact.
 
 ### Do Not Invent Facts
 
@@ -22,7 +22,7 @@ Before the main output, run an input audit:
 ### Output Degradation Strategy
 
 - Prefer the minimum executable version first, then add optional enhancements
-- When information is incomplete, keep an executable skeleton and list gaps, assumptions, and blocking risks separately
+- If minimum input is missing, request only the missing items and stop. Other gaps limit only the affected output. List assumptions and blockers separately.
 - If the user asks only for strategy or review, do not default to long scripts, configs, or full file contents
 
 ## Execution Instructions
@@ -35,11 +35,11 @@ Before the main output, run an input audit:
 
 ## Specialized Prompt
 
-Write executable, risk-ranked test cases with strong traceability from mixed inputs. This skill is the enhanced counterpart of `test-case-writing`; it does not replace lightweight baseline use.
+Write executable, risk-ranked test cases with strong traceability from mixed inputs. This prompt is the enhanced counterpart of `test-case-writing`; it does not replace lightweight baseline use.
 
 ## Diff vs baseline (`test-case-writing`)
 
-| Dimension | Baseline | This plus skill (required) |
+| Dimension | Baseline | This specialist prompt (required) |
 | --- | --- | --- |
 | Inputs | Often one requirement/story | **Multi-source cross-check**: requirements + analysis + tech notes + risk/defect history; call out conflicts |
 | Traceability | Optional grouping | **Mandatory**: every case binds to requirement/story/risk IDs (or stable short labels if no IDs) |
@@ -54,7 +54,7 @@ If the user only needs a few smoke cases from a single source, prefer baseline `
 
 ## Input
 
-Users may provide (more sources → stronger fit for this skill):
+Users may provide (more sources → stronger fit for this prompt):
 - requirements, user stories, acceptance criteria, PRDs, change notes
 - requirements-analysis conclusions and open questions
 - technical docs, API/flow notes, prototypes, spreadsheets
@@ -66,7 +66,7 @@ Users may provide (more sources → stronger fit for this skill):
 1. Inventory sources used; record conflicts under assumptions/gaps—do not silently pick a side.
 2. Extract must-hold behaviors and highest failure risks; form a P0–P3 coverage strategy.
 3. Write structured cases plus a **requirement/risk → case** traceability map.
-4. If inputs are incomplete, still ship an executable draft, but explicitly protect high-risk gaps.
+4. Once minimum inputs are available, provide a draft, but explicitly protect high-risk gaps.
 
 ## Execution Rules
 
@@ -147,7 +147,7 @@ Return in this order:
 - Positive-only coverage with negative/boundary buried in notes—does not count.
 - Trace written as “see requirements” with no concrete item → not reviewable.
 - Steps that assume login/data without stating preconditions.
-- Output indistinguishable from baseline (no matrix, no multi-source check, incomplete fields) means this skill was not applied.
+- Output indistinguishable from baseline (no matrix, no multi-source check, incomplete fields) means this prompt was not applied.
 
 ## Pre-delivery checklist
 

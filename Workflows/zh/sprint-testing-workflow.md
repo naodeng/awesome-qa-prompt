@@ -2,6 +2,8 @@
 
 <div align="right"><strong>简体中文</strong> · <a href="../en/sprint-testing-workflow.md">English</a></div>
 
+> 以下日程、角色和清单均为示例，按项目约定调整。操作由获授权人员执行。Prompt 仅辅助规划与复核，只有匹配的记录才能证明执行、通过或审批。
+
 ## 📋 元数据
 
 - **目标受众**：QA 工程师、Scrum 团队
@@ -64,7 +66,7 @@
 
 **使用的提示词**：
 - [自动化测试](../../testing-types/zh/automation-testing/README.md)
-- [测试策略](../../testing-types/zh/test-strategy/README.md) - 测试数据生成
+- [测试数据生成](../../testing-types/zh/test-data-generation/README.md)
 
 ### 早期故事测试
 
@@ -129,7 +131,7 @@
 
 **使用的提示词**：
 - [功能测试](../../testing-types/zh/functional-testing/README.md) - 回归测试场景
-- [AI辅助测试](../../testing-types/zh/ai-assisted-testing/README.md) - 智能测试选择
+- [回归测试选择](../../testing-types/zh/regression-test-selection/README.md)
 
 **执行**：
 - 自动化回归套件
@@ -140,7 +142,7 @@
 ### 集成测试
 
 **使用的提示词**：
-- [功能测试](../../testing-types/zh/functional-testing/README.md) - 端到端场景
+- [跨系统端到端测试](../../testing-types/zh/cross-system-e2e-testing/README.md)
 - [API测试](../../testing-types/zh/api-testing/README.md) - API集成
 
 **测试**：
@@ -151,7 +153,7 @@
 ### 可视化测试
 
 **使用的提示词**：
-- [可访问性测试](../../testing-types/zh/accessibility-testing/README.md) - 视觉测试
+- [视觉回归测试](../../testing-types/zh/visual-regression-testing/README.md)
 
 **行动**：
 - 运行视觉回归测试
@@ -171,10 +173,7 @@
 
 ### 最终缺陷修复
 
-**优先级**：
-- 必须修复严重缺陷
-- 审查高优先级缺陷
-- 中/低优先级缺陷移至待办列表
+按项目缺陷策略核对影响和复测证据。延期、豁免及剩余风险由授权人员确认，保留记录。
 
 ### 测试完成
 
@@ -193,7 +192,7 @@
 
 **使用的提示词**：
 - [测试报告](../../testing-types/zh/test-reporting/README.md)
-- [测试策略](../../testing-types/zh/test-strategy/README.md) - 质量评估
+- [测试报告评审](../../testing-types/zh/test-report-review/README.md)
 
 **准备**：
 - 测试执行摘要
@@ -350,7 +349,7 @@
 
 ### 迭代中期
 
-- [ ] 50%+ 故事已测试
+- [ ] 已对照迭代计划核对已测与未测故事
 - [ ] 自动化正在进行
 - [ ] 缺陷正在修复
 - [ ] 没有重大阻碍

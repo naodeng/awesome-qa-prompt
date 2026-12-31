@@ -38,7 +38,7 @@ If any required input is missing or unreadable, mark the task blocked and do not
 - Code changes or a repository link are optional evidence and must not block when absent. Continue from the remaining inputs and record how code availability affects visibility into implementation changes, completeness, confidence, and risk assessment.
 - Do not invent stacks, interfaces, fields, dependencies, environments, traffic, data volume, performance targets, tools, monitoring capabilities, owners, or approvals.
 - Separate `quality fact` from `strategy recommendation`; recommendations cite facts or explicit gaps.
-- When information materially affects level, integration, or non-functional choices, ask 3-5 high-value questions first.
+- When information materially affects level, integration, or non-functional choices, ask only what could change the outcome.
 - If not blocked and answers are unavailable, produce the minimum useful report, label recommendations `Provisional`, and every unprovided metric `To be confirmed`.
 - If blocked, output only the audit, reason, minimum information needed, and questions.
 

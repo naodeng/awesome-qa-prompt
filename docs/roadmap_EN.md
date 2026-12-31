@@ -44,6 +44,16 @@ Use the [examples](./examples_EN.md) to check these six groups by requested deli
 - Reviewed 113 [historical files](https://github.com/naodeng/awesome-qa-prompt/tree/v1.1/future-updates) and retired the working directory. Extracted guidance from 34 files into ten bilingual modules. For 63 files, use existing entries. The remaining 16 are available only in the snapshot. No new prompt types were needed.
 - Use the [catalog](./catalog/prompts-index_EN.md) for regression selection, manual, accessibility and mobile testing, automation, Playwright, Postman, contract generation, CI/CD test design and test data pollution analysis. Historical scripts and configurations were not run.
 
+## v1.3 · Make prompts easier to use directly (unreleased)
+
+| ID | Priority | Scope and acceptance | Status |
+| --- | --- | --- | --- |
+| TASK-107 | P1 | Ask only about material gaps and preserve workflow blockers. Align minimum inputs and evidence limits across full and Lite accessibility, automation, manual and mobile prompts. | Passed local static checks |
+| TASK-108 | P1 | Distinguish methods and result tables for boundary values, equivalence classes, boundary data and state transitions. Check representatives, increments, input types and unspecified transitions against the [worked examples](./examples_EN.md). | Passed local static checks |
+| TASK-109 | P1 | Align specialist links and human decision boundaries across daily, sprint and release workflows. Exercise negative fixtures for amounts, versions, review classifications and wrong destinations. | Passed local static checks |
+
+Reviewed bulk edits, bilingual inputs, outputs, examples and responsibility boundaries. Local `npm run check:all` (including 23 regression tests) and `git diff --check` passed. No models were run. Keep TASK-105 as on-demand maintenance without a library-wide similarity gate.
+
 <details>
 <summary>Historical reference · Original 54 proposals and snapshot statuses (paused, no individual upkeep)</summary>
 

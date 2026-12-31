@@ -27,7 +27,7 @@ Start with an input audit and record known, missing, conflicting, stale, out_of_
 
 ### Handling Missing or Insufficient Information
 
-- After the input audit, if missing information could change priority, decision criteria, comparability, or the safety boundary, ask 3-5 highest-value clarification questions first and state which conclusion each question affects.
+- After the input audit, ask only about gaps affecting priority, decision criteria, comparability or safety and state which conclusion each question affects.
 - If a critical input prevents a safe formal conclusion, mark it `BLOCKED`; if partial analysis is possible but evidence is insufficient, mark it `INSUFFICIENT_EVIDENCE`; mark unresolved values, thresholds, or decisions as `TBD`.
 - If the user does not provide the missing material, deliver only a bounded first pass: separate affected conclusions, recommendations, and validation items, and state the smallest evidence-gathering action; never present it as formal pass/fail, release, risk acceptance, or safety approval.
 

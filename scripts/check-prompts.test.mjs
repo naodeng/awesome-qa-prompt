@@ -196,3 +196,85 @@ test('framework examples must use the order rules in the matching language', t =
   }
   check('check-prompts.mjs', /framework example differs/);
 });
+
+test('clarification counts are rejected without blocking scenario counts', t => {
+  const { write, check } = fixture(t);
+  const dir = lang => `testing-types/${lang}/sample`;
+  const prompt = '# Test\n## Input Completeness Check\nMissing input\n## Execution Instructions\nOutput 3-5 scenarios. 生成 3–5 个场景。';
+  for (const lang of ['zh', 'en']) {
+    write(`${dir(lang)}/README.md`, '[Full](Standard-version/SamplePrompt.md)');
+    write(`${dir(lang)}/Standard-version/SamplePrompt.md`, prompt);
+  }
+  check('check-prompts.mjs');
+  for (const [lang, bad] of [['zh', '提出 3–5 个关键澄清问题'], ['en', 'Ask 3-5 high-value questions']]) {
+    const path = `${dir(lang)}/Standard-version/SamplePrompt.md`;
+    write(path, prompt + '\n' + bad);
+    check('check-prompts.mjs', /fixed clarification count/);
+    const conflict = lang === 'zh' ? '信息不足时保留可执行骨架' : 'When information is incomplete, keep an executable skeleton';
+    write(path, prompt + '\n- ' + conflict);
+    check('check-prompts.mjs', /unconditional draft/);
+    write(path, prompt);
+  }
+});
+
+test('example facts preserve amounts, versions, classifications and boundary samples', t => {
+  for (const [lang, from, to] of [
+    ['zh', '核对订单号与 20 元', '核对订单号与 99 元'],
+    ['en', 'a passing RC1 payment', 'a passing RC2 payment'],
+    ['en', 'T1 is WEAK', 'T1 is VALID'],
+    ['en', 'remains unspecified', 'is permitted'],
+    ['zh', '[17,18,19,59,60,61]', '[17,18,19,42,59,60,61]'],
+    ['en', 'Only 35 is valid', 'Only 72 is valid'],
+  ]) {
+    const { file, examples, write, check } = exampleFixture(t, lang);
+    assert.ok(examples.includes(from));
+    write(file, examples.replace(from, to));
+    check('check-prompts.mjs', /example facts/);
+  }
+});
+
+test('workflows reject a valid link with the wrong purpose', t => {
+  const { write, check } = fixture(t);
+  const modules = ['test-data-generation', 'visual-regression-testing', 'cross-system-e2e-testing', 'test-report-review'];
+  const guide = lang => readFileSync('Workflows/' + lang + '/daily-testing-workflow.md', 'utf8')
+    .split('\n').filter(line => modules.some(name => line.includes('/' + name + '/README.md'))).join('\n');
+  for (const lang of ['zh', 'en']) {
+    for (const name of modules) {
+      const dir = 'testing-types/' + lang + '/' + name;
+      write(dir + '/README.md', '[Full](Standard-version/SamplePrompt.md)');
+      write(dir + '/Standard-version/SamplePrompt.md', '# Test\n## Input Completeness Check\nMissing input\n## Execution Instructions\nOutput scenarios.');
+    }
+    write('Workflows/' + lang + '/daily-testing-workflow.md', guide(lang));
+  }
+  check('check-prompts.mjs');
+  const swapped = guide('en').replace('/test-data-generation/', '/temporary/')
+    .replace('/visual-regression-testing/', '/test-data-generation/').replace('/temporary/', '/visual-regression-testing/');
+  write('Workflows/en/daily-testing-workflow.md', swapped);
+  check('check-prompts.mjs', /workflow target.*test-data-generation/);
+});
+
+test('state transition analysis requires a guard column', t => {
+  const { write, check } = exampleFixture(t, 'zh');
+  const file = 'testing-types/zh/state-transition-analysis/Standard-version/StateTransitionAnalyzerPrompt.md';
+  check('check-prompts.mjs');
+  write(file, readFileSync(file, 'utf8').replace('| 守卫条件 |', '| 备注 |'));
+  check('check-prompts.mjs', /missing specialist output column 守卫条件/);
+});
+
+test('mobile Lite keeps conditional inputs and recovery evidence', t => {
+  const { write, check } = fixture(t);
+  for (const lang of ['zh', 'en']) {
+    const dir = 'testing-types/' + lang + '/mobile-testing/';
+    write(dir + 'README.md', '[Full](Standard-version/MobileTestingPrompt.md) [Lite](Standard-version/MobileTestingPrompt_Lite.md)');
+    for (const suffix of ['', '_Lite']) {
+      const file = dir + 'Standard-version/MobileTestingPrompt' + suffix + '.md';
+      write(file, readFileSync(file, 'utf8'));
+    }
+  }
+  check('check-prompts.mjs');
+  const file = 'testing-types/en/mobile-testing/Standard-version/MobileTestingPrompt_Lite.md';
+  write(file, readFileSync(file, 'utf8').replace('| Expected recovery and basis |', '| Notes |'));
+  check('check-prompts.mjs', /missing specialist output column Expected recovery and basis/);
+  write(file, readFileSync(file, 'utf8').replace(/^- Conditional input: .*$/m, ''));
+  check('check-prompts.mjs', /missing input tier Conditional/);
+});

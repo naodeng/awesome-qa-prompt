@@ -52,7 +52,7 @@ Before the main output, prompts should instruct the model to:
 For specialist prompts, distinguish minimum input (needed to start), optional input (adds context) and conditional input (needed only for a named scenario). Keep a single clear place to paste material.
 
 - With no usable material, request only the minimum input. Never invent a result.
-- With partial evidence, report supported findings and mark remaining questions. Ask only what could materially change the outcome, without a fixed question count.
+- With partial evidence, report supported findings and mark remaining questions. Ask only what could materially change the outcome, without a fixed question count. Keep explicitly requested scenario counts. Lite must also request missing minimum input before proceeding and cannot assume it.
 - Preserve conflicting sources, versions and scope. Defer affected judgments and identify the smallest evidence needed. Label any necessary assumptions and their impact.
 
 ## Do-Not-Invent Requirements

@@ -46,7 +46,7 @@ If all five reports are missing or unreadable, mark the task blocked and do not 
 - Do not invent missing reports, quality facts, recommendations, constraints, metrics, evidence, dates, resources, owners, approval, or resolution status.
 - If 1-4 reports are missing, produce a `Partial Test Strategy` and mark the coverage gap in the title and every affected section.
 - Preserve content lacking source metadata and label it `Insufficient source metadata`; do not consult other material to repair it.
-- When gaps materially affect synthesis, ask 3-5 high-value questions first. If answers are unavailable, produce the minimum useful partial strategy.
+- When gaps materially affect synthesis, ask only what could change the outcome. If answers are unavailable, produce the minimum useful partial strategy.
 - Label every unprovided KPI, SLA, SLO, coverage rate, performance threshold, date, capacity, or other metric exactly `To be confirmed`. Do not generate suggested values or industry defaults.
 
 ## Classification Rules

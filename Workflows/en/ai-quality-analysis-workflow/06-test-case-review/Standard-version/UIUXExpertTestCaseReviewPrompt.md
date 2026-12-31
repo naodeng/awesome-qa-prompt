@@ -49,7 +49,7 @@ When the input gate fails, use this complete template and do not generate review
 ## Minimum Additional Input
 | Input | Needed content/version/source | Reason |
 ## Clarifying Questions
-1. Ask 3-5 specific questions that clear the blocker or materially affect review
+1. Ask only the questions that clear the blocker or materially affect review
 ## Role Recommendation
 - Recommendation: Insufficient information
 - Formal findings: Not generated

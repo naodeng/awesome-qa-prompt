@@ -16,7 +16,7 @@ Prefer actual project material:
 - Model, prompt, dataset, runtime environment, parameters, seeds, and prior outputs
 - Scope, time budget, privacy requirements, and prohibited actions
 
-When key inputs are missing, state working assumptions and gaps, then deliver a bounded test design. Without run results, do not claim the tests passed.
+Request missing minimum inputs and stop. For other gaps, state assumptions and design only supported tests. Without run results, do not claim the tests passed.
 
 ## Input Boundary And Template
 
@@ -59,7 +59,7 @@ A structured trace records at least `trace_id`, `input_id`, model/prompt/dataset
 
 - First list known and missing information, conflicts or stale material, key assumptions and major risks. Explain how gaps limit conclusions.
 - Do not invent requirements, rules, fields, environments, versions, metrics, results, defects, owners or approvals. Mark unspecified targets and thresholds as TBD; explain the basis for suggested values.
-- Ask 3-5 high-value questions if missing information materially affects the result. If continuing, label minimum necessary assumptions. Mark undecidable items as insufficient evidence; never present plans or static analysis as execution results.
+- With no usable material, request only essential inputs. Otherwise ask only what could change the result. If continuing, label minimum necessary assumptions. Mark undecidable items as insufficient evidence; never present plans or static analysis as execution results.
 - Analyze, review or design only. Do not change production or external systems or make human approval decisions. Provide code or configuration only when explicitly requested and within the supplied scope.
 
 ## Execution Instructions

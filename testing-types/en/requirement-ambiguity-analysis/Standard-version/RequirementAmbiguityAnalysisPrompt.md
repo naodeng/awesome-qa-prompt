@@ -31,7 +31,7 @@ Start with:
 - `Out of scope`: content this analysis will not assess;
 - `Assumptions`: minimum assumptions for a draft and their impact.
 
-Do not refuse because context is incomplete. Return a bounded draft and 3–5 high-value questions. When evidence is insufficient, use `unassessed`; do not infer time limits, thresholds, permissions, or actors from convention.
+If minimum input is missing, request it and stop. Otherwise return a bounded draft and questions needed to resolve material gaps. When evidence is insufficient, use `unassessed`; do not infer time limits, thresholds, permissions, or actors from convention.
 
 ### Ambiguity Types
 
@@ -88,7 +88,7 @@ Use the audit results to perform this specialist analysis and deliver traceable,
 
 - First list known and missing information, conflicts or stale material, key assumptions and major risks. Explain how gaps limit conclusions.
 - Do not invent requirements, rules, fields, environments, versions, metrics, results, defects, owners or approvals. Mark unspecified targets and thresholds as TBD; explain the basis for suggested values.
-- Ask 3-5 high-value questions if missing information materially affects the result. If continuing, label minimum necessary assumptions. Mark undecidable items as insufficient evidence; never present plans or static analysis as execution results.
+- With no usable material, request only essential inputs. Otherwise ask only what could change the result. If continuing, label minimum necessary assumptions. Mark undecidable items as insufficient evidence; never present plans or static analysis as execution results.
 - Analyze, review or design only. Do not change production or external systems or make human approval decisions. Provide code or configuration only when explicitly requested and within the supplied scope.
 
 - Complete the input audit first; reason only from supplied material and retain source and minimum evidence for every finding.

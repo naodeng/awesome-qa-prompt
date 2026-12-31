@@ -66,6 +66,10 @@
 | 查找遗漏的需求或异常分支 | `requirement-gap-analyzer` |
 | 评估可测试性、可观察性与可控性 | `testability-analysis` |
 | 划定本次变更的测试范围 | `test-scope-analysis` |
+| 分析端点和相邻取值 | `boundary-value-analysis` |
+| 划分等价类并选代表值 | `equivalence-partition-analysis` |
+| 生成可加载的边界数据 | `boundary-data-generation` |
+| 根据状态和事件设计迁移路径 | `state-transition-analysis` |
 | 设计最小冒烟集 | `smoke-test-generation` |
 | 核查报告结论的证据 | `test-report-review` |
 | 分析发布就绪情况 | `release-readiness-analysis` |

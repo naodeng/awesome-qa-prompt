@@ -54,7 +54,7 @@ If all five reports are missing/unreadable, output only the audit, minimum neede
 - Do not invent missing reports, conclusions, strategy versions, IDs, evidence, blocker/revision state, owners, or approval.
 - With 1-4 missing reports, a partial synthesis is allowed, but assess whether missing coverage affects the recommendation. If high-impact gaps cannot be excluded, use `Insufficient information`.
 - Preserve findings without evidence location as `Insufficient source metadata`; do not reread the strategy to repair them.
-- Ask 3-5 high-value questions when differences materially affect the outcome; otherwise preserve unresolved disagreements.
+- Ask for clarification only when differences materially affect the outcome; otherwise preserve unresolved disagreements.
 
 ## Three Recommendation Rules
 

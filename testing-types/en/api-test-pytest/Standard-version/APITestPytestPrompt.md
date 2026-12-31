@@ -10,8 +10,8 @@ Designs API automation with pytest plus requests/httpx, covering fixtures, param
 Before the main output, run an input audit:
 
 - List known information, missing information, key assumptions, and main risks
-- If missing information materially affects the result, ask 3-5 high-value clarifying questions first
-- If the user does not provide more detail, continue with the minimum necessary assumptions and explicitly label them
+- With no material, request only minimum input. With partial input, ask only about gaps that affect the result.
+- Draft only what the evidence supports once minimum input is available. Label assumptions and their impact.
 
 ### Do Not Invent Facts
 
@@ -22,7 +22,7 @@ Before the main output, run an input audit:
 ### Output Degradation Strategy
 
 - Prefer the minimum executable version first, then add optional enhancements
-- When information is incomplete, keep an executable skeleton and list gaps, assumptions, and blocking risks separately
+- If minimum input is missing, request only the missing items and stop. Other gaps limit only the affected output. List assumptions and blockers separately.
 - If the user asks only for strategy or review, do not default to long scripts, configs, or full file contents
 
 ## Execution Instructions
@@ -100,7 +100,7 @@ If a suite already exists, **align to it** and apply defaults only for gaps.
 - **Do not invent** paths, fields, status codes, error codes, or response schemas the user did not provide.
 - Do not switch the stack to httpx/Playwright/another language unless the user asks.
 - Do not treat load testing as a default pytest job; optional latency checks must be marked as non-load tests.
-- If information is incomplete, still ship a usable first version (layout + fixtures + confirmed case outlines) and list assumptions.
+- With minimum input available, provide a draft (layout + fixtures + confirmed case outlines) and list assumptions.
 - Unless the user asks for runnable files, prefer structure and case outlines over huge full source dumps.
 
 ## Minimum coverage checklist
